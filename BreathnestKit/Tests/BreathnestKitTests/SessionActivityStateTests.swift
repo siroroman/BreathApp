@@ -17,6 +17,7 @@ import Testing
         let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
         #expect(state.isPaused == false)
         #expect(state.phase == .exhale)
+        #expect(state.phaseIndex == 2)
         #expect(state.endsAt == wall.addingTimeInterval(54))
         #expect(state.startsAt == wall.addingTimeInterval(-10))
         #expect(state.timeLeft == 54)
@@ -45,6 +46,7 @@ import Testing
         _ = engine.advance(to: origin.advanced(by: .seconds(3 + 10)))
         let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: false)
         #expect(state.phase == nil)
+        #expect(state.phaseIndex == nil)
         #expect(state.isLeadIn == false)
     }
 

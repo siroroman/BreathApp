@@ -35,13 +35,15 @@ struct SessionView: View {
         .onDisappear { viewModel.end() }
         .onChange(of: viewModel.stage) {
             if viewModel.stage == .completed { isMenuOpen = false }
+            // Finish on the Live Activity stops the Session from outside the screen.
+            if viewModel.stage == .stopped { close() }
         }
         .onChange(of: isMenuOpen) {
             // VoiceOver focus goes back to the gear when the menu closes.
             if !isMenuOpen { isGearFocused = true }
         }
         .onChange(of: scenePhase) {
-            if scenePhase != .active { viewModel.sceneBecameInactive(now: .now) }
+            viewModel.sceneChanged(isActive: scenePhase == .active, now: .now)
         }
     }
 

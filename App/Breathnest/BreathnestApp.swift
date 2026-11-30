@@ -6,6 +6,7 @@ struct BreathnestApp: App {
     private let dependencies: AppDependencies
 
     init() {
+        LiveActivityController.endLeftovers()
         let dependencies = AppDependencies.live()
         self.dependencies = dependencies
         let navigation = AppNavigation(customExercises: dependencies.customExercises)

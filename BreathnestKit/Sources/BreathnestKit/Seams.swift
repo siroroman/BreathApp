@@ -22,12 +22,15 @@ public protocol SoundPlayer {
     /// Holds the audio session open under the cues while the scene is not active, so the app keeps running in the
     /// background (ADR 0004). `stop` ends it. Does nothing by default.
     func startKeepAlive()
+    /// Ends what `startKeepAlive` started, and leaves the cues that play. Does nothing by default.
+    func stopKeepAlive()
     /// One value each time the audio session is interrupted (a call, Siri): the Session pauses. Empty by default.
     func interruptions() -> AsyncStream<Void>
 }
 
 public extension SoundPlayer {
     func startKeepAlive() {}
+    func stopKeepAlive() {}
     func interruptions() -> AsyncStream<Void> { AsyncStream { $0.finish() } }
 }
 
@@ -36,7 +39,7 @@ public extension SoundPlayer {
 /// Activities are off. The name is the text of the Exercise, looked up by the caller.
 @MainActor
 public protocol SessionActivity {
-    func start(exerciseName: String, state: SessionActivityState)
+    func start(exerciseName: String, pattern: Pattern, state: SessionActivityState)
     func update(_ state: SessionActivityState)
     func end()
 }

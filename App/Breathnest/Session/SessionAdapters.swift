@@ -73,6 +73,8 @@ struct AppDependencies {
     let notificationRouter: NotificationRouter
     /// One entry per completed Session (#58).
     let log: LogStore
+    /// The Live Activity of a Session (ADR 0004).
+    let activity: any SessionActivity
 
     @MainActor
     static func live(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppDependencies {
@@ -98,7 +100,8 @@ struct AppDependencies {
                 knownExerciseIDs: { Set(Exercise.builtIn.map(\.id) + customExercises.records.map(\.id)) }
             ),
             notificationRouter: router,
-            log: LogStore(store: logStore(arguments: arguments))
+            log: LogStore(store: logStore(arguments: arguments)),
+            activity: LiveActivityController()
         )
     }
 
@@ -113,7 +116,9 @@ struct AppDependencies {
                 log.recordCompleted(
                     exercise: exercise, length: length, customName: customExercises.record(withID: exercise.id)?.name
                 )
-            }
+            },
+            activity: activity,
+            activityName: ExerciseText.name(of: exercise, custom: customExercises.record(withID: exercise.id))
         )
     }
 

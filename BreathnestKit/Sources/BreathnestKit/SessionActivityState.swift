@@ -6,6 +6,10 @@ import Foundation
 public struct SessionActivityState: Codable, Hashable, Sendable {
     /// The Phase to show; nil in the Lead-in, or when the app cannot keep it current (Sound off, in the background).
     public let phase: PhaseKind?
+    /// Where the Session is in its Pattern, for the progress ring; nil with `phase`. The fraction is as it was when
+    /// this state was made: nothing updates it until the next Phase, so the ring shows whole Phases.
+    public let phaseIndex: Int?
+    public let fractionOfPhase: Double
     public let isLeadIn: Bool
     public let isPaused: Bool
     /// When the breathing part starts, or would have started: the start of the progress interval.
@@ -26,6 +30,8 @@ public struct SessionActivityState: Codable, Hashable, Sendable {
         isLeadIn = snapshot.phase == nil && leadIn > 0
         isPaused = snapshot.state == .paused
         phase = showsPhase ? snapshot.phase?.kind : nil
+        phaseIndex = showsPhase ? snapshot.phaseIndex : nil
+        fractionOfPhase = showsPhase ? snapshot.fractionOfPhase : 0
         endsAt = now.addingTimeInterval(leadIn + left)
         startsAt = endsAt.addingTimeInterval(-total.seconds)
     }
