@@ -19,6 +19,26 @@ public protocol ScreenAwake {
 public protocol SoundPlayer {
     func play(_ sound: SoundID, events: [SoundEvent])
     func stop()
+    /// Holds the audio session open under the cues while the scene is not active, so the app keeps running in the
+    /// background (ADR 0004). `stop` ends it. Does nothing by default.
+    func startKeepAlive()
+    /// One value each time the audio session is interrupted (a call, Siri): the Session pauses. Empty by default.
+    func interruptions() -> AsyncStream<Void>
+}
+
+public extension SoundPlayer {
+    func startKeepAlive() {}
+    func interruptions() -> AsyncStream<Void> { AsyncStream { $0.finish() } }
+}
+
+/// The Live Activity of a Session (ADR 0004). `start` shows it, `update` follows a Phase change, Pause or Resume,
+/// `end` removes it. The app's adapter is ActivityKit; each call is safe to repeat and does nothing where Live
+/// Activities are off. The name is the text of the Exercise, looked up by the caller.
+@MainActor
+public protocol SessionActivity {
+    func start(exerciseName: String, state: SessionActivityState)
+    func update(_ state: SessionActivityState)
+    func end()
 }
 
 /// Plays the Haptic plan on the phone. `play` starts one Phase's haptic; `stop` silences what is playing, for

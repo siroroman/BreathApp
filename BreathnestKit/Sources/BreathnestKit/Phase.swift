@@ -1,5 +1,5 @@
 /// What the user does during a Phase.
-public enum PhaseKind: Sendable, Hashable, CaseIterable {
+public enum PhaseKind: Sendable, Hashable, CaseIterable, Codable {
     case inhale
     case hold
     case exhale
