@@ -4,7 +4,7 @@ status: accepted
 
 # A Session keeps running in the background on audio, with a Live Activity that works without the app running
 
-While **Sound** is on, a Session holds a `playback` audio session (the `audio` background mode) and keeps running with the screen locked. While **Sound** is off it does not: the app is suspended, the Session's clock is still a pure function of time, and the Live Activity counts down by itself. A Live Activity follows the Session in both cases. **Haptics** do not play in the background.
+While **Sound** is on, a Session holds a `playback` audio session (the `audio` background mode) and keeps running with the screen locked. While **Sound** is off it does not: the app is suspended, the Session's clock is still a pure function of time, and the Live Activity counts down by itself. A Live Activity follows the Session in both cases. **Haptics** are attempted in the background only while Sound is on.
 
 Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverses the foreground-only recommendation of the research note [`ios-26-session-constraints.md`](../product/research/ios-26-session-constraints.md) (sections 2 and 3), which assumed a Session with no sound. Sound exists since #211.
 
@@ -32,9 +32,9 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 - Nothing ends or announces the Session while the app is suspended. A local notification at the end is a possible follow-up and is not built here.
 - A call is not detected without an audio session (nothing to interrupt), so with Sound off a call does not pause the Session. With Sound on, the interruption notification pauses it.
 
-### Haptics in the background: nothing
+### Haptics in the background: played while the app runs, to be confirmed on a device
 
-Core Haptics stops with the app going to the background and has no background mode ([research note, section 4](../product/research/ios-26-session-constraints.md)). `UIFeedbackGenerator` does not run there either. The closest allowed substitute is the Session sound. So in the background no haptic plays, with Sound on or off: `SessionViewModel` plays none while the scene is not active, and a catch-up after a gap counts the Phases it crossed and plays none. The Haptics switch keeps its value.
+Core Haptics has no background mode and the research note (section 4) says the engine stops when the app is suspended. While Sound is on the app is not suspended (audio mode, above), so `SessionViewModel` keeps asking for each Phase's haptic and `CoreHapticsPlayer` starts the engine on every `play`. Whether the system lets the engine run for an app in the background on the audio mode is **not documented and not tested**: it needs a physical iPhone (Device QA #36). If it does not, the haptic is silently lost and the Session sound carries the Phase. With Sound off the app is suspended, so no haptic plays; nothing substitutes for it. `UIFeedbackGenerator` does not run in the background either. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value.
 
 ### Pause, interruptions and the end
 
