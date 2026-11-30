@@ -7,7 +7,7 @@ import Observation
 @MainActor
 @Observable
 final class ExerciseDetailViewModel {
-    let exercise: Exercise
+    private(set) var exercise: Exercise
     private(set) var selectedDuration: Duration
     @ObservationIgnored private let settings: AppSettingsStore
     @ObservationIgnored private let lastSession: LastSessionStore
@@ -17,6 +17,11 @@ final class ExerciseDetailViewModel {
         self.settings = settings
         self.lastSession = lastSession
         selectedDuration = exercise.defaultPickerDuration
+    }
+
+    /// The saved Exercise was edited: the Pattern and the Cycles follow, the chosen length stays.
+    func update(exercise: Exercise) {
+        self.exercise = exercise
     }
 
     var isHapticsOn: Bool { settings.settings.isHapticsOn }
