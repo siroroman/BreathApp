@@ -7,8 +7,10 @@ struct ExerciseDetailView: View {
     @State private var session: SessionViewModel?
     @State private var isSoundsOpen = false
     @State private var isPickerOpen = false
+    @State private var isEditing = false
+    @State private var isConfirmingDelete = false
     private let dependencies: AppDependencies
-    private let custom: CustomExerciseRecord?
+    private let savedCustom: CustomExerciseRecord?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -16,10 +18,15 @@ struct ExerciseDetailView: View {
 
     init(exercise: Exercise, custom: CustomExerciseRecord? = nil, dependencies: AppDependencies) {
         self.dependencies = dependencies
-        self.custom = custom
+        savedCustom = custom
         _viewModel = State(initialValue: ExerciseDetailViewModel(
             exercise: exercise, settings: dependencies.settings, lastSession: dependencies.lastSession
         ))
+    }
+
+    /// The saved record, read live so an edit made from this sheet shows at once.
+    private var custom: CustomExerciseRecord? {
+        savedCustom.flatMap { dependencies.customExercises.record(withID: $0.id) }
     }
 
     var body: some View {
@@ -38,6 +45,7 @@ struct ExerciseDetailView: View {
                     settingsGroup(scale: scale)
                     Spacer(minLength: 0)
                     startButton(scale: scale)
+                    if let custom { deleteButton(custom, scale: scale) }
                 }
                 .padding(.top, 10)
                 .padding(.horizontal, 20)
@@ -52,22 +60,77 @@ struct ExerciseDetailView: View {
         .presentationDragIndicator(.hidden)
         .presentationCornerRadius(38)
         .presentationBackground(Color(.bg))
+        .sheet(isPresented: $isEditing) {
+            if let custom {
+                NewExerciseView(editing: custom) { edited in
+                    dependencies.customExercises.update(edited)
+                    viewModel.update(exercise: edited.exercise)
+                }
+            }
+        }
+        .confirmationDialog(
+            Text("detail.delete.confirm.title \(custom?.name ?? "")"), isPresented: $isConfirmingDelete,
+            titleVisibility: .visible
+        ) {
+            Button("detail.delete", role: .destructive) {
+                if let custom {
+                    dependencies.customExercises.delete(id: custom.id)
+                    Task { await dependencies.reminders.start() }
+                }
+                dismiss()
+            }
+        } message: {
+            Text("detail.delete.confirm.message")
+        }
         // Closing the cover leaves the sheet as it was, with the same Duration and Haptics choice.
         .fullScreenCover(item: $session) { session in
             SessionView(viewModel: session, dependencies: dependencies, custom: custom) { self.session = nil }
         }
     }
 
+    /// Cancel on the left; a custom Exercise also has Edit on the right (built-in Exercises have none).
     private var cancelButton: some View {
-        Button {
-            dismiss()
-        } label: {
-            Text("common.cancel")
-                .designFont(.body, 17, weight: .medium)
-                .foregroundStyle(Color(.ring))
-                .frame(minHeight: 44, alignment: .leading)
+        HStack {
+            Button {
+                dismiss()
+            } label: {
+                Text("common.cancel")
+                    .designFont(.body, 17, weight: .medium)
+                    .foregroundStyle(Color(.ring))
+                    .frame(minHeight: 44, alignment: .leading)
+            }
+            .accessibilityIdentifier("detail.cancelButton")
+            Spacer(minLength: 8)
+            if let custom {
+                Button {
+                    isEditing = true
+                } label: {
+                    Text("detail.edit")
+                        .designFont(.body, 17, weight: .medium)
+                        .foregroundStyle(Color(.ring))
+                        .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(ExerciseText.editLabel(name: custom.name))
+                .accessibilityIdentifier("detail.editButton")
+            }
         }
-        .accessibilityIdentifier("detail.cancelButton")
+    }
+
+    /// A plain destructive text button under Start, so it is never next to the main action.
+    private func deleteButton(_ custom: CustomExerciseRecord, scale: DesignScale) -> some View {
+        Button(role: .destructive) {
+            isConfirmingDelete = true
+        } label: {
+            Text("detail.delete")
+                .designFont(.body, 17, weight: .medium)
+                .foregroundStyle(.red)
+                .frame(maxWidth: .infinity, minHeight: scale(44, 76))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ExerciseText.deleteLabel(name: custom.name))
+        .accessibilityIdentifier("detail.deleteButton")
     }
 
     private var header: some View {

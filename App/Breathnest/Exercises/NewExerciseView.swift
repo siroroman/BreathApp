@@ -3,8 +3,15 @@ import SwiftUI
 
 /// Screen 8 of the design: the New exercise sheet. Name, Icon, Description and the Pattern in seconds.
 struct NewExerciseView: View {
-    @State private var viewModel = NewExerciseViewModel()
+    @State private var viewModel: NewExerciseViewModel
     let save: (CustomExerciseRecord) -> Void
+
+    /// `editing` fills the sheet with a saved Exercise: the title reads Edit exercise, the button Save, and the
+    /// saved record keeps its ID.
+    init(editing: CustomExerciseRecord? = nil, save: @escaping (CustomExerciseRecord) -> Void) {
+        _viewModel = State(initialValue: NewExerciseViewModel(editing: editing))
+        self.save = save
+    }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -21,7 +28,7 @@ struct NewExerciseView: View {
                         .frame(minHeight: 44, alignment: .leading)
                 }
                 .accessibilityIdentifier("newExercise.cancelButton")
-                Text("newExercise.title")
+                Text(viewModel.isEditing ? "editExercise.title" : "newExercise.title")
                     .designFont(.title, 30, weight: .bold, tracking: -0.02, lineHeight: 1.15)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("newExercise.title")
@@ -179,7 +186,7 @@ struct NewExerciseView: View {
                 dismiss()
             }
         } label: {
-            Text("newExercise.add")
+            Text(viewModel.isEditing ? "editExercise.save" : "newExercise.add")
                 .designFont(.title3, 19, weight: .semibold)
                 .foregroundStyle(Color(.bg))
                 .frame(maxWidth: .infinity, minHeight: scale(54, 96))

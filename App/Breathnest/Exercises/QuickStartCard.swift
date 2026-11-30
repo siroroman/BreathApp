@@ -26,7 +26,7 @@ struct QuickStartCard: View {
             Text("quickStart.title")
                 .designFont(.footnote, 13, lineHeight: 1.25)
                 .foregroundStyle(Color(.fg2))
-            Text(verbatim: ExerciseText.name(of: viewModel.exercise))
+            Text(verbatim: ExerciseText.name(of: viewModel.exercise, custom: viewModel.custom))
                 .designFont(.body, 17, weight: .semibold, lineHeight: 1.25)
                 .foregroundStyle(Color(.fg))
             Text(verbatim: ExerciseText.quickStartSummary(
@@ -39,7 +39,7 @@ struct QuickStartCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(String(localized: "quickStart.title")), "
                 + ExerciseText.spokenQuickStart(
-                    exercise: viewModel.exercise, requested: viewModel.requested,
+                    exercise: viewModel.exercise, custom: viewModel.custom, requested: viewModel.requested,
                     isHapticsOn: viewModel.isHapticsOn
                 )))
         .accessibilityIdentifier("quickStart.summary")
