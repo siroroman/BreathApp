@@ -31,6 +31,15 @@ final class EditDeleteExerciseUITests: XCTestCase {
         XCTAssertFalse(app.buttons["detail.deleteButton"].exists)
     }
 
+    func testDeleteIsNotOnTheDetailSheetNorOnTheNewExerciseSheet() {
+        let app = openSavedExercise()
+        XCTAssertFalse(app.buttons["detail.deleteButton"].exists)
+        app.buttons["detail.cancelButton"].tap()
+        app.buttons["exercises.customRow"].tap()
+        XCTAssertTrue(app.staticTexts["newExercise.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["newExercise.deleteButton"].exists)
+    }
+
     func testEditSheetIsFilledAndPassesTheAudit() throws {
         let app = openSavedExercise()
         let edit = app.buttons["detail.editButton"]
@@ -61,7 +70,10 @@ final class EditDeleteExerciseUITests: XCTestCase {
 
     func testDeleteAsksFirstAndRemovesTheRow() {
         let app = openSavedExercise()
-        app.buttons["detail.deleteButton"].tap()
+        app.buttons["detail.editButton"].tap()
+        let delete = app.buttons["newExercise.deleteButton"]
+        XCTAssertEqual(delete.label, "Delete Evening calm")
+        delete.tap()
         let confirm = app.buttons["Delete"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         confirm.tap()

@@ -47,7 +47,8 @@ public struct QuickStart: Sendable, Hashable {
 }
 
 public extension LastSession {
-    /// An Exercise ID that is not a built-in Exercise gives Box breathing at 5 min (rule F5).
+    /// An Exercise ID that is not a built-in Exercise gives Box breathing at 5 min (rule F5). The app resolves the
+    /// ID of a saved custom Exercise before it asks this.
     var quickStart: QuickStart {
         guard let exercise = Exercise.builtIn.first(where: { $0.id == exerciseID }) else {
             return QuickStart(exercise: .box, requested: Exercise.box.defaultDuration)

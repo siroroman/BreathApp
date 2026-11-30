@@ -5,12 +5,21 @@ import SwiftUI
 struct NewExerciseView: View {
     @State private var viewModel: NewExerciseViewModel
     let save: (CustomExerciseRecord) -> Void
+    /// Only when editing: deletes the saved Exercise. The sheet asks first.
+    private let delete: (() -> Void)?
+    private let savedName: String?
+    @State private var isConfirmingDelete = false
 
     /// `editing` fills the sheet with a saved Exercise: the title reads Edit exercise, the button Save, and the
     /// saved record keeps its ID.
-    init(editing: CustomExerciseRecord? = nil, save: @escaping (CustomExerciseRecord) -> Void) {
+    init(
+        editing: CustomExerciseRecord? = nil, save: @escaping (CustomExerciseRecord) -> Void,
+        delete: (() -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: NewExerciseViewModel(editing: editing))
         self.save = save
+        self.delete = editing == nil ? nil : delete
+        savedName = editing?.name
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -39,6 +48,7 @@ struct NewExerciseView: View {
                     patternGroup(scale: scale)
                 }
                 addButton(scale: scale)
+                if delete != nil { deleteButton(scale: scale) }
             }
             .padding(.top, 10)
             .padding(.horizontal, 20)
@@ -50,6 +60,34 @@ struct NewExerciseView: View {
         .presentationDetents([.large])
         .presentationCornerRadius(38)
         .presentationBackground(Color(.bg))
+        .confirmationDialog(
+            Text("detail.delete.confirm.title \(savedName ?? "")"), isPresented: $isConfirmingDelete,
+            titleVisibility: .visible
+        ) {
+            Button("detail.delete", role: .destructive) {
+                delete?()
+                dismiss()
+            }
+        } message: {
+            Text("detail.delete.confirm.message")
+        }
+    }
+
+    /// A plain destructive text button under Save, only when editing: Delete is one step into edit mode, never next
+    /// to Start.
+    private func deleteButton(scale: DesignScale) -> some View {
+        Button(role: .destructive) {
+            isConfirmingDelete = true
+        } label: {
+            Text("detail.delete")
+                .designFont(.body, 17, weight: .medium)
+                .foregroundStyle(.red)
+                .frame(maxWidth: .infinity, minHeight: scale(44, 76))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ExerciseText.deleteLabel(name: savedName ?? ""))
+        .accessibilityIdentifier("newExercise.deleteButton")
     }
 
     private func label(_ key: LocalizedStringKey) -> some View {
