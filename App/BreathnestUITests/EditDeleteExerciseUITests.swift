@@ -42,7 +42,8 @@ final class EditDeleteExerciseUITests: XCTestCase {
         // Left out: contrast, clipped text and element descriptions. The New exercise sheet fails the same audit
         // already (its stepper buttons read their identifier, not "Increase hold after inhale"), and the edit sheet
         // is the same layout. Tracked as a follow-up, not part of #236.
-        try app.performAccessibilityAudit(for: .all.subtracting([.contrast, .textClipped, .sufficientElementDescription]))
+        let skipped: XCUIAccessibilityAuditType = [.contrast, .textClipped, .sufficientElementDescription]
+        try app.performAccessibilityAudit(for: .all.subtracting(skipped))
     }
 
     func testSavingAnEditChangesTheDetailAndTheList() {

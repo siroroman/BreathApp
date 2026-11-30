@@ -82,7 +82,8 @@ final class NewExerciseViewModel {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         return CustomExerciseRecord(
-            id: editing?.id ?? UUID().uuidString, name: trimmed, icon: icon, description: details.trimmingCharacters(in: .whitespacesAndNewlines),
+            id: editing?.id ?? UUID().uuidString, name: trimmed, icon: icon,
+            description: details.trimmingCharacters(in: .whitespacesAndNewlines),
             inhale: inhale, holdAfterInhale: holdAfterInhale, exhale: exhale, holdAfterExhale: holdAfterExhale
         )
     }
