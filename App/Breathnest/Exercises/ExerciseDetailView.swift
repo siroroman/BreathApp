@@ -63,6 +63,8 @@ struct ExerciseDetailView: View {
                 NewExerciseView(editing: custom, save: { edited in
                     dependencies.customExercises.update(edited)
                     viewModel.update(exercise: edited.exercise)
+                    // A scheduled notification carries the Exercise's name, so a rename must reach it.
+                    Task { await dependencies.reminders.start() }
                 }, delete: {
                     // Close this sheet first, so it never draws an Exercise that is already gone.
                     dismiss()
