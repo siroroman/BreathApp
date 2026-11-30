@@ -58,7 +58,8 @@ The current docs already describe iOS 27 in places. Where that matters for an iO
 - After the background transition callback returns, the app is suspended shortly after. Callbacks get about five seconds. `beginBackgroundTask` can extend that to finish critical work; it is for finishing tasks, not for running a timer. Doc pages: "Extending your app's background execution time", `backgroundTimeRemaining` (system conditions may end it earlier).
 - Background execution time is only granted to apps with specific capabilities (audio, location, VoIP, accessories, and so on). A breathing timer is not on the list; audio playback is. Doc page: "Preparing your UI to run in the background". With the `playback` audio category plus the `audio` value in `UIBackgroundModes`, audio continues when the screen locks; with the `ambient` category the screen lock silences it. Doc pages: `AVAudioSession.Category.playback`, `.ambient`.
 - App Review Guideline 2.5.4 says background services may only be used for their intended purposes (VoIP, audio playback, location, task completion, local notifications and so on). A silent timer with an audio background mode would be a review risk (my inference from this guideline, not an Apple statement).
-- The tracer bullet has no sound, so the Session cannot continue in the background.
+- The tracer bullet has no sound, so the Session cannot continue in the background. **Superseded by [ADR 0004](../../adr/0004-session-runs-in-the-background.md) (#235):** with Session sound on, the `audio` mode keeps the Session running in the background; with Sound off it does not, and a Live Activity carries the time. The findings of this section still hold.
+- Live Activities were out of scope for v1 per the brief; [ADR 0004](../../adr/0004-session-runs-in-the-background.md) brings them in.
 - A background app can be terminated at any time. State preservation data may also be discarded by the system. Doc page: "Preserving your app's UI across launches".
 - The page for `applicationWillResignActive(_:)` marks it deprecated as of iOS 26 and says to use the scene delegate method when scenes are in use. SwiftUI apps use `ScenePhase`, so nothing extra is needed (my reading). I checked only that one method, not the rest of the app-delegate lifecycle. Doc page: `applicationWillResignActive(_:)`.
 
@@ -88,7 +89,7 @@ The current docs already describe iOS 27 in places. Where that matters for an iO
 
 **Recommended approach**
 
-- One code path: "scene is not active" means pause. Do not try to tell a call from Siri from a banner; the cause is not needed to decide what to do. Apple's pages say calls and system alerts make the app inactive and that timers should pause then; for Siri, banners and Control Center nothing is documented (table above), so pausing on any non-active scene is the conservative reading.
+- *(Replaced by [ADR 0004](../../adr/0004-session-runs-in-the-background.md): lock and Home no longer pause; a call or audio interruption does.)* One code path: "scene is not active" means pause. Do not try to tell a call from Siri from a banner; the cause is not needed to decide what to do. Apple's pages say calls and system alerts make the app inactive and that timers should pause then; for Siri, banners and Control Center nothing is documented (table above), so pausing on any non-active scene is the conservative reading.
 - Do not auto-resume after an interruption. The person may have missed several Phases; a silent restart mid-Phase is disorienting. Whether to resume mid-Phase, at the start of the Phase or at the start of the Cycle is a design question for #11.
 - Keep the audio-session handling out of the tracer bullet. When sound is added, adopt the interruption and route-change notifications at that point.
 
