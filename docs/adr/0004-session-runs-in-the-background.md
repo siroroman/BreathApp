@@ -22,7 +22,7 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 ### Sound on: the app keeps running
 
 - The Info.plist has `UIBackgroundModes` = `audio`. `AVSoundPlayer` already uses `.playback` with `.mixWithOthers`.
-- When the scene leaves `.active`, `SoundPlayer.startKeepAlive()` plays a silent looping buffer under the audible cues, so the audio session stays active between two cues. The loop stops when the scene is `.active` again and at Pause, Stop and Done. The app then keeps its ticker, plays the cue of every Phase and updates the Live Activity at each Phase change.
+- When the scene leaves `.active`, `SoundPlayer.startKeepAlive()` plays a silent looping buffer under the audible cues, so the audio session stays active between two cues. The loop stops when the scene is `.active` again and at Pause, Stop and Done. The app then keeps its clock (the display link is silent while no frame is drawn, so a 250 ms timer ticks beside it), plays the cue of every Phase and updates the Live Activity at each Phase change.
 - **App Review risk (Guideline 2.5.4).** The silent loop alone would be a background service used for a purpose it was not granted for. Here it carries a feature that is audible (the Phase cues, which the user chose by leaving Sound on), and it ends with the Session. It is only used while Sound is on. If review rejects it, the fallback is the Sound-off behaviour below for every Session, with the cues scheduled ahead on the audio clock only for the Phase that is playing. This needs a build on App Review to be confirmed; no document settles it in advance.
 
 ### Sound off: no background execution, the Live Activity carries the Session
@@ -42,7 +42,7 @@ Core Haptics has no background mode and the research note (section 4) says the e
 - A phone call or another audio interruption pauses the Session (`SoundPlayer.interruptions()`), and the Live Activity shows it as paused. Nothing resumes it by itself, as before.
 - The Live Activity ends at Done or Stop. ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
 - The idle timer is cleared when the Session ends, as before.
-- A Pause/Stop control on the Live Activity is not built: an `AppIntent` that runs in the app process would need the same keep-alive guarantees. A candidate for a later ticket.
+- The Live Activity has Pause (Resume) and Finish buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming while the scene is away starts the keep-alive again.
 
 ## Consequences
 

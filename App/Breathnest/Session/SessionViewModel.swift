@@ -160,6 +160,8 @@ final class SessionViewModel {
 
     func resume(now: ContinuousClock.Instant) {
         engine.resume(at: fed(now))
+        // Pause released the audio session. Resumed from the Lock Screen, the app must be kept running again.
+        if !isSceneActive, settings.settings.isSoundOn { sounds.startKeepAlive() }
         refresh()
     }
 

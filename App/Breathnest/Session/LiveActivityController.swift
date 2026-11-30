@@ -13,7 +13,9 @@ final class LiveActivityController: SessionActivity {
         activity = try? Activity.request(
             attributes: SessionActivityAttributes(
                 exerciseName: exerciseName, phaseKinds: pattern.phases.map(\.kind),
-                phaseSeconds: pattern.phases.map { Double($0.duration.components.seconds) + Double($0.duration.components.attoseconds) / 1e18 }
+                phaseSeconds: pattern.phases.map {
+                    Double($0.duration.components.seconds) + Double($0.duration.components.attoseconds) / 1e18
+                }
             ),
             content: Self.content(state),
             pushType: nil

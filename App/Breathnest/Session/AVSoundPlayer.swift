@@ -116,7 +116,9 @@ final class AVSoundPlayer: NSObject, SoundPlayer, AVAudioPlayerDelegate {
     private static let silence: Data = {
         let samples = 8000
         var data = Data()
-        func append<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
+        func append(_ value: some FixedWidthInteger) {
+            withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) }
+        }
         data.append(contentsOf: Array("RIFF".utf8)); append(UInt32(36 + samples * 2))
         data.append(contentsOf: Array("WAVEfmt ".utf8)); append(UInt32(16)); append(UInt16(1)); append(UInt16(1))
         append(UInt32(8000)); append(UInt32(16000)); append(UInt16(2)); append(UInt16(16))

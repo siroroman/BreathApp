@@ -2,8 +2,10 @@ import BreathnestKit
 import UIKit
 import UserNotifications
 
-/// Yields the time once per screen frame (ADR 0002). The display link lives on the main run loop and stops when
-/// the consumer's task is cancelled.
+/// Yields the time once per screen frame (ADR 0002), and four times a second from a timer besides. No frame is
+/// drawn while the screen is locked or the app is in the background, so there the display link is silent; the timer
+/// keeps the Session's clock going while the audio session keeps the app running (ADR 0004). Both stop when the
+/// consumer's task is cancelled. A tick that repeats the time of the last one changes nothing.
 struct DisplayLinkTicker: Ticker {
     func ticks() -> AsyncStream<ContinuousClock.Instant> {
         AsyncStream { continuation in
@@ -12,7 +14,14 @@ struct DisplayLinkTicker: Ticker {
                 driver.start()
                 return driver
             }
+            let timer = Task {
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    continuation.yield(.now)
+                }
+            }
             continuation.onTermination = { _ in
+                timer.cancel()
                 Task { @MainActor in await driver.value.stop() }
             }
         }

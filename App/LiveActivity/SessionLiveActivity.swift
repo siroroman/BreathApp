@@ -105,7 +105,9 @@ private struct Buttons: View {
                 }
                 .tint(Color(.ring))
                 Button(intent: FinishSessionIntent()) {
-                    Text("activity.finish").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 28)
+                    Text("activity.finish")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 28)
                 }
                 .tint(Color(.fg2))
             }

@@ -681,6 +681,23 @@ private final class RecordingActivity: SessionActivity {
         #expect(sounds.keepAliveStops == 1)
     }
 
+    @Test func resumingWhileTheSceneIsAwayKeepsTheAppRunningAgain() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.pause(now: at(5))
+        viewModel.resume(now: at(6))
+        #expect(sounds.keepAliveStarts == 2)
+    }
+
+    @Test func resumingWithTheSceneActiveStartsNoKeepAlive() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3))
+        viewModel.pause(now: at(5))
+        viewModel.resume(now: at(6))
+        #expect(sounds.keepAliveStarts == 0)
+    }
+
     @Test func soundOffStartsNoKeepAlive() {
         let (viewModel, sounds, _) = make(isSoundOn: false)
         viewModel.sceneChanged(isActive: false, now: at(1))
