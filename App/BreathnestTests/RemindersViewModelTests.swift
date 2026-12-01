@@ -25,10 +25,12 @@ private final class StubNotifier: ReminderNotifier {
     var requestCount: Int { state.withLock { $0.requestCount } }
     var scheduled: [ReminderRequest] { state.withLock { $0.scheduled } }
     var cancelled: [String] { state.withLock { $0.cancelled } }
+
     /// Runs once, inside the first `cancel`, to switch a Reminder while a sync is suspended.
     func onFirstCancel(_ action: @escaping @MainActor @Sendable () async -> Void) {
         state.withLock { $0.onFirstCancel = action }
     }
+
     func set(permission: NotificationPermission) { state.withLock { $0.permission = permission } }
 
     func permission() async -> NotificationPermission { state.withLock { $0.permission } }
@@ -41,6 +43,7 @@ private final class StubNotifier: ReminderNotifier {
     }
 
     func schedule(_ requests: [ReminderRequest]) async { state.withLock { $0.scheduled += requests } }
+
     func cancel(identifiers: [String]) async {
         let action = state.withLock { state in
             state.cancelled += identifiers
