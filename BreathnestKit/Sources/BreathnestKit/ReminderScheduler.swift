@@ -46,6 +46,11 @@ public struct ReminderScheduler: Sendable {
     /// otherwise (rule F5: an unknown Exercise is not scheduled, and the Reminder is not deleted).
     public func apply(_ reminder: Reminder, knownExerciseIDs: Set<String>) async {
         await cancel(reminder)
+        await schedule(reminder, knownExerciseIDs: knownExerciseIDs)
+    }
+
+    /// The scheduling half of `apply`, for a caller that checks the Reminder again after the cancel.
+    public func schedule(_ reminder: Reminder, knownExerciseIDs: Set<String>) async {
         guard reminder.isEnabled, knownExerciseIDs.contains(reminder.exerciseID) else { return }
         let requests = reminder.weekdays.sorted().map {
             ReminderRequest(

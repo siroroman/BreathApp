@@ -37,6 +37,20 @@ private final class RecordingNotifier: ReminderNotifier {
         ))
     }
 
+    @Test func scheduleAloneAddsTheRequestsWithoutCancellingFirst() async throws {
+        let notifier = RecordingNotifier()
+        try await ReminderScheduler(notifier: notifier).schedule(reminder([2]), knownExerciseIDs: known)
+        #expect(notifier.calls == [.schedule([
+            ReminderRequest(identifier: "r1.2", hour: 7, minute: 30, weekday: 2, exerciseID: "box"),
+        ])])
+    }
+
+    @Test func aDisabledReminderIsNotScheduledByScheduleAlone() async throws {
+        let notifier = RecordingNotifier()
+        try await ReminderScheduler(notifier: notifier).schedule(reminder(enabled: false), knownExerciseIDs: known)
+        #expect(notifier.calls.isEmpty)
+    }
+
     @Test func anEnabledReminderSchedulesOneRequestPerChosenDay() async throws {
         let notifier = RecordingNotifier()
         try await ReminderScheduler(notifier: notifier).apply(reminder([2, 4]), knownExerciseIDs: known)

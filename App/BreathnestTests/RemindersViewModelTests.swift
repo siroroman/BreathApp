@@ -13,6 +13,9 @@ private final class StubNotifier: ReminderNotifier {
         var requestCount = 0
         var scheduled: [ReminderRequest] = []
         var cancelled: [String] = []
+        var pending: Set<String> = []
+        var onFirstCancel: (@MainActor @Sendable () async -> Void)?
+        var onFirstSchedule: (@MainActor @Sendable () async -> Void)?
     }
 
     private let state: Mutex<State>
@@ -24,6 +27,19 @@ private final class StubNotifier: ReminderNotifier {
     var requestCount: Int { state.withLock { $0.requestCount } }
     var scheduled: [ReminderRequest] { state.withLock { $0.scheduled } }
     var cancelled: [String] { state.withLock { $0.cancelled } }
+    /// What the system would still deliver: scheduled and not cancelled since.
+    var pending: Set<String> { state.withLock { $0.pending } }
+
+    /// Runs once, inside the first `cancel`, to switch a Reminder while a sync is suspended.
+    func onFirstCancel(_ action: @escaping @MainActor @Sendable () async -> Void) {
+        state.withLock { $0.onFirstCancel = action }
+    }
+
+    /// Runs once at the start of the first `schedule`, before it takes effect, like the adapter suspending per day.
+    func onFirstSchedule(_ action: @escaping @MainActor @Sendable () async -> Void) {
+        state.withLock { $0.onFirstSchedule = action }
+    }
+
     func set(permission: NotificationPermission) { state.withLock { $0.permission = permission } }
 
     func permission() async -> NotificationPermission { state.withLock { $0.permission } }
@@ -35,8 +51,27 @@ private final class StubNotifier: ReminderNotifier {
         }
     }
 
-    func schedule(_ requests: [ReminderRequest]) async { state.withLock { $0.scheduled += requests } }
-    func cancel(identifiers: [String]) async { state.withLock { $0.cancelled += identifiers } }
+    func schedule(_ requests: [ReminderRequest]) async {
+        let action = state.withLock { state in
+            defer { state.onFirstSchedule = nil }
+            return state.onFirstSchedule
+        }
+        await action?()
+        state.withLock { state in
+            state.scheduled += requests
+            state.pending.formUnion(requests.map(\.identifier))
+        }
+    }
+
+    func cancel(identifiers: [String]) async {
+        let action = state.withLock { state in
+            state.cancelled += identifiers
+            state.pending.subtract(identifiers)
+            defer { state.onFirstCancel = nil }
+            return state.onFirstCancel
+        }
+        await action?()
+    }
 }
 
 @MainActor
@@ -177,5 +212,29 @@ private final class StubNotifier: ReminderNotifier {
         await model.setEnabled(true, for: id)
         #expect(model.reminders.first?.isEnabled == false)
         #expect(model.permission == .denied)
+    }
+
+    @Test func aSwitchTurnedOffDuringASyncStaysCancelled() async throws {
+        let first = StubNotifier()
+        _ = await model(first).add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let notifier = StubNotifier()
+        let relaunched = model(notifier)
+        let id = try #require(relaunched.reminders.first?.id)
+        notifier.onFirstCancel { await relaunched.setEnabled(false, for: id) }
+        await relaunched.start()
+        #expect(relaunched.reminders.first?.isEnabled == false)
+        #expect(notifier.scheduled.isEmpty)
+    }
+
+    @Test func aSwitchTurnedOffWhileTheRemindersAreBeingScheduledLeavesNothingPending() async throws {
+        let first = StubNotifier()
+        _ = await model(first).add(hour: 7, minute: 30, weekdays: [2, 4], exerciseID: "box")
+        let notifier = StubNotifier()
+        let relaunched = model(notifier)
+        let id = try #require(relaunched.reminders.first?.id)
+        notifier.onFirstSchedule { await relaunched.setEnabled(false, for: id) }
+        await relaunched.start()
+        #expect(relaunched.reminders.first?.isEnabled == false)
+        #expect(notifier.pending.isEmpty)
     }
 }
