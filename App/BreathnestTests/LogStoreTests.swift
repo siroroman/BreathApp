@@ -41,4 +41,27 @@ import Testing
         store.recordCompleted(exercise: .box, length: .seconds(300), customName: nil)
         #expect(store.log.entries.count == 1)
     }
+
+    @Test func pastSessionsKeepTheirNameAndPatternAfterAnEditOrADelete() throws {
+        let custom = CustomExercisesViewModel(store: CustomExerciseStore(backing: InMemoryDocumentStore()))
+        let saved = try #require(CustomExerciseRecord(
+            name: "Evening calm", icon: .moon, description: "", inhale: 4, holdAfterInhale: 0, exhale: 6,
+            holdAfterExhale: 0
+        ))
+        custom.add(saved)
+        let store = LogStore(store: InMemoryDocumentStore(), now: { finished })
+        store.recordCompleted(exercise: saved.exercise, length: .seconds(300), customName: saved.name)
+
+        let edited = try #require(CustomExerciseRecord(
+            id: saved.id, name: "Night calm", icon: .moon, description: "", inhale: 5, holdAfterInhale: 0,
+            exhale: 8, holdAfterExhale: 0
+        ))
+        custom.update(edited)
+        custom.delete(id: saved.id)
+
+        let entry = store.log.entries[0]
+        #expect(entry.exerciseID == saved.id)
+        #expect(StatsText.name(of: entry) == "Evening calm")
+        #expect(entry.pattern == saved.exercise.pattern)
+    }
 }

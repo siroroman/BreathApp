@@ -9,6 +9,8 @@ struct ExercisesView: View {
 
     @State private var quickStart: QuickStartViewModel
     @State private var session: SessionViewModel?
+    /// The saved record of the Exercise the Quick Start Session runs, for its name.
+    @State private var sessionCustom: CustomExerciseRecord?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var isAddingExercise = false
     @State private var isSettingsOpen = false
@@ -17,7 +19,8 @@ struct ExercisesView: View {
         self.navigation = navigation
         self.dependencies = dependencies
         _quickStart = State(initialValue: QuickStartViewModel(
-            settings: dependencies.settings, lastSession: dependencies.lastSession
+            settings: dependencies.settings, lastSession: dependencies.lastSession,
+            customExercises: dependencies.customExercises
         ))
     }
 
@@ -52,6 +55,7 @@ struct ExercisesView: View {
                             exercise: quickStart.exercise,
                             requested: quickStart.requested
                         )
+                        sessionCustom = quickStart.custom
                     }
                     .padding(.bottom, 16)
                     VStack(spacing: 0) {
@@ -92,7 +96,7 @@ struct ExercisesView: View {
             NewExerciseView { dependencies.customExercises.add($0) }
         }
         .fullScreenCover(item: $session) { session in
-            SessionView(viewModel: session, dependencies: dependencies) { self.session = nil }
+            SessionView(viewModel: session, dependencies: dependencies, custom: sessionCustom) { self.session = nil }
         }
     }
 

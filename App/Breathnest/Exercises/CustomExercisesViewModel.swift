@@ -20,6 +20,20 @@ final class CustomExercisesViewModel {
         store.save(records)
     }
 
+    /// Replaces the record with the same ID, in place, so the list keeps its order. An unknown ID changes nothing.
+    func update(_ record: CustomExerciseRecord) {
+        guard let index = records.firstIndex(where: { $0.id == record.id }) else { return }
+        records[index] = record
+        store.save(records)
+    }
+
+    /// Removes the Exercise. Log entries keep their own copy of its name and Pattern (ADR 0003).
+    func delete(id: CustomExerciseRecord.ID) {
+        guard records.contains(where: { $0.id == id }) else { return }
+        records.removeAll { $0.id == id }
+        store.save(records)
+    }
+
     func record(withID id: String) -> CustomExerciseRecord? {
         records.first { $0.id == id }
     }
