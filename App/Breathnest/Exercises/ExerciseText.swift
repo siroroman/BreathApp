@@ -38,6 +38,16 @@ enum ExerciseText {
         }.joined(separator: separator)
     }
 
+    /// The VoiceOver label of the Edit button: `Edit Evening calm`.
+    static func editLabel(name: String) -> String {
+        String(localized: "detail.edit.a11y \(name)")
+    }
+
+    /// The VoiceOver label of the Delete button: `Delete Evening calm`.
+    static func deleteLabel(name: String) -> String {
+        String(localized: "detail.delete.a11y \(name)")
+    }
+
     /// The VoiceOver hint of a row.
     static var rowHint: String {
         String(localized: "exercises.row.hint")
@@ -93,9 +103,10 @@ enum ExerciseText {
 
     /// What VoiceOver reads for the text of the card: `Box breathing, 5 minutes, Haptics on`.
     static func spokenQuickStart(
-        exercise: Exercise, requested: Duration, isHapticsOn: Bool, locale: Locale = .current
+        exercise: Exercise, custom: CustomExerciseRecord? = nil, requested: Duration, isHapticsOn: Bool,
+        locale: Locale = .current
     ) -> String {
-        [name(of: exercise), spokenLength(requested, locale: locale), hapticsState(isOn: isHapticsOn)]
+        [name(of: exercise, custom: custom), spokenLength(requested, locale: locale), hapticsState(isOn: isHapticsOn)]
             .joined(separator: ", ")
     }
 

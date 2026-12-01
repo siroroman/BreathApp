@@ -135,4 +135,20 @@ import Testing
         viewModel.sessionStarted()
         #expect(lastSession.quickStart.requested == .seconds(1020))
     }
+
+    @Test func anEditedExerciseChangesThePatternAndKeepsTheChosenLength() throws {
+        let saved = try #require(CustomExerciseRecord(
+            name: "Calm", icon: .sun, description: "", inhale: 4, holdAfterInhale: 0, exhale: 4, holdAfterExhale: 0
+        ))
+        let viewModel = makeViewModel(saved.exercise)
+        viewModel.select(minutes: 12)
+        let edited = try #require(CustomExerciseRecord(
+            id: saved.id, name: "Calm", icon: .sun, description: "", inhale: 6, holdAfterInhale: 0, exhale: 6,
+            holdAfterExhale: 0
+        ))
+        viewModel.update(exercise: edited.exercise)
+        #expect(viewModel.exercise == edited.exercise)
+        #expect(viewModel.selectedMinutes == 12)
+        #expect(viewModel.sessionLength == edited.exercise.sessionLength(for: .seconds(720)))
+    }
 }

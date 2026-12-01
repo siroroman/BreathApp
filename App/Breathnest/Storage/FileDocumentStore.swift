@@ -12,8 +12,15 @@ struct FileDocumentStore: DocumentStore {
         URL.applicationSupportDirectory.appending(path: "Breathnest", directoryHint: .isDirectory)
     }
 
+    /// The DEBUG launch argument `-ResetSavedData` deletes the file first, so a UI test starts with no custom Exercise.
     static var customExercises: FileDocumentStore {
-        FileDocumentStore(url: directory.appending(path: "custom-exercises.json"))
+        let store = FileDocumentStore(url: directory.appending(path: "custom-exercises.json"))
+        #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-ResetSavedData") {
+                try? FileManager.default.removeItem(at: store.url)
+            }
+        #endif
+        return store
     }
 
     static var log: FileDocumentStore {

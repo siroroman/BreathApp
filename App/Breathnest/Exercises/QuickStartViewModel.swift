@@ -8,14 +8,19 @@ import Observation
 final class QuickStartViewModel {
     @ObservationIgnored private let settings: AppSettingsStore
     @ObservationIgnored private let lastSession: LastSessionStore
+    @ObservationIgnored private let customExercises: CustomExercisesViewModel
 
-    init(settings: AppSettingsStore, lastSession: LastSessionStore) {
+    init(settings: AppSettingsStore, lastSession: LastSessionStore, customExercises: CustomExercisesViewModel) {
         self.settings = settings
         self.lastSession = lastSession
+        self.customExercises = customExercises
     }
 
-    var exercise: Exercise { lastSession.quickStart.exercise }
-    var requested: Duration { lastSession.quickStart.requested }
+    /// The saved custom Exercise the last Session used, read live so an edit shows at once. `nil` for a built-in
+    /// Exercise and for a custom one that was deleted (ADR 0003, F5: the card then offers Box breathing at 5 min).
+    var custom: CustomExerciseRecord? { customExercises.record(withID: lastSession.last.exerciseID) }
+    var exercise: Exercise { custom?.exercise ?? lastSession.quickStart.exercise }
+    var requested: Duration { custom == nil ? lastSession.quickStart.requested : lastSession.last.requested }
     var isHapticsOn: Bool { settings.settings.isHapticsOn }
 
     /// Start begins the Session with this choice, so it counts as the last Session again.
