@@ -39,6 +39,49 @@ private final class RecordingSounds: SoundPlayer {
     func stop() {
         stopCount += 1
     }
+
+    private(set) var keepAliveStarts = 0
+    private(set) var keepAliveStops = 0
+    func startKeepAlive() {
+        keepAliveStarts += 1
+    }
+
+    func stopKeepAlive() {
+        keepAliveStops += 1
+    }
+
+    private var interruption: AsyncStream<Void>.Continuation?
+    func interruptions() -> AsyncStream<Void> {
+        AsyncStream { interruption = $0 }
+    }
+
+    var isListening: Bool { interruption != nil }
+    func interrupt() {
+        interruption?.yield()
+    }
+}
+
+private struct IdleTicker: Ticker {
+    func ticks() -> AsyncStream<ContinuousClock.Instant> { AsyncStream { _ in } }
+}
+
+@MainActor
+private final class RecordingActivity: SessionActivity {
+    private(set) var started: [(name: String, state: SessionActivityState)] = []
+    private(set) var updates: [SessionActivityState] = []
+    private(set) var endCount = 0
+    var latest: SessionActivityState? { updates.last ?? started.last?.state }
+    func start(exerciseName: String, pattern _: Pattern, state: SessionActivityState) {
+        started.append((exerciseName, state))
+    }
+
+    func update(_ state: SessionActivityState) {
+        updates.append(state)
+    }
+
+    func end() {
+        endCount += 1
+    }
 }
 
 @MainActor
@@ -180,17 +223,23 @@ private final class RecordingSounds: SoundPlayer {
         #expect(viewModel.phaseKind == .hold)
     }
 
-    @Test func leavingTheActiveSceneAutoPausesAndNeverAdvancesUntilResume() {
+    @Test func leavingTheActiveSceneDoesNotPauseAndTheSessionKeepsItsTime() {
         let (viewModel, _) = make()
         viewModel.tick(now: at(8))
-        viewModel.sceneBecameInactive(now: at(8))
-        #expect(viewModel.isPaused)
+        viewModel.sceneChanged(isActive: false, now: at(8))
+        #expect(!viewModel.isPaused)
         viewModel.tick(now: at(1000))
+        #expect(viewModel.stage == .completed)
+    }
+
+    @Test func returningAfterABackgroundGapShowsThePhaseOfTheElapsedTime() {
+        let (viewModel, _) = make(requested: .seconds(600))
+        viewModel.tick(now: at(8))
+        viewModel.sceneChanged(isActive: false, now: at(8))
+        viewModel.sceneChanged(isActive: true, now: at(3 + 4 * 16 + 5))
         #expect(viewModel.stage == .breathing)
-        #expect(viewModel.isPaused)
-        viewModel.resume(now: at(1000))
-        viewModel.tick(now: at(1000))
-        #expect(viewModel.timeLeft == .seconds(64 - 5))
+        #expect(viewModel.phaseKind == .hold)
+        #expect(viewModel.timeLeft == viewModel.totalLength - .seconds(4 * 16 + 5))
     }
 
     @Test func theScreenStaysAwakeFromStartThroughPauseAndLeadIn() {
@@ -413,11 +462,32 @@ private final class RecordingSounds: SoundPlayer {
         #expect(haptics.stopCount == 1)
     }
 
-    @Test func anInactiveSceneStopsTheHapticEngine() {
-        let (viewModel, haptics) = makeWithHaptics()
-        viewModel.tick(now: at(8))
-        viewModel.sceneBecameInactive(now: at(8))
-        #expect(haptics.stopCount == 1)
+    @Test func aPhaseThatStartsInTheBackgroundPlaysItsHapticWhileSoundKeepsTheAppRunning() {
+        let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.tick(now: at(3 + 4))
+        #expect(haptics.played == [plan(0), plan(1)])
+    }
+
+    @Test func aPhaseThatStartsInTheBackgroundWithSoundOffPlaysNoHaptic() {
+        let (viewModel, haptics, settings) = makeWithSettings(requested: .seconds(600))
+        settings.setSound(isOn: false)
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.tick(now: at(3 + 4))
+        #expect(haptics.played == [plan(0)])
+        #expect(viewModel.phaseKind == .hold)
+    }
+
+    @Test func comingBackFromALongGapPlaysNoBurstOfHaptics() {
+        let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.sceneChanged(isActive: true, now: at(3 + 30))
+        #expect(haptics.played == [plan(0)])
+        viewModel.tick(now: at(3 + 32))
+        #expect(haptics.played == [plan(0), plan(0)])
     }
 
     @Test func resumeDoesNotReplayThePhaseInProgressAndTheNextPhasePlays() {
@@ -579,4 +649,152 @@ private final class RecordingSounds: SoundPlayer {
 @MainActor private final class StubSounds: SoundPlayer {
     func play(_: SoundID, events _: [SoundEvent]) {}
     func stop() {}
+}
+
+@MainActor
+@Suite struct SessionBackgroundTests {
+    private let origin = ContinuousClock.now
+    private let wall = Date(timeIntervalSince1970: 2_000_000)
+
+    private func at(_ seconds: Double) -> ContinuousClock.Instant {
+        origin.advanced(by: .seconds(seconds))
+    }
+
+    private func make(isSoundOn: Bool = true) -> (SessionViewModel, RecordingSounds, RecordingActivity) {
+        let sounds = RecordingSounds()
+        let activity = RecordingActivity()
+        let settings = AppSettingsStore(store: InMemoryDocumentStore())
+        settings.setSound(isOn: isSoundOn)
+        let viewModel = SessionViewModel(
+            exercise: .box, requested: .seconds(64), screenAwake: FakeScreenAwake(), haptics: RecordingHaptics(),
+            sounds: sounds, settings: settings, startedAt: origin, activity: activity, activityName: "Box",
+            wallNow: { wall }
+        )
+        return (viewModel, sounds, activity)
+    }
+
+    @Test func soundOnKeepsTheAudioSessionAliveWhenTheSceneLeavesAndReleasesItOnReturn() {
+        let (viewModel, sounds, _) = make()
+        viewModel.sceneChanged(isActive: false, now: at(1))
+        #expect(sounds.keepAliveStarts == 1)
+        viewModel.sceneChanged(isActive: true, now: at(2))
+        #expect(sounds.keepAliveStops == 1)
+    }
+
+    @Test func resumingWhileTheSceneIsAwayKeepsTheAppRunningAgain() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.pause(now: at(5))
+        viewModel.resume(now: at(6))
+        #expect(sounds.keepAliveStarts == 2)
+    }
+
+    @Test func resumingWithTheSceneActiveStartsNoKeepAlive() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3))
+        viewModel.pause(now: at(5))
+        viewModel.resume(now: at(6))
+        #expect(sounds.keepAliveStarts == 0)
+    }
+
+    @Test func soundOffStartsNoKeepAlive() {
+        let (viewModel, sounds, _) = make(isSoundOn: false)
+        viewModel.sceneChanged(isActive: false, now: at(1))
+        #expect(sounds.keepAliveStarts == 0)
+    }
+
+    @Test func aCueStillPlaysForAPhaseThatStartsInTheBackgroundWithSoundOn() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.tick(now: at(3 + 4))
+        #expect(sounds.plays.count == 2)
+    }
+
+    @Test func theActivityStartsWithTheSessionAndEndsAtDone() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        #expect(activity.started.count == 1)
+        #expect(activity.started.first?.name == "Box")
+        #expect(activity.started.first?.state.isLeadIn == true)
+        viewModel.tick(now: at(1000))
+        #expect(activity.endCount == 1)
+    }
+
+    @Test func theActivityEndsAtStop() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.stop(now: at(5))
+        #expect(activity.endCount == 1)
+    }
+
+    @Test func theActivityFollowsPhaseChangesPauseAndResume() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        #expect(activity.latest?.phase == .inhale)
+        viewModel.tick(now: at(3 + 4))
+        #expect(activity.latest?.phase == .hold)
+        viewModel.pause(now: at(3 + 5))
+        #expect(activity.latest?.isPaused == true)
+        viewModel.resume(now: at(3 + 50))
+        #expect(activity.latest?.isPaused == false)
+    }
+
+    @Test func theActivityIsNotUpdatedWhenNothingChanged() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        let count = activity.updates.count
+        viewModel.tick(now: at(3.5))
+        viewModel.tick(now: at(3.6))
+        #expect(activity.updates.count == count)
+    }
+
+    @Test func withSoundOffTheBackgroundActivityDropsThePhaseAndItComesBackOnReturn() {
+        let (viewModel, _, activity) = make(isSoundOn: false)
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        #expect(activity.latest?.phase == nil)
+        #expect(activity.latest?.isLeadIn == false)
+        viewModel.sceneChanged(isActive: true, now: at(3 + 4))
+        #expect(activity.latest?.phase == .hold)
+    }
+
+    @Test func anAudioInterruptionPausesTheSessionAndTheActivityShowsIt() async {
+        let (viewModel, sounds, activity) = make()
+        viewModel.begin()
+        viewModel.run(ticker: IdleTicker())
+        // The interruption stamps the real clock, so the last tick is a moment after the start.
+        viewModel.tick(now: at(0))
+        for _ in 0 ..< 50 where !sounds.isListening { await Task.yield() }
+        sounds.interrupt()
+        for _ in 0 ..< 20 where !viewModel.isPaused { await Task.yield() }
+        #expect(viewModel.isPaused)
+        #expect(activity.latest?.isPaused == true)
+        viewModel.end()
+    }
+
+    @Test func theLiveActivityButtonsPauseResumeAndFinishTheSession() throws {
+        let (viewModel, _, _) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(0))
+        let handler = try #require(SessionRemote.handler)
+        handler(.pauseOrResume)
+        #expect(viewModel.isPaused)
+        handler(.pauseOrResume)
+        #expect(!viewModel.isPaused)
+        handler(.finish)
+        #expect(viewModel.stage == .stopped)
+        #expect(SessionRemote.handler == nil)
+    }
+
+    @Test func theActivityEndsWhenTheSessionViewGoesAway() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.end()
+        #expect(activity.endCount == 1)
+    }
 }

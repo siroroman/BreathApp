@@ -43,7 +43,7 @@ BreathnestKitTesting      fakes of the seams, used by tests and previews only
 - **Seams**: protocols for the ticker, haptics, sound, screen awake, scene phase and storage live in the Kit. The app owns the adapters (Core Haptics, `AVFoundation`, `UserDefaults`). Dependencies come in through initialisers from one composition root, so tests and previews use fakes.
 - **Persistence**: small settings in `UserDefaults`; the Log, custom Exercises and Reminders in versioned JSON files. Data that cannot be read is set aside, never deleted.
 
-Decisions are written down as ADRs: [0001 domain logic in a UI-free package](docs/adr/0001-domain-logic-in-a-ui-free-swift-package.md), [0002 app architecture](docs/adr/0002-app-architecture.md), [0003 persistence](docs/adr/0003-persistence.md).
+Decisions are written down as ADRs: [0001 domain logic in a UI-free package](docs/adr/0001-domain-logic-in-a-ui-free-swift-package.md), [0002 app architecture](docs/adr/0002-app-architecture.md), [0003 persistence](docs/adr/0003-persistence.md), [0004 a Session runs in the background](docs/adr/0004-session-runs-in-the-background.md).
 
 ## Tech stack
 

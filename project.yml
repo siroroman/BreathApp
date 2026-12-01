@@ -35,9 +35,18 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App/Breathnest
+      - path: App/Breathnest
+      - App/Shared
     dependencies:
       - package: BreathnestKit
+      - target: BreathnestLiveActivity
+        embed: true
+    # `UIBackgroundModes` has no INFOPLIST_KEY_ build setting, so it needs a real plist: the Session runs in the
+    # background while Sound is on (ADR 0004).
+    info:
+      path: App/Breathnest/Info.plist
+      properties:
+        UIBackgroundModes: [audio]
     entitlements:
       path: App/Breathnest/Breathnest.entitlements
       properties:
@@ -49,8 +58,34 @@ targets:
         PRODUCT_NAME: Breathnest
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_CFBundleDisplayName: Breathnest
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+  BreathnestLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - App/LiveActivity
+      - App/Shared
+      # The tokens and the words are the app's own files, so the two cannot drift apart.
+      - App/Breathnest/Assets.xcassets
+      - App/Breathnest/Localizable.xcstrings
+    dependencies:
+      - package: BreathnestKit
+    info:
+      path: App/LiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: Breathnest
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.siroroman.breathnest.liveactivity
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
   BreathnestTests:

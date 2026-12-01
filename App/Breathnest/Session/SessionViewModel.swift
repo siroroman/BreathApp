@@ -39,13 +39,33 @@ final class SessionViewModel {
     @ObservationIgnored private let health: HealthRecording?
     /// The write of a completed Session, kept so a test can await it.
     @ObservationIgnored private(set) var healthWrite: Task<Void, Never>?
+    /// The Live Activity and the name it shows (ADR 0004); nil in previews and older tests.
+    @ObservationIgnored private let activity: (any SessionActivity)?
+    @ObservationIgnored private let activityName: String
+    /// The wall clock the Live Activity's dates come from. The app passes `.now`; a test passes a fixed date.
+    @ObservationIgnored private let wallNow: () -> Date
+    @ObservationIgnored private var isSceneActive = true
+    @ObservationIgnored private var isActivityStarted = false
+    @ObservationIgnored private var lastActivityKey: ActivityKey?
+    @ObservationIgnored private var interruptionTask: Task<Void, Never>?
+
+    /// What decides whether the Live Activity needs an update; a tick that changes none of it sends nothing.
+    private struct ActivityKey: Equatable {
+        let state: SessionEngine.State
+        let phaseIndex: Int?
+        let shownPhase: Bool
+    }
 
     /// `speed` scales the time fed to the engine; the app passes 1 except for the DEBUG launch argument.
     init(
         exercise: Exercise, requested: Duration, screenAwake: any ScreenAwake, haptics: any HapticPlayer,
         sounds: any SoundPlayer, settings: AppSettingsStore, health: HealthRecording? = nil, speed: Double = 1,
-        startedAt: ContinuousClock.Instant, onCompleted: (@MainActor (Duration) -> Void)? = nil
+        startedAt: ContinuousClock.Instant, onCompleted: (@MainActor (Duration) -> Void)? = nil,
+        activity: (any SessionActivity)? = nil, activityName: String = "", wallNow: @escaping () -> Date = { .now }
     ) {
+        self.activity = activity
+        self.activityName = activityName
+        self.wallNow = wallNow
         self.onCompleted = onCompleted
         self.exercise = exercise
         self.screenAwake = screenAwake
@@ -97,6 +117,15 @@ final class SessionViewModel {
     /// Keeps the screen on from Start.
     func begin() {
         screenAwake.setAwake(true)
+        startActivity()
+        // The Pause and Finish buttons of the Live Activity (ADR 0004).
+        SessionRemote.handler = { [weak self] command in
+            guard let self else { return }
+            switch command {
+            case .pauseOrResume: isPaused ? resume(now: .now) : pause(now: .now)
+            case .finish: stop(now: .now)
+            }
+        }
     }
 
     /// Reads the ticker until the Session ends or the task is cancelled.
@@ -106,6 +135,13 @@ final class SessionViewModel {
             for await instant in ticker.ticks() {
                 guard let self, !Task.isCancelled else { return }
                 tick(now: instant)
+            }
+        }
+        interruptionTask?.cancel()
+        interruptionTask = Task { [weak self, sounds] in
+            for await _ in sounds.interruptions() {
+                guard let self, !Task.isCancelled else { return }
+                pause(now: .now)
             }
         }
     }
@@ -124,6 +160,8 @@ final class SessionViewModel {
 
     func resume(now: ContinuousClock.Instant) {
         engine.resume(at: fed(now))
+        // Pause released the audio session. Resumed from the Lock Screen, the app must be kept running again.
+        if !isSceneActive, settings.settings.isSoundOn { sounds.startKeepAlive() }
         refresh()
     }
 
@@ -134,9 +172,21 @@ final class SessionViewModel {
         if !isOn { haptics.stop() }
     }
 
-    /// The scene is no longer active (call, lock, Control Center, app switch): the Session pauses.
-    func sceneBecameInactive(now: ContinuousClock.Instant) {
-        pause(now: now)
+    /// The scene left or came back to `.active` (lock, Home, Control Center, app switch). The Session does not
+    /// pause (ADR 0004). With Sound on the audio session is held open while away, so the app keeps running; with
+    /// Sound off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On return
+    /// the time since the last tick is caught up at once, with no haptic and no sound for the Phases it crossed.
+    func sceneChanged(isActive: Bool, now: ContinuousClock.Instant) {
+        guard isActive != isSceneActive else { return }
+        isSceneActive = isActive
+        if isActive {
+            sounds.stopKeepAlive()
+            handle(engine.advance(to: fed(now)), plays: false)
+            refresh()
+        } else {
+            if settings.settings.isSoundOn { sounds.startKeepAlive() }
+            pushActivity()
+        }
     }
 
     func stop(now: ContinuousClock.Instant) {
@@ -148,6 +198,13 @@ final class SessionViewModel {
     func end() {
         task?.cancel()
         task = nil
+        interruptionTask?.cancel()
+        interruptionTask = nil
+        SessionRemote.handler = nil
+        if isActivityStarted {
+            isActivityStarted = false
+            activity?.end()
+        }
         haptics.stop()
         sounds.stop()
         screenAwake.setAwake(false)
@@ -172,7 +229,11 @@ final class SessionViewModel {
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
-        let isHapticsPlaying = isPlaying && settings.settings.isHapticsOn
+        // Core Haptics has no background mode of its own. While the audio session is held open (Sound on) the app
+        // runs and the engine may keep playing, so the haptic is asked for; with Sound off the app is suspended
+        // (ADR 0004).
+        let canPlayHaptics = isSceneActive || settings.settings.isSoundOn
+        let isHapticsPlaying = isPlaying && canPlayHaptics && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
         for transition in transitions {
             guard case .phaseStarted = transition else { continue }
@@ -190,8 +251,36 @@ final class SessionViewModel {
         }
     }
 
+    private var showsPhaseInActivity: Bool { isSceneActive || settings.settings.isSoundOn }
+
+    private func activityState() -> SessionActivityState {
+        SessionActivityState(
+            snapshot: engine.snapshot, total: totalLength, now: wallNow(), showsPhase: showsPhaseInActivity
+        )
+    }
+
+    private func startActivity() {
+        guard let activity, !isActivityStarted else { return }
+        isActivityStarted = true
+        lastActivityKey = activityKey()
+        activity.start(exerciseName: activityName, pattern: exercise.pattern, state: activityState())
+    }
+
+    private func activityKey() -> ActivityKey {
+        ActivityKey(state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity)
+    }
+
+    private func pushActivity() {
+        guard isActivityStarted, stage != .completed, stage != .stopped else { return }
+        let key = activityKey()
+        guard key != lastActivityKey else { return }
+        lastActivityKey = key
+        activity?.update(activityState())
+    }
+
     private func refresh() {
         snapshot = engine.snapshot
+        pushActivity()
         if stage == .completed, !hasReportedCompletion {
             hasReportedCompletion = true
             onCompleted?(totalLength)

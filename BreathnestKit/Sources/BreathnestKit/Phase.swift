@@ -1,5 +1,5 @@
 /// What the user does during a Phase.
-public enum PhaseKind: Sendable, Hashable, CaseIterable {
+public enum PhaseKind: Sendable, Hashable, CaseIterable, Codable {
     case inhale
     case hold
     case exhale
@@ -10,4 +10,9 @@ public enum PhaseKind: Sendable, Hashable, CaseIterable {
 public struct Phase: Sendable, Hashable {
     public let kind: PhaseKind
     public let duration: Duration
+
+    public init(kind: PhaseKind, duration: Duration) {
+        self.kind = kind
+        self.duration = duration
+    }
 }
