@@ -11,12 +11,15 @@ struct UserNotificationReminderNotifier: ReminderNotifier {
     static let exerciseIDKey = "exerciseID"
     let exerciseName: @Sendable (String) async -> String
     /// Hands a request to the system. A test replaces it.
-    var add: @Sendable (UNNotificationRequest) async throws -> Void = { try await UNUserNotificationCenter.current().add($0) }
+    var add: @Sendable (UNNotificationRequest) async throws
+        -> Void = { try await UNUserNotificationCenter.current().add($0) }
     /// Where a request the system refused is reported. It goes to the log: the user cannot act on it and the next
     /// sync (a launch or a return to the app) tries again, so the screen shows nothing.
     var report: @Sendable (String, any Error) -> Void = { identifier, error in
         Logger(subsystem: "app.breathnest", category: "reminders")
-            .error("Could not schedule \(identifier, privacy: .public): \(error.localizedDescription, privacy: .public)")
+            .error(
+                "Could not schedule \(identifier, privacy: .public): \(error.localizedDescription, privacy: .public)"
+            )
     }
 
     private var center: UNUserNotificationCenter { .current() }
