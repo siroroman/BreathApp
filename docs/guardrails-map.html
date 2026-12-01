@@ -308,7 +308,7 @@ const stations = [
     { st: "ok", t: "The agent cannot finish before lint and tests pass",
       s: "At the end of a session it runs make lint test, also for work that is already committed.",
       problem: "An agent likes to announce it is done even when tests fail. Without a check at the end you find out from CI, or not at all.",
-      example: "The agent changes <code>Placeholder.swift</code>, commits it, a test fails and the agent wants to stop. The hook hands it the last 60 lines of the error and the agent carries on and fixes it.",
+      example: "The agent changes <code>Pattern.swift</code>, commits it, a test fails and the agent wants to stop. The hook hands it the last 60 lines of the error and the agent carries on and fixes it.",
       how: "The Stop hook <code>.claude/hooks/stop-check.sh</code> runs <code>make lint test</code> when <code>App</code>, <code>BreathnestKit</code>, <code>project.yml</code>, <code>Makefile</code> or <code>.swiftformat</code> differ from <code>main</code>: commits since the merge-base with <code>origin/main</code> (then <code>main</code>), plus uncommitted and untracked files. <code>scripts/test-stop-check.sh</code> tests it in the <code>Script tests</code> job.",
       gap: "A second attempt to stop is let through, so the agent does not loop. Once a branch differs from <code>main</code>, every stop runs the full check, also on a turn that changed nothing, because nothing remembers the last green run. Without <code>origin/main</code> and <code>main</code> only uncommitted changes count.",
       done: "2026-11-02", ref: "PR 114" },
