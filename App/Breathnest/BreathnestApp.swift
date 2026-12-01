@@ -4,6 +4,7 @@ import SwiftUI
 struct BreathnestApp: App {
     @State private var navigation: AppNavigation
     private let dependencies: AppDependencies
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         LiveActivityController.endLeftovers()
@@ -22,7 +23,12 @@ struct BreathnestApp: App {
                 // Only dark is drawn. Light follows the decision of #53, which has `line`, `pop` and `scrim` no light
                 // value yet.
                 .preferredColorScheme(.dark)
-                .task { await dependencies.reminders.start() }
+                // The one place the Reminders are synced: once the scene is active, at launch and on each return to the
+                // app, whichever screen shows. `initial: true` covers a launch that is already active, so there is no
+                // second trigger. `start()` joins a sync that is running.
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active { Task { await dependencies.reminders.start() } }
+                }
         }
     }
 }

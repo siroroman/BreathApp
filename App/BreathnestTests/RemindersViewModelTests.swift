@@ -176,6 +176,44 @@ private final class StubNotifier: ReminderNotifier {
         #expect(model.permission == .allowed)
     }
 
+    @Test func startsThatOverlapShareOneSync() async {
+        let seed = StubNotifier()
+        _ = await model(seed).add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let notifier = StubNotifier()
+        let relaunched = model(notifier)
+        async let first: Void = relaunched.start()
+        async let second: Void = relaunched.start()
+        _ = await (first, second)
+        #expect(notifier.scheduled.count == 1)
+        await relaunched.start()
+        #expect(notifier.scheduled.count == 2)
+    }
+
+    @Test func turningOnBeforeTheFirstAskAsksAndAGrantTurnsItOn() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let id = try #require(model.reminders.first?.id)
+        await model.setEnabled(false, for: id)
+        notifier.set(permission: .notDetermined)
+        await model.setEnabled(true, for: id)
+        #expect(notifier.requestCount == 1)
+        #expect(model.reminders.first?.isEnabled == true)
+        #expect(model.permission == .allowed)
+    }
+
+    @Test func turningOnBeforeTheFirstAskAndRefusingKeepsItOffAndShowsDenied() async throws {
+        let notifier = StubNotifier(grants: false)
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let id = try #require(model.reminders.first?.id)
+        await model.setEnabled(false, for: id)
+        notifier.set(permission: .notDetermined)
+        await model.setEnabled(true, for: id)
+        #expect(model.reminders.first?.isEnabled == false)
+        #expect(model.permission == .denied)
+    }
+
     @Test func aSwitchTurnedOffDuringASyncStaysCancelled() async throws {
         let first = StubNotifier()
         _ = await model(first).add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")

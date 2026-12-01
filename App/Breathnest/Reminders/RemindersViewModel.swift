@@ -14,6 +14,7 @@ final class RemindersViewModel {
     @ObservationIgnored private let notifier: any ReminderNotifier
     @ObservationIgnored private let scheduler: ReminderScheduler
     @ObservationIgnored private let knownExerciseIDs: @MainActor () -> Set<String>
+    @ObservationIgnored private var sync: Task<Void, Never>?
 
     init(
         store: any DocumentStore, notifier: any ReminderNotifier,
@@ -28,7 +29,16 @@ final class RemindersViewModel {
 
     /// For a launch and for coming back to the app: reads the permission and schedules every Reminder again, so the
     /// system matches the saved list (after a relaunch, a custom Exercise that is gone, or a change in iOS Settings).
+    /// A call that arrives while one is running joins it instead of cancelling and scheduling a second time.
     func start() async {
+        if let sync { return await sync.value }
+        let task = Task { await runSync() }
+        sync = task
+        await task.value
+        sync = nil
+    }
+
+    private func runSync() async {
         permission = await notifier.permission()
         // One Reminder at a time, read again after the cancel: a switch turned off while the cancel was suspended
         // must not be scheduled from the old snapshot.
@@ -56,10 +66,11 @@ final class RemindersViewModel {
         return true
     }
 
-    /// Turning one on needs the permission; with it denied the switch stays off and the denied state shows.
+    /// Turning one on needs the permission and asks for it the first time; with it denied the switch stays off and the
+    /// denied state shows.
     func setEnabled(_ isEnabled: Bool, for id: Reminder.ID) async {
         guard let index = reminders.firstIndex(where: { $0.id == id }) else { return }
-        if isEnabled, await !isAllowed(asking: false) { return }
+        if isEnabled, await !isAllowed(asking: true) { return }
         reminders[index].isEnabled = isEnabled
         document.update(RemindersDocument(items: reminders))
         await scheduler.apply(reminders[index], knownExerciseIDs: knownExerciseIDs())
