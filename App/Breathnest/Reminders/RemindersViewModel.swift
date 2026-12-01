@@ -30,7 +30,16 @@ final class RemindersViewModel {
     /// system matches the saved list (after a relaunch, a custom Exercise that is gone, or a change in iOS Settings).
     func start() async {
         permission = await notifier.permission()
-        await scheduler.sync(reminders, knownExerciseIDs: knownExerciseIDs())
+        // One Reminder at a time, read again after the cancel: a switch turned off while the cancel was suspended
+        // must not be scheduled from the old snapshot.
+        for id in reminders.map(\.id) {
+            guard let stale = reminders.first(where: { $0.id == id }) else { continue }
+            await scheduler.cancel(stale)
+            guard let current = reminders.first(where: { $0.id == id }) else { continue }
+            await scheduler.schedule(current, knownExerciseIDs: knownExerciseIDs())
+            // The adapter suspends per day: a switch turned off meanwhile already cancelled, so cancel what was added.
+            if reminders.first(where: { $0.id == id })?.isEnabled != true { await scheduler.cancel(current) }
+        }
     }
 
     /// Asks for permission the first time. Returns `false`, with nothing saved or scheduled, when the permission is
