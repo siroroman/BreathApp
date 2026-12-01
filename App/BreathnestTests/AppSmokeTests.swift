@@ -5,6 +5,6 @@ import Testing
 
 @Suite struct AppSmokeTests {
     @Test func appLinksTheKit() {
-        #expect(Placeholder().greeting.isEmpty == false)
+        #expect(AppVersion(version: "1.0", build: nil).version == "1.0")
     }
 }
