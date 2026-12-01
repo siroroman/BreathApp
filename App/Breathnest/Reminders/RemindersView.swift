@@ -8,7 +8,6 @@ struct RemindersView: View {
 
     @State private var isAdding = false
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
 
     private var model: RemindersViewModel { dependencies.reminders }
@@ -37,10 +36,6 @@ struct RemindersView: View {
                 .foregroundStyle(Color(.fg2))
                 .padding(.horizontal, 4)
                 .accessibilityIdentifier("reminders.footnote")
-        }
-        .task { await model.start() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await model.start() } }
         }
         .sheet(isPresented: $isAdding) {
             NewReminderView(dependencies: dependencies) { time, exerciseID, weekdays in
