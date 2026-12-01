@@ -23,10 +23,10 @@ struct BreathnestApp: App {
                 // Only dark is drawn. Light follows the decision of #53, which has `line`, `pop` and `scrim` no light
                 // value yet.
                 .preferredColorScheme(.dark)
-                // The one place the Reminders are synced: at launch and on each return to the app, whichever screen
-                // shows. `start()` joins a sync that is running.
-                .task { await dependencies.reminders.start() }
-                .onChange(of: scenePhase) { _, phase in
+                // The one place the Reminders are synced: once the scene is active, at launch and on each return to the
+                // app, whichever screen shows. `initial: true` covers a launch that is already active, so there is no
+                // second trigger. `start()` joins a sync that is running.
+                .onChange(of: scenePhase, initial: true) { _, phase in
                     if phase == .active { Task { await dependencies.reminders.start() } }
                 }
         }
