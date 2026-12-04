@@ -76,6 +76,15 @@ final class RemindersViewModel {
         await scheduler.apply(reminders[index], knownExerciseIDs: knownExerciseIDs())
     }
 
+    /// Removes a Reminder and cancels its pending and delivered notifications. It needs no permission: with it denied
+    /// the Reminder can still go. The list is saved before the cancel, so a sync that is running finds it gone.
+    func delete(_ id: Reminder.ID) async {
+        guard let index = reminders.firstIndex(where: { $0.id == id }) else { return }
+        let removed = reminders.remove(at: index)
+        document.update(RemindersDocument(items: reminders))
+        await scheduler.cancel(removed)
+    }
+
     private func isAllowed(asking: Bool) async -> Bool {
         permission = await notifier.permission()
         if permission == .notDetermined, asking {
