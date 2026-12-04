@@ -126,6 +126,16 @@ private struct ReminderRow: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .opacity(reminder.isEnabled ? 1 : 0.75)
+        .contentShape(Rectangle())
+        .contextMenu {
+            Button("reminders.delete", role: .destructive, action: delete)
+                .accessibilityIdentifier("reminders.delete.\(reminder.id)")
+        }
+        .accessibilityAction(named: Text("reminders.delete"), delete)
+    }
+
+    private func delete() {
+        Task { await dependencies.reminders.delete(reminder.id) }
     }
 
     private var exerciseName: String {

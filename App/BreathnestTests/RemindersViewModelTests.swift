@@ -156,6 +156,48 @@ private final class StubNotifier: ReminderNotifier {
         #expect(model.permission == .denied)
     }
 
+    @Test func deletingRemovesTheReminderAndCancelsItsNotifications() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2, 3], exerciseID: "box")
+        _ = await model.add(hour: 9, minute: 0, weekdays: [4], exerciseID: "box")
+        let doomed = try #require(model.reminders.first?.id)
+        let kept = try #require(model.reminders.last?.id)
+        await model.delete(doomed)
+        #expect(model.reminders.map(\.id) == [kept])
+        #expect(notifier.pending == ["\(kept).4"])
+        #expect((1 ... 7).allSatisfy { notifier.cancelled.contains("\(doomed).\($0)") })
+    }
+
+    @Test func aDeletedReminderStaysGoneAfterARelaunch() async throws {
+        let first = StubNotifier()
+        let model = model(first)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        try await model.delete(#require(model.reminders.first?.id))
+        let second = StubNotifier()
+        let relaunched = self.model(second)
+        await relaunched.start()
+        #expect(relaunched.reminders.isEmpty)
+        #expect(second.scheduled.isEmpty)
+    }
+
+    @Test func deletingWhileDeniedStillRemovesIt() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        notifier.set(permission: .denied)
+        try await model.delete(#require(model.reminders.first?.id))
+        #expect(model.reminders.isEmpty)
+    }
+
+    @Test func deletingAnUnknownReminderChangesNothing() async {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        await model.delete("no-such-reminder")
+        #expect(model.reminders.count == 1)
+    }
+
     @Test func remindersSurviveARelaunchAndAreScheduledAgain() async {
         let first = StubNotifier()
         _ = await model(first).add(hour: 7, minute: 30, weekdays: [2, 4], exerciseID: "box")
