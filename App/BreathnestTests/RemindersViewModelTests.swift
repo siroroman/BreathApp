@@ -173,7 +173,7 @@ private final class StubNotifier: ReminderNotifier {
         let first = StubNotifier()
         let model = model(first)
         _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
-        await model.delete(try #require(model.reminders.first?.id))
+        try await model.delete(#require(model.reminders.first?.id))
         let second = StubNotifier()
         let relaunched = self.model(second)
         await relaunched.start()
@@ -186,7 +186,7 @@ private final class StubNotifier: ReminderNotifier {
         let model = model(notifier)
         _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
         notifier.set(permission: .denied)
-        await model.delete(try #require(model.reminders.first?.id))
+        try await model.delete(#require(model.reminders.first?.id))
         #expect(model.reminders.isEmpty)
     }
 
