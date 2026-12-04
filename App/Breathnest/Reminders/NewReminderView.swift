@@ -39,7 +39,7 @@ struct NewReminderView: View {
     var body: some View {
         let scale = DesignScale(typeSize: typeSize)
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 22) {
                 Button { dismiss() } label: {
                     Text("common.cancel")
                         .designFont(.body, 17, weight: .medium)
