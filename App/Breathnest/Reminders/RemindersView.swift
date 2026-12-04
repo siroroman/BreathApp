@@ -7,6 +7,10 @@ struct RemindersView: View {
     let dependencies: AppDependencies
 
     @State private var isAdding = false
+    /// The Reminder open in the edit sheet.
+    @State private var editing: Reminder?
+    /// The Reminder the user asked to delete from the list, until they confirm.
+    @State private var pendingDelete: Reminder?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
 
@@ -24,7 +28,10 @@ struct RemindersView: View {
                 VStack(spacing: 0) {
                     ForEach(Array(model.reminders.enumerated()), id: \.element.id) { index, reminder in
                         if index > 0 { Rectangle().fill(Color(.line)).frame(height: 1) }
-                        ReminderRow(reminder: reminder, scale: scale, dependencies: dependencies)
+                        ReminderRow(
+                            reminder: reminder, scale: scale, dependencies: dependencies,
+                            edit: { editing = reminder }, delete: { pendingDelete = reminder }
+                        )
                     }
                 }
                 .background(Color(.surface))
@@ -41,6 +48,29 @@ struct RemindersView: View {
             NewReminderView(dependencies: dependencies) { time, exerciseID, weekdays in
                 await model.add(hour: time.hour, minute: time.minute, weekdays: weekdays, exerciseID: exerciseID)
             }
+        }
+        .sheet(item: $editing) { reminder in
+            NewReminderView(dependencies: dependencies, editing: reminder) { time, exerciseID, weekdays in
+                await model.update(
+                    id: reminder.id, hour: time.hour, minute: time.minute, weekdays: weekdays, exerciseID: exerciseID
+                )
+            } delete: {
+                await model.delete(id: reminder.id)
+            }
+        }
+        .confirmationDialog(
+            Text(
+                "reminders.delete.confirm.title \(pendingDelete.map { ReminderText.time(hour: $0.hour, minute: $0.minute) } ?? "")"
+            ),
+            isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("detail.delete", role: .destructive) {
+                if let reminder = pendingDelete { Task { await model.delete(id: reminder.id) } }
+                pendingDelete = nil
+            }
+        } message: {
+            Text("reminders.delete.confirm.message")
         }
     }
 
@@ -93,23 +123,31 @@ private struct ReminderRow: View {
     let reminder: Reminder
     let scale: DesignScale
     let dependencies: AppDependencies
+    let edit: () -> Void
+    let delete: () -> Void
 
     var body: some View {
         let name = exerciseName
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: ReminderText.time(hour: reminder.hour, minute: reminder.minute))
-                        .designFont(.title, 26, weight: .semibold)
-                        .monospacedDigit()
-                        .foregroundStyle(Color(reminder.isEnabled ? .fg : .fg2))
-                        .accessibilityIdentifier("reminders.time.\(reminder.id)")
-                    Text(verbatim: name)
-                        .designFont(.footnote, 14)
-                        .foregroundStyle(Color(.fg2))
+                Button(action: edit) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: ReminderText.time(hour: reminder.hour, minute: reminder.minute))
+                            .designFont(.title, 26, weight: .semibold)
+                            .monospacedDigit()
+                            .foregroundStyle(Color(reminder.isEnabled ? .fg : .fg2))
+                            .accessibilityIdentifier("reminders.time.\(reminder.id)")
+                        Text(verbatim: name)
+                            .designFont(.footnote, 14)
+                            .foregroundStyle(Color(.fg2))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityHidden(true)
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(ReminderText.editLabel(reminder, exerciseName: name))
+                .accessibilityIdentifier("reminders.edit.\(reminder.id)")
                 Toggle("", isOn: Binding(
                     get: { reminder.isEnabled },
                     set: { value in Task { await dependencies.reminders.setEnabled(value, for: reminder.id) } }
@@ -126,6 +164,10 @@ private struct ReminderRow: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .opacity(reminder.isEnabled ? 1 : 0.75)
+        .contextMenu {
+            Button("detail.delete", role: .destructive, action: delete)
+        }
+        .accessibilityAction(named: Text(verbatim: ReminderText.deleteLabel(reminder, exerciseName: name)), delete)
     }
 
     private var exerciseName: String {
