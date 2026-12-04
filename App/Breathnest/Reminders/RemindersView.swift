@@ -9,8 +9,6 @@ struct RemindersView: View {
     @State private var isAdding = false
     /// The Reminder open in the edit sheet.
     @State private var editing: Reminder?
-    /// The Reminder the user asked to delete from the list, until they confirm.
-    @State private var pendingDelete: Reminder?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
 
@@ -30,7 +28,7 @@ struct RemindersView: View {
                         if index > 0 { Rectangle().fill(Color(.line)).frame(height: 1) }
                         ReminderRow(
                             reminder: reminder, scale: scale, dependencies: dependencies,
-                            edit: { editing = reminder }, delete: { pendingDelete = reminder }
+                            edit: { editing = reminder }
                         )
                     }
                 }
@@ -55,22 +53,8 @@ struct RemindersView: View {
                     id: reminder.id, hour: time.hour, minute: time.minute, weekdays: weekdays, exerciseID: exerciseID
                 )
             } delete: {
-                await model.delete(id: reminder.id)
+                await model.delete(reminder.id)
             }
-        }
-        .confirmationDialog(
-            Text(
-                "reminders.delete.confirm.title \(pendingDelete.map { ReminderText.time(hour: $0.hour, minute: $0.minute) } ?? "")"
-            ),
-            isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button("detail.delete", role: .destructive) {
-                if let reminder = pendingDelete { Task { await model.delete(id: reminder.id) } }
-                pendingDelete = nil
-            }
-        } message: {
-            Text("reminders.delete.confirm.message")
         }
     }
 
@@ -124,7 +108,6 @@ private struct ReminderRow: View {
     let scale: DesignScale
     let dependencies: AppDependencies
     let edit: () -> Void
-    let delete: () -> Void
 
     var body: some View {
         let name = exerciseName
@@ -164,10 +147,16 @@ private struct ReminderRow: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .opacity(reminder.isEnabled ? 1 : 0.75)
+        .contentShape(Rectangle())
         .contextMenu {
-            Button("detail.delete", role: .destructive, action: delete)
+            Button("reminders.delete", role: .destructive, action: delete)
+                .accessibilityIdentifier("reminders.delete.\(reminder.id)")
         }
-        .accessibilityAction(named: Text(verbatim: ReminderText.deleteLabel(reminder, exerciseName: name)), delete)
+        .accessibilityAction(named: Text("reminders.delete"), delete)
+    }
+
+    private func delete() {
+        Task { await dependencies.reminders.delete(reminder.id) }
     }
 
     private var exerciseName: String {
