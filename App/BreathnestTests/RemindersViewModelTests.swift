@@ -279,4 +279,48 @@ private final class StubNotifier: ReminderNotifier {
         #expect(relaunched.reminders.first?.isEnabled == false)
         #expect(notifier.pending.isEmpty)
     }
+
+    @Test func updatingChangesTheReminderKeepsItsIdAndSchedulesTheNewTime() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2, 3], exerciseID: "box")
+        let id = try #require(model.reminders.first?.id)
+        let updated = await model.update(id: id, hour: 9, minute: 15, weekdays: [4], exerciseID: "coherent")
+        #expect(updated)
+        #expect(model.reminders.map(\.id) == [id])
+        #expect(model.reminders.first?.hour == 9 && model.reminders.first?.weekdays == [4])
+        #expect(model.reminders.first?.exerciseID == "coherent")
+        #expect(notifier.pending == ["\(id).4"])
+    }
+
+    @Test func updatingKeepsAReminderThatIsOffOff() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let id = try #require(model.reminders.first?.id)
+        await model.setEnabled(false, for: id)
+        _ = await model.update(id: id, hour: 9, minute: 0, weekdays: [3], exerciseID: "box")
+        #expect(model.reminders.first?.isEnabled == false)
+        #expect(notifier.pending.isEmpty)
+    }
+
+    @Test func anInvalidOrUnknownUpdateChangesNothing() async throws {
+        let notifier = StubNotifier()
+        let model = model(notifier)
+        _ = await model.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let id = try #require(model.reminders.first?.id)
+        let noDay = await model.update(id: id, hour: 9, minute: 0, weekdays: [], exerciseID: "box")
+        let unknown = await model.update(id: "nope", hour: 9, minute: 0, weekdays: [3], exerciseID: "box")
+        #expect(!noDay && !unknown)
+        #expect(model.reminders.first?.hour == 7)
+    }
+
+    @Test func anUpdateSurvivesARelaunch() async throws {
+        let notifier = StubNotifier()
+        let first = model(notifier)
+        _ = await first.add(hour: 7, minute: 30, weekdays: [2], exerciseID: "box")
+        let id = try #require(first.reminders.first?.id)
+        _ = await first.update(id: id, hour: 20, minute: 0, weekdays: [5], exerciseID: "box")
+        #expect(model(StubNotifier()).reminders.first?.hour == 20)
+    }
 }

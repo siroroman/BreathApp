@@ -18,6 +18,14 @@ final class NewReminderViewModel {
         time = calendar.date(from: DateComponents(hour: 7, minute: 30)) ?? .now
     }
 
+    /// The draft of the edit screen: starts as the saved Reminder.
+    init(editing reminder: Reminder, calendar: Calendar = .current) {
+        self.calendar = calendar
+        exerciseID = reminder.exerciseID
+        weekdays = reminder.weekdays
+        time = calendar.date(from: DateComponents(hour: reminder.hour, minute: reminder.minute)) ?? .now
+    }
+
     var hour: Int { calendar.component(.hour, from: time) }
     var minute: Int { calendar.component(.minute, from: time) }
     var summary: WeekdaySummary { Reminder.summary(of: weekdays) }

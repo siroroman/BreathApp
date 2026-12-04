@@ -76,6 +76,26 @@ final class RemindersViewModel {
         await scheduler.apply(reminders[index], knownExerciseIDs: knownExerciseIDs())
     }
 
+    /// Saves new values for a Reminder: the same id and the same switch, so it stays on or off. It needs no
+    /// permission, because it turns nothing on. Returns `false`, with nothing changed, for an unknown Reminder or
+    /// values that are not a Reminder.
+    @discardableResult
+    func update(id: Reminder.ID, hour: Int, minute: Int, weekdays: Set<Int>, exerciseID: String) async -> Bool {
+        guard let index = reminders.firstIndex(where: { $0.id == id }),
+              let changed = Reminder(
+                  id: id, hour: hour, minute: minute, weekdays: weekdays, exerciseID: exerciseID,
+                  isEnabled: reminders[index].isEnabled
+              )
+        else { return false }
+        let old = reminders[index]
+        reminders[index] = changed
+        document.update(RemindersDocument(items: reminders))
+        // The days may have changed, so cancel from the old values (the identifiers hold the id and the day).
+        await scheduler.cancel(old)
+        await scheduler.apply(changed, knownExerciseIDs: knownExerciseIDs())
+        return true
+    }
+
     /// Removes a Reminder and cancels its pending and delivered notifications. It needs no permission: with it denied
     /// the Reminder can still go. The list is saved before the cancel, so a sync that is running finds it gone.
     func delete(_ id: Reminder.ID) async {
