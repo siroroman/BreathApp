@@ -379,6 +379,174 @@
         }
       }
     },
+    "detail.delete" : {
+      "comment" : "Button on the detail sheet of a custom Exercise that deletes it, and the destructive button of the confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "detail.delete.a11y %@" : {
+      "comment" : "VoiceOver label of the Delete button of a custom Exercise. %@ is the name the user gave it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@"
+          }
+        }
+      }
+    },
+    "detail.delete.confirm.message" : {
+      "comment" : "Message of the confirmation before a custom Exercise is deleted: what happens to the Log and to its Reminders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+          }
+        }
+      }
+    },
+    "detail.delete.confirm.title %@" : {
+      "comment" : "Title of the confirmation before a custom Exercise is deleted. %@ is the name the user gave it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %@?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete %@?"
+          }
+        }
+      }
+    },
     "detail.duration" : {
       "comment" : "Heading of the section where the user picks how long the Session lasts.",
       "extractionState" : "manual",
@@ -543,6 +711,90 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Increase duration"
+          }
+        }
+      }
+    },
+    "detail.edit" : {
+      "comment" : "Button on the detail sheet of a custom Exercise that opens it for editing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
+    "detail.edit.a11y %@" : {
+      "comment" : "VoiceOver label of the Edit button of a custom Exercise. %@ is the name the user gave it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit %@"
           }
         }
       }
@@ -795,6 +1047,174 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "editExercise.save" : {
+      "comment" : "Button that saves the changes to a custom Exercise.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "editExercise.title" : {
+      "comment" : "Title of the sheet where the user edits a custom Exercise they saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit exercise"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit exercise"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit exercise"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit exercise"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit exercise"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit exercise"
+          }
+        }
+      }
+    },
+    "editReminder.save" : {
+      "comment" : "Button that saves the changes on the Edit reminder sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "editReminder.title" : {
+      "comment" : "Title of the sheet where the user edits a Reminder they saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit reminder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder"
           }
         }
       }
@@ -1151,6 +1571,12 @@
             "value" : "Opens a form to make your own exercise"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a form to make your own exercise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1166,12 +1592,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens a form to make your own exercise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Opens a form to make your own exercise"
           }
         }
@@ -1193,6 +1613,12 @@
             "value" : "Custom exercise"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom exercise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1208,12 +1634,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Custom exercise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Custom exercise"
           }
         }
@@ -1403,6 +1823,12 @@
             "value" : "Leaf"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaf"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1418,12 +1844,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Leaf"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Leaf"
           }
         }
@@ -1445,6 +1865,12 @@
             "value" : "Moon"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moon"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1460,12 +1886,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moon"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Moon"
           }
         }
@@ -1487,6 +1907,12 @@
             "value" : "Ring"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ring"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1502,12 +1928,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Ring"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Ring"
           }
         }
@@ -1529,6 +1949,12 @@
             "value" : "Sun"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sun"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1544,12 +1970,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Sun"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Sun"
           }
         }
@@ -1571,6 +1991,12 @@
             "value" : "Wave"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wave"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1586,12 +2012,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Wave"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Wave"
           }
         }
@@ -1613,6 +2033,12 @@
             "value" : "Wind"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1628,12 +2054,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Wind"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Wind"
           }
         }
@@ -1655,6 +2075,12 @@
             "value" : "Add exercise"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add exercise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1670,12 +2096,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Add exercise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Add exercise"
           }
         }
@@ -1697,6 +2117,12 @@
             "value" : "Decrease exhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease exhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1712,12 +2138,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Decrease exhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Decrease exhale"
           }
         }
@@ -1739,6 +2159,12 @@
             "value" : "Decrease hold after exhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease hold after exhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1754,12 +2180,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Decrease hold after exhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Decrease hold after exhale"
           }
         }
@@ -1781,6 +2201,12 @@
             "value" : "Decrease hold after inhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease hold after inhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1796,12 +2222,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Decrease hold after inhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Decrease hold after inhale"
           }
         }
@@ -1823,6 +2243,12 @@
             "value" : "Decrease inhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease inhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1838,12 +2264,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Decrease inhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Decrease inhale"
           }
         }
@@ -1865,6 +2285,12 @@
             "value" : "Description"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1880,12 +2306,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Description"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Description"
           }
         }
@@ -1907,6 +2327,12 @@
             "value" : "What is it for?"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is it for?"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1922,12 +2348,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "What is it for?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "What is it for?"
           }
         }
@@ -1949,6 +2369,12 @@
             "value" : "Icon"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -1964,12 +2390,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Icon"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Icon"
           }
         }
@@ -1991,6 +2411,12 @@
             "value" : "Increase exhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase exhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2006,12 +2432,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Increase exhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Increase exhale"
           }
         }
@@ -2033,6 +2453,12 @@
             "value" : "Increase hold after exhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase hold after exhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2048,12 +2474,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Increase hold after exhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Increase hold after exhale"
           }
         }
@@ -2075,6 +2495,12 @@
             "value" : "Increase hold after inhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase hold after inhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2090,12 +2516,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Increase hold after inhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Increase hold after inhale"
           }
         }
@@ -2117,6 +2537,12 @@
             "value" : "Increase inhale"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase inhale"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2132,12 +2558,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Increase inhale"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Increase inhale"
           }
         }
@@ -2159,6 +2579,12 @@
             "value" : "Name"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2174,12 +2600,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Name"
           }
         }
@@ -2201,6 +2621,12 @@
             "value" : "Name your exercise"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name your exercise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2216,12 +2642,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name your exercise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Name your exercise"
           }
         }
@@ -2243,6 +2663,12 @@
             "value" : "Pattern, in seconds"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pattern, in seconds"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2260,14 +2686,12 @@
             "state" : "new",
             "value" : "Pattern, in seconds"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pattern, in seconds"
-          }
         }
       }
+    },
+    "newExercise.summary %@" : {
+      "comment" : "A label that shows the duration of one cycle of the exercise. The argument is the duration of one cycle in seconds.",
+      "isCommentAutoGenerated" : true
     },
     "newExercise.summary %lld" : {
       "comment" : "Live summary next to the Pattern label: the seconds of one Cycle. s is short for seconds.",
@@ -2285,6 +2709,12 @@
             "value" : "%lld s per cycle"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s per cycle"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2300,12 +2730,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%lld s per cycle"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "%lld s per cycle"
           }
         }
@@ -2327,6 +2751,12 @@
             "value" : "New exercise"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New exercise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2344,14 +2774,12 @@
             "state" : "new",
             "value" : "New exercise"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New exercise"
-          }
         }
       }
+    },
+    "newExercise.value %@" : {
+      "comment" : "A label displaying the number of seconds for a specific exercise phase. The argument is the number of seconds for that phase.",
+      "isCommentAutoGenerated" : true
     },
     "newExercise.value %lld" : {
       "comment" : "The seconds of one Phase between the minus and plus buttons. s is short for seconds.",
@@ -2369,6 +2797,12 @@
             "value" : "%lld s"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "new",
@@ -2384,12 +2818,6 @@
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%lld s"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "%lld s"
           }
         }
@@ -3151,6 +3579,132 @@
         }
       }
     },
+    "reminders.delete.a11y %@ %@" : {
+      "comment" : "VoiceOver label of the Delete button and action of a Reminder. %1$@ is its time, %2$@ the name of its Exercise.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete reminder, %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "reminders.delete.confirm.message" : {
+      "comment" : "Message of the confirmation before a Reminder is deleted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stops for good. Your Log stays as it is."
+          }
+        }
+      }
+    },
+    "reminders.delete.confirm.title %@" : {
+      "comment" : "Title of the confirmation before a Reminder is deleted. %@ is its time, like 7:30 AM.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete the %@ reminder?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete the %@ reminder?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the %@ reminder?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete the %@ reminder?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete the %@ reminder?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete the %@ reminder?"
+          }
+        }
+      }
+    },
     "reminders.denied.message" : {
       "comment" : "Notice on the Reminder screen when the user has denied the notification permission. Settings is the name of the iOS app.",
       "extractionState" : "manual",
@@ -3231,6 +3785,48 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "reminders.edit.a11y %@ %@" : {
+      "comment" : "VoiceOver label of the button that opens a Reminder for editing. %1$@ is its time, %2$@ the name of its Exercise.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder, %1$@, %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder, %1$@, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit reminder, %1$@, %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder, %1$@, %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder, %1$@, %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edit reminder, %1$@, %2$@"
           }
         }
       }
@@ -5124,595 +5720,7 @@
           }
         }
       }
-    },
-    "detail.delete" : {
-      "comment" : "Button on the detail sheet of a custom Exercise that deletes it, and the destructive button of the confirmation.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete"
-          }
-        }
-      }
-    },
-    "detail.delete.a11y %@" : {
-      "comment" : "VoiceOver label of the Delete button of a custom Exercise. %@ is the name the user gave it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete %@"
-          }
-        }
-      }
-    },
-    "detail.delete.confirm.message" : {
-      "comment" : "Message of the confirmation before a custom Exercise is deleted: what happens to the Log and to its Reminders.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
-          }
-        }
-      }
-    },
-    "detail.delete.confirm.title %@" : {
-      "comment" : "Title of the confirmation before a custom Exercise is deleted. %@ is the name the user gave it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete %@?"
-          }
-        }
-      }
-    },
-    "detail.edit" : {
-      "comment" : "Button on the detail sheet of a custom Exercise that opens it for editing.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit"
-          }
-        }
-      }
-    },
-    "detail.edit.a11y %@" : {
-      "comment" : "VoiceOver label of the Edit button of a custom Exercise. %@ is the name the user gave it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit %@"
-          }
-        }
-      }
-    },
-    "editExercise.save" : {
-      "comment" : "Button that saves the changes to a custom Exercise.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
-          }
-        }
-      }
-    },
-    "editExercise.title" : {
-      "comment" : "Title of the sheet where the user edits a custom Exercise they saved.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit exercise"
-          }
-        }
-      }
-    },
-    "editReminder.title" : {
-      "comment" : "Title of the sheet where the user edits a Reminder they saved.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit reminder"
-          }
-        }
-      }
-    },
-    "editReminder.save" : {
-      "comment" : "Button that saves the changes on the Edit reminder sheet.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
-          }
-        }
-      }
-    },
-    "reminders.delete.confirm.title %@" : {
-      "comment" : "Title of the confirmation before a Reminder is deleted. %@ is its time, like 7:30 AM.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete the %@ reminder?"
-          }
-        }
-      }
-    },
-    "reminders.delete.confirm.message" : {
-      "comment" : "Message of the confirmation before a Reminder is deleted.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It stops for good. Your Log stays as it is."
-          }
-        }
-      }
-    },
-    "reminders.delete.a11y %@ %@" : {
-      "comment" : "VoiceOver label of the Delete button and action of a Reminder. %1$@ is its time, %2$@ the name of its Exercise.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete reminder, %1$@, %2$@"
-          }
-        }
-      }
-    },
-    "reminders.edit.a11y %@ %@" : {
-      "comment" : "VoiceOver label of the button that opens a Reminder for editing. %1$@ is its time, %2$@ the name of its Exercise.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit reminder, %1$@, %2$@"
-          }
-        }
-      }
     }
   },
-  "version" : "1.0"
+  "version" : "1.1"
 }
