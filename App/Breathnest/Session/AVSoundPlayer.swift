@@ -18,7 +18,8 @@ enum VoiceFile {
     }
 }
 
-/// Plays the Session cues and the voice with `AVAudioPlayer` (research note `session-sound-sources.md`, section 4, and the
+/// Plays the Session cues and the voice with `AVAudioPlayer` (research note `session-sound-sources.md`, section 4, and
+/// the
 /// decisions in #49). The audio session is `.playback` with `.mixWithOthers`: a cue is heard with the Silent
 /// switch on and does not stop the user's music. It is activated at the first cue, not at launch, and released
 /// when the last cue ends or is stopped. An interruption or a lost route stops the cue and nothing resumes it.

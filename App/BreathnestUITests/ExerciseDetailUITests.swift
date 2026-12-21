@@ -77,6 +77,9 @@ final class ExerciseDetailUITests: XCTestCase {
         openDetail(of: "box", in: app)
         let haptics = app.switches["detail.hapticsToggle"]
         XCTAssertEqual(haptics.value as? String, "1")
+        let voice = app.switches["detail.voiceToggle"]
+        XCTAssertEqual(voice.value as? String, "0")
+        voice.switches.firstMatch.tap()
 
         durationValue(in: app).tap()
         app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "10 min")
@@ -88,6 +91,7 @@ final class ExerciseDetailUITests: XCTestCase {
         XCTAssertEqual(durationValue(in: app).value as? String, "5 minutes")
         // Haptics is a saved setting (ADR 0003), so it keeps the last choice.
         XCTAssertEqual(app.switches["detail.hapticsToggle"].value as? String, "0")
+        XCTAssertEqual(app.switches["detail.voiceToggle"].value as? String, "1")
     }
 
     func testTheDetailSheetShowsNoSafetyNoteOnAnyExercise() {

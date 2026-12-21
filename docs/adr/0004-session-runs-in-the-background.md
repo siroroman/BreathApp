@@ -6,6 +6,8 @@ status: accepted
 
 While **Sound** is on, a Session holds a `playback` audio session (the `audio` background mode) and keeps running with the screen locked. While **Sound** is off it does not: the app is suspended, the Session's clock is still a pure function of time, and the Live Activity counts down by itself. A Live Activity follows the Session in both cases. **Haptics** are attempted in the background only while Sound is on.
 
+**Amended by [#251](https://github.com/siroroman/BreathApp/issues/251):** the voice is audio too. Wherever this record says "Sound is on" or "Sound off", read "Sound or Voice is on" and "both are off".
+
 Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverses the foreground-only recommendation of the research note [`ios-26-session-constraints.md`](../product/research/ios-26-session-constraints.md) (sections 2 and 3), which assumed a Session with no sound. Sound exists since #211.
 
 ## Options

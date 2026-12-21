@@ -238,7 +238,8 @@ final class SessionViewModel {
     /// Plays the haptic, the sound and the voice of each Phase the time crossed, at its start. Every Phase is counted,
     /// but a batch that pauses, stops or completes the Session plays none: it would be cut at once. A haptic plays for
     /// every Phase a long gap crossed; a sound and the voice only for the last one, so they do not pile up. Completion
-    /// only notes that the closing phrase is due, `refresh` asks for it. The switches and the chosen sound are read now.
+    /// only notes that the closing phrase is due, `refresh` asks for it. The switches and the chosen sound are read
+    /// now.
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
