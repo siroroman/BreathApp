@@ -79,6 +79,8 @@ final class ExerciseDetailUITests: XCTestCase {
         XCTAssertEqual(haptics.value as? String, "1")
         let voice = app.switches["detail.voiceToggle"]
         XCTAssertEqual(voice.value as? String, "0")
+        XCTAssertGreaterThan(voice.frame.midY, app.switches["detail.soundToggle"].frame.midY)
+        XCTAssertLessThan(voice.frame.midY, haptics.frame.midY)
         voice.switches.firstMatch.tap()
 
         durationValue(in: app).tap()
