@@ -59,4 +59,28 @@ import UserNotifications
         await router.userNotificationCenter(.current(), didReceive: response)
         #expect(received.withLock { $0 } == ["box"])
     }
+
+    /// The system calls the Objective-C variant and UIKit asserts that its handler runs on the main thread: a handler
+    /// called from the cooperative pool aborts the app on a tap on a Reminder (#243).
+    @Test func aTapFinishesOnTheMainThread() async throws {
+        let router: any UNUserNotificationCenterDelegate = NotificationRouter()
+        let response = try #require(FakeResponse(userInfo: [UserNotificationReminderNotifier.exerciseIDKey: "box"]))
+        let onMain = await withCheckedContinuation { finished in
+            router.userNotificationCenter?(.current(), didReceive: response) {
+                finished.resume(returning: Thread.isMainThread)
+            }
+        }
+        #expect(onMain)
+    }
+
+    @Test func aReminderShownInTheAppFinishesOnTheMainThread() async throws {
+        let router: any UNUserNotificationCenterDelegate = NotificationRouter()
+        let response = try #require(FakeResponse(userInfo: [UserNotificationReminderNotifier.exerciseIDKey: "box"]))
+        let onMain = await withCheckedContinuation { finished in
+            router.userNotificationCenter?(.current(), willPresent: response.notification) { _ in
+                finished.resume(returning: Thread.isMainThread)
+            }
+        }
+        #expect(onMain)
+    }
 }
