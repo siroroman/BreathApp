@@ -47,6 +47,10 @@ final class SessionViewModel {
     @ObservationIgnored private var isSceneActive = true
     @ObservationIgnored private var isActivityStarted = false
     @ObservationIgnored private var lastActivityKey: ActivityKey?
+    /// Set when the Session completes with the voice on: it ends with the closing phrase.
+    @ObservationIgnored private var isClosingPhraseDue = false
+    /// The Session releases once when it completes or stops; a later tick must not cut the closing phrase.
+    @ObservationIgnored private var hasEnded = false
     @ObservationIgnored private var interruptionTask: Task<Void, Never>?
 
     /// What decides whether the Live Activity needs an update; a tick that changes none of it sends nothing.
@@ -161,7 +165,7 @@ final class SessionViewModel {
     func resume(now: ContinuousClock.Instant) {
         engine.resume(at: fed(now))
         // Pause released the audio session. Resumed from the Lock Screen, the app must be kept running again.
-        if !isSceneActive, settings.settings.isSoundOn { sounds.startKeepAlive() }
+        if !isSceneActive, isAudioOn { sounds.startKeepAlive() }
         refresh()
     }
 
@@ -173,9 +177,9 @@ final class SessionViewModel {
     }
 
     /// The scene left or came back to `.active` (lock, Home, Control Center, app switch). The Session does not
-    /// pause (ADR 0004). With Sound on the audio session is held open while away, so the app keeps running; with
-    /// Sound off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On return
-    /// the time since the last tick is caught up at once, with no haptic and no sound for the Phases it crossed.
+    /// pause (ADR 0004). With Sound or Voice on the audio session is held open while away, so the app keeps running;
+    /// with both off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On
+    /// return the time since the last tick is caught up at once, with no haptic, sound or voice for what it crossed.
     func sceneChanged(isActive: Bool, now: ContinuousClock.Instant) {
         guard isActive != isSceneActive else { return }
         isSceneActive = isActive
@@ -184,7 +188,7 @@ final class SessionViewModel {
             handle(engine.advance(to: fed(now)), plays: false)
             refresh()
         } else {
-            if settings.settings.isSoundOn { sounds.startKeepAlive() }
+            if isAudioOn { sounds.startKeepAlive() }
             pushActivity()
         }
     }
@@ -194,8 +198,13 @@ final class SessionViewModel {
         refresh()
     }
 
-    /// Releases the screen and the ticker, for when the cover goes away by any path.
+    /// Releases the screen and the ticker and silences everything, for when the cover goes away by any path.
     func end() {
+        release(saying: nil)
+    }
+
+    /// Releases the screen and the ticker. With a `phrase` the voice says it to its end, else everything is silenced.
+    private func release(saying phrase: VoiceCue?) {
         task?.cancel()
         task = nil
         interruptionTask?.cancel()
@@ -206,7 +215,11 @@ final class SessionViewModel {
             activity?.end()
         }
         haptics.stop()
-        sounds.stop()
+        if let phrase {
+            sounds.finish(with: phrase)
+        } else {
+            sounds.stop()
+        }
         screenAwake.setAwake(false)
     }
 
@@ -222,19 +235,21 @@ final class SessionViewModel {
         speed == 1 ? now : origin.advanced(by: (now - origin) * speed)
     }
 
-    /// Plays the haptic and the sound of each Phase the time crossed, at its start. Every Phase is counted, but a
-    /// batch that pauses, stops or completes the Session plays none: it would be cut at once. A haptic plays for
-    /// every Phase a long gap crossed; a sound only for the last one, so tones do not pile up. The haptics and the
-    /// sound switches and the chosen sound are read now.
+    /// Plays the haptic, the sound and the voice of each Phase the time crossed, at its start. Every Phase is counted,
+    /// but a batch that pauses, stops or completes the Session plays none: it would be cut at once. A haptic plays for
+    /// every Phase a long gap crossed; a sound and the voice only for the last one, so they do not pile up. Completion
+    /// only notes that the closing phrase is due, `refresh` asks for it. The switches and the chosen sound are read now.
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
-        // Core Haptics has no background mode of its own. While the audio session is held open (Sound on) the app
-        // runs and the engine may keep playing, so the haptic is asked for; with Sound off the app is suspended
-        // (ADR 0004).
-        let canPlayHaptics = isSceneActive || settings.settings.isSoundOn
+        // Core Haptics has no background mode of its own. While the audio session is held open (Sound or Voice on)
+        // the app runs and the engine may keep playing, so the haptic is asked for; with both off the app is
+        // suspended (ADR 0004).
+        let canPlayHaptics = isSceneActive || isAudioOn
         let isHapticsPlaying = isPlaying && canPlayHaptics && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
+        var voiceCue: VoiceCue?
+        if plays, transitions.contains(.completed) { isClosingPhraseDue = settings.settings.isVoiceOn }
         for transition in transitions {
             guard case .phaseStarted = transition else { continue }
             let phaseIndex = phasesStarted % pattern.phases.count
@@ -245,13 +260,18 @@ final class SessionViewModel {
             }
             let events = pattern.soundEvents(for: transition, phaseIndex: phaseIndex)
             if !events.isEmpty { soundEvents = events.map { $0.sped(by: speed) } }
+            voiceCue = VoiceCue(for: transition)
         }
         if !soundEvents.isEmpty, settings.settings.isSoundOn {
             sounds.play(settings.settings.soundID, events: soundEvents)
         }
+        if let voiceCue, settings.settings.isVoiceOn { sounds.speak(voiceCue) }
     }
 
-    private var showsPhaseInActivity: Bool { isSceneActive || settings.settings.isSoundOn }
+    /// Whether the Session makes a sound of any kind, which is what keeps the app running in the background.
+    private var isAudioOn: Bool { settings.settings.isSoundOn || settings.settings.isVoiceOn }
+
+    private var showsPhaseInActivity: Bool { isSceneActive || isAudioOn }
 
     private func activityState() -> SessionActivityState {
         SessionActivityState(
@@ -286,7 +306,10 @@ final class SessionViewModel {
             onCompleted?(totalLength)
         }
         if stage == .completed { writeMindfulMinutes() }
-        if stage == .completed || stage == .stopped { end() }
+        if stage == .completed || stage == .stopped, !hasEnded {
+            hasEnded = true
+            release(saying: isClosingPhraseDue ? .complete : nil)
+        }
     }
 }
 
