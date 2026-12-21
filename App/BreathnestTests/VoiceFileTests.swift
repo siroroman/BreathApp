@@ -1,3 +1,4 @@
+import AVFoundation
 import BreathnestKit
 import Foundation
 import Testing
@@ -13,6 +14,16 @@ import Testing
             try Data().write(to: folder.appending(path: name))
         }
         return try #require(Bundle(url: folder))
+    }
+
+    @Test(arguments: VoiceCue.allCases)
+    func everyCueHasABundledEnglishRecording(_ cue: VoiceCue) throws {
+        let url = try #require(VoiceFile.url(for: cue, language: "en"))
+        let file = try AVAudioFile(forReading: url)
+        let seconds = Double(file.length) / file.processingFormat.sampleRate
+        #expect(file.processingFormat.channelCount == 1)
+        #expect(seconds > 0.2)
+        #expect(seconds < 2)
     }
 
     @Test func theRecordingOfTheAppLanguageIsPlayed() throws {

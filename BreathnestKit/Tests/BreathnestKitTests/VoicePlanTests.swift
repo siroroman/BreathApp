@@ -4,10 +4,14 @@ import Testing
 
 @Suite struct VoicePlanTests {
     @Test(arguments: [
-        (PhaseKind.inhale, VoiceCue.inhale), (.hold, .hold), (.exhale, .exhale), (.rest, .rest),
+        (PhaseKind.inhale, VoiceCue.inhale), (.hold, .hold), (.exhale, .exhale),
     ])
     func aPhaseStartSaysItsPhase(_ kind: PhaseKind, _ cue: VoiceCue) {
         #expect(VoiceCue(for: .phaseStarted(kind)) == cue)
+    }
+
+    @Test func aRestSaysNothing() {
+        #expect(VoiceCue(for: .phaseStarted(.rest)) == nil)
     }
 
     @Test func completionSaysThatTheSessionIsComplete() {

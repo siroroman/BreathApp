@@ -18,6 +18,7 @@ One `make` target per check, run from the repository root (also from a worktree)
 | `make run` | Builds, boots this checkout's simulator, installs and launches the app. Slow: only when [Simulator use](workflow.md#simulator-use) allows it. | yes |
 | `make screenshot` | Saves the simulator screen to `build/screenshot.png`. Open it with the Read tool to look at it. | yes |
 | `python3 -I scripts/generate-sounds.py` | Rewrites the fifteen Session sound files (five sounds, three cues each) in `App/Breathnest/Sounds/` (synthesised, needs macOS `afconvert`). Run it only when a sound changes; the result is deterministic. | no |
+| `python3 -I scripts/import-voice.py <folder> [language]` | Writes the voice recordings of a folder into `App/Breathnest/Voice/` (trimmed, peak -3 dBFS, needs macOS `afconvert`). Where they come from: [voice sources](../product/voice-sources.md). | no |
 | `make sim` | Prints the UDID of this checkout's simulator, creating it when missing. | no |
 
 Compiler warnings are errors: `SWIFT_TREAT_WARNINGS_AS_ERRORS` in `project.yml` for the app and `.treatAllWarnings(as: .error)` in `BreathnestKit/Package.swift` for the Kit. Fix the warning, do not silence it.
