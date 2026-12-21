@@ -50,4 +50,28 @@ final class RemindersUITests: XCTestCase {
             issue.auditType == .dynamicType
         }
     }
+
+    func testTappingAReminderOpensTheEditSheetAndItCanBeDeleted() throws {
+        let app = launchReminders()
+        app.buttons["reminders.addRow"].tap()
+        XCTAssertTrue(app.buttons["newReminder.addButton"].waitForExistence(timeout: 5))
+        app.buttons["newReminder.addButton"].tap()
+        // The first Reminder asks for the notification permission in a system alert.
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if alert.waitForExistence(timeout: 5) { alert.buttons["Allow"].tap() }
+        let edit = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'reminders.edit.'")).firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.tap()
+        XCTAssertTrue(app.staticTexts["newReminder.title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["newReminder.title"].label, "Edit reminder")
+        XCTAssertEqual(app.staticTexts["newReminder.repeatSummary"].label, "Weekdays")
+        try app.performAccessibilityAudit { issue in
+            issue.auditType == .dynamicType
+        }
+        app.buttons["newReminder.deleteButton"].tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["reminders.addRow"].waitForExistence(timeout: 5))
+        XCTAssertFalse(edit.waitForExistence(timeout: 2))
+    }
 }

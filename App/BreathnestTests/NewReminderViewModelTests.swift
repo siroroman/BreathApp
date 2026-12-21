@@ -34,4 +34,13 @@ import Testing
         model.time = try #require(Calendar.current.date(from: DateComponents(hour: 22, minute: 5)))
         #expect(model.hour == 22 && model.minute == 5)
     }
+
+    @Test func editingStartsAsTheSavedReminder() throws {
+        let saved = try #require(Reminder(hour: 21, minute: 45, weekdays: [1, 7], exerciseID: "box", isEnabled: true))
+        let model = NewReminderViewModel(editing: saved)
+        #expect(model.hour == 21 && model.minute == 45)
+        #expect(model.exerciseID == "box")
+        #expect(model.weekdays == [1, 7])
+        #expect(model.summary == .weekends)
+    }
 }

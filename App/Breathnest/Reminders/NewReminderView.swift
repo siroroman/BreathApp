@@ -7,12 +7,30 @@ import SwiftUI
 struct NewReminderView: View {
     let dependencies: AppDependencies
     let add: (_ time: (hour: Int, minute: Int), _ exerciseID: String, _ weekdays: Set<Int>) async -> Bool
+    /// Only when editing: deletes the saved Reminder. The sheet asks first.
+    private let delete: (() async -> Void)?
+    private let editing: Reminder?
 
-    @State private var viewModel = NewReminderViewModel()
+    @State private var viewModel: NewReminderViewModel
+    @State private var isConfirmingDelete = false
     /// True from the first tap on Add reminder, so a second tap cannot save another Reminder.
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// `editing` fills the sheet with a saved Reminder: the title reads Edit reminder, the button Save, and `add`
+    /// then saves the changes to that Reminder.
+    init(
+        dependencies: AppDependencies, editing: Reminder? = nil,
+        add: @escaping (_ time: (hour: Int, minute: Int), _ exerciseID: String, _ weekdays: Set<Int>) async -> Bool,
+        delete: (() async -> Void)? = nil
+    ) {
+        self.dependencies = dependencies
+        self.add = add
+        self.editing = editing
+        self.delete = editing == nil ? nil : delete
+        _viewModel = State(initialValue: editing.map { NewReminderViewModel(editing: $0) } ?? NewReminderViewModel())
+    }
 
     private var exercises: [Exercise] {
         dependencies.customExercises.exercises + Exercise.builtIn
@@ -29,7 +47,7 @@ struct NewReminderView: View {
                         .frame(minHeight: 44, alignment: .leading)
                 }
                 .accessibilityIdentifier("newReminder.cancelButton")
-                Text("newReminder.title")
+                Text(editing == nil ? "newReminder.title" : "editReminder.title")
                     .designFont(.title, 30, weight: .bold, tracking: -0.02, lineHeight: 1.15)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("newReminder.title")
@@ -41,6 +59,7 @@ struct NewReminderView: View {
                     .foregroundStyle(Color(.fg2))
                     .padding(.horizontal, 4)
                 addButton(scale: scale)
+                if let editing, delete != nil { deleteButton(editing, scale: scale) }
             }
             .padding(.top, 10)
             .padding(.horizontal, 20)
@@ -51,6 +70,44 @@ struct NewReminderView: View {
         .presentationDetents([.large])
         .presentationCornerRadius(38)
         .presentationBackground(Color(.bg))
+        .confirmationDialog(
+            Text(
+                "reminders.delete.confirm.title \(editing.map { ReminderText.time(hour: $0.hour, minute: $0.minute) } ?? "")"
+            ),
+            isPresented: $isConfirmingDelete, titleVisibility: .visible
+        ) {
+            Button("detail.delete", role: .destructive) {
+                Task {
+                    await delete?()
+                    dismiss()
+                }
+            }
+        } message: {
+            Text("reminders.delete.confirm.message")
+        }
+    }
+
+    /// A plain destructive text button under Save, only when editing.
+    private func deleteButton(_ reminder: Reminder, scale: DesignScale) -> some View {
+        Button(role: .destructive) {
+            isConfirmingDelete = true
+        } label: {
+            Text("detail.delete")
+                .designFont(.body, 17, weight: .medium)
+                .foregroundStyle(.red)
+                .frame(maxWidth: .infinity, minHeight: scale(44, 76))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ReminderText.deleteLabel(reminder, exerciseName: exerciseName(reminder.exerciseID)))
+        .accessibilityIdentifier("newReminder.deleteButton")
+    }
+
+    private func exerciseName(_ id: String) -> String {
+        guard let exercise = exercises.first(where: { $0.id == id }) else {
+            return String(localized: "reminders.exercise.missing")
+        }
+        return ExerciseText.name(of: exercise, custom: dependencies.customExercises.record(withID: id))
     }
 
     private func label(_ key: LocalizedStringKey) -> some View {
@@ -167,7 +224,7 @@ struct NewReminderView: View {
                 dismiss()
             }
         } label: {
-            Text("newReminder.add")
+            Text(editing == nil ? "newReminder.add" : "editReminder.save")
                 .designFont(.title3, 19, weight: .semibold)
                 .foregroundStyle(Color(.bg))
                 .frame(maxWidth: .infinity, minHeight: scale(54, 96))

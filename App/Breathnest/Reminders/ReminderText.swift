@@ -49,6 +49,18 @@ enum ReminderText {
         return String(localized: "reminders.switch.label \(time) \(exerciseName)")
     }
 
+    /// The name of the button that opens a Reminder for editing.
+    static func editLabel(_ reminder: Reminder, exerciseName: String, locale: Locale = .current) -> String {
+        let time = time(hour: reminder.hour, minute: reminder.minute, locale: locale)
+        return String(localized: "reminders.edit.a11y \(time) \(exerciseName)")
+    }
+
+    /// The name of the Delete button and of the VoiceOver action of a Reminder.
+    static func deleteLabel(_ reminder: Reminder, exerciseName: String, locale: Locale = .current) -> String {
+        let time = time(hour: reminder.hour, minute: reminder.minute, locale: locale)
+        return String(localized: "reminders.delete.a11y \(time) \(exerciseName)")
+    }
+
     private static func calendar(_ locale: Locale) -> Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale
