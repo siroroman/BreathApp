@@ -838,19 +838,11 @@ private final class RecordingActivity: SessionActivity {
         }
     }
 
-    @Test func theStartOfTheLeadInSaysToGetReady() {
+    @Test func theLeadInSaysNothing() {
         let (viewModel, sounds, _) = make()
         viewModel.begin()
-        #expect(sounds.spoken == [.getReady])
-        viewModel.begin()
         viewModel.tick(now: at(1))
-        #expect(sounds.spoken == [.getReady])
-        viewModel.end()
-    }
-
-    @Test func withTheVoiceOffTheLeadInSaysNothing() {
-        let (viewModel, sounds, _) = make(isVoiceOn: false)
-        viewModel.begin()
+        viewModel.tick(now: at(2.9))
         #expect(sounds.spoken.isEmpty)
         viewModel.end()
     }

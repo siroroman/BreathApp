@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns the recordings of the voice into App/Breathnest/Voice/voice-<cue>-<language>.caf (#251).
 
-Takes a folder with `inhale`, `hold`, `exhale`, `get_ready` and `done` as .mp3, .wav or .m4a. Cuts the silence at
+Takes a folder with `inhale`, `hold`, `exhale` and `done` as .mp3, .wav or .m4a. Cuts the silence at
 both ends, sets the peak to -3 dBFS and writes mono 44.1 kHz 16-bit PCM. Where the recordings come from and under
 which terms: docs/product/voice-sources.md. Needs macOS `afconvert`.
 
@@ -21,7 +21,7 @@ MARGIN = int(RATE * 0.03)  # kept around the speech, so a soft consonant is not 
 FADE = int(RATE * 0.01)
 OUT = Path(__file__).resolve().parent.parent / "App" / "Breathnest" / "Voice"
 # Recording name -> cue (`VoiceCue` in BreathnestKit).
-CUES = {"get_ready": "get-ready", "inhale": "inhale", "hold": "hold", "exhale": "exhale", "done": "complete"}
+CUES = {"inhale": "inhale", "hold": "hold", "exhale": "exhale", "done": "complete"}
 
 
 def find(folder, name):

@@ -4,7 +4,6 @@ The voice of a Session (#251) plays recorded files bundled with the app. This is
 
 | File in `App/Breathnest/Voice/` | Recording | Says (from the recording's name) |
 |---|---|---|
-| `voice-get-ready-en.caf` | `get_ready.mp3` | Get ready |
 | `voice-inhale-en.caf` | `inhale.mp3` | Inhale |
 | `voice-hold-en.caf` | `hold.mp3` | Hold |
 | `voice-exhale-en.caf` | `exhale.mp3` | Exhale |
@@ -17,7 +16,7 @@ The voice of a Session (#251) plays recorded files bundled with the app. This is
 
 ## Replacing or adding recordings
 
-Put `get_ready`, `inhale`, `hold`, `exhale` and `done` (`.mp3`, `.wav` or `.m4a`) in one folder and run the importer, with the language code for anything but English:
+Put `inhale`, `hold`, `exhale` and `done` (`.mp3`, `.wav` or `.m4a`) in one folder and run the importer, with the language code for anything but English:
 
 ```bash
 python3 -I scripts/import-voice.py build/voice-in en

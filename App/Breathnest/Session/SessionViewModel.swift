@@ -51,7 +51,6 @@ final class SessionViewModel {
     @ObservationIgnored private var isClosingPhraseDue = false
     /// The Session releases once when it completes or stops; a later tick must not cut the closing phrase.
     @ObservationIgnored private var hasEnded = false
-    @ObservationIgnored private var hasSaidGetReady = false
     @ObservationIgnored private var interruptionTask: Task<Void, Never>?
 
     /// What decides whether the Live Activity needs an update; a tick that changes none of it sends nothing.
@@ -119,12 +118,8 @@ final class SessionViewModel {
         return Int(seconds.rounded(.up))
     }
 
-    /// Keeps the screen on from Start, and with the voice on says to get ready for the Lead-in.
+    /// Keeps the screen on from Start.
     func begin() {
-        if stage == .leadIn, !isPaused, !hasSaidGetReady, settings.settings.isVoiceOn {
-            hasSaidGetReady = true
-            sounds.speak(.getReady)
-        }
         screenAwake.setAwake(true)
         startActivity()
         // The Pause and Finish buttons of the Live Activity (ADR 0004).
