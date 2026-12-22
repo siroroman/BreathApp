@@ -56,19 +56,22 @@ private struct LockScreenView: View {
     /// The Lock Screen gives an activity about 160 points of height, so everything here is compact.
     var body: some View {
         VStack(spacing: 10) {
-            // Phase, time left and Exercise in one row. VoiceOver reads them as one line; the buttons stay apart.
+            // Exercise over Phase on the left, time left on the right. VoiceOver reads them as one line; the
+            // buttons stay apart.
             HStack(alignment: .center, spacing: 12) {
-                PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold)).lineLimit(1)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: attributes.exerciseName)
+                        .font(.footnote).foregroundStyle(Color(.fg2)).lineLimit(1)
+                    PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold)).lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 // A timer text asks for no steady width and was cut off, so a hidden widest time holds its place.
                 Text(verbatim: "00:00")
                     .hidden()
-                    .overlay(alignment: .leading) { TimeLeft(state: state, isStale: isStale) }
-                    .font(.title2.weight(.semibold))
+                    .overlay(alignment: .trailing) { TimeLeft(state: state, isStale: isStale) }
+                    .font(.title.weight(.semibold))
                     .monospacedDigit()
                     .fixedSize()
-                    .frame(maxWidth: .infinity, alignment: .center)
-                Text(verbatim: attributes.exerciseName)
-                    .font(.footnote).foregroundStyle(Color(.fg2)).lineLimit(1)
             }
             .accessibilityElement(children: .combine)
             Bar(state: state, isStale: isStale)
@@ -182,7 +185,7 @@ private struct TimeLeft: View {
         .monospacedDigit()
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .multilineTextAlignment(.leading)
+        .multilineTextAlignment(.trailing)
     }
 
     private func format(_ seconds: TimeInterval) -> String {
