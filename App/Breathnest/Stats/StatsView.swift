@@ -73,12 +73,13 @@ private struct SectionPicker: View {
     let scale: DesignScale
 
     var body: some View {
-        HStack(spacing: 4) {
-            segment(.stats, "stats.segment.stats", id: "stats")
-            segment(.reminder, "stats.segment.reminder", id: "reminder")
+        // Side by side as drawn; one under the other when a segment's word does not fit on one line.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) { segments(oneLine: true) }
+            VStack(spacing: 4) { segments(oneLine: false) }
         }
         .padding(4)
-        .background(Color(.surface), in: Capsule())
+        .background(Color(.surface), in: RoundedRectangle(cornerRadius: scale(24, 46)))
         // Drawn as in the design, read by VoiceOver as one native segmented control ("Stats, 1 of 2").
         .accessibilityRepresentation {
             Picker("stats.segment.label", selection: $selection) {
@@ -89,12 +90,21 @@ private struct SectionPicker: View {
         }
     }
 
-    private func segment(_ value: StatsSection, _ title: LocalizedStringKey, id: String) -> some View {
+    @ViewBuilder private func segments(oneLine: Bool) -> some View {
+        segment(.stats, "stats.segment.stats", id: "stats", oneLine: oneLine)
+        segment(.reminder, "stats.segment.reminder", id: "reminder", oneLine: oneLine)
+    }
+
+    private func segment(
+        _ value: StatsSection, _ title: LocalizedStringKey, id: String, oneLine: Bool
+    ) -> some View {
         let isSelected = selection == value
         return Button { selection = value } label: {
             Text(title)
                 .designFont(.subheadline, 15, weight: isSelected ? .semibold : .medium)
                 .foregroundStyle(Color(isSelected ? .bg : .fg))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: oneLine, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: scale(40, 84))
                 .background(isSelected ? Color(.fg) : .clear, in: Capsule())
                 .contentShape(Capsule())

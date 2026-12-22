@@ -137,6 +137,27 @@ struct NewReminderView: View {
         }
     }
 
+    private var exerciseLabel: some View {
+        Text("newReminder.exercise")
+            .designFont(.body, 17, weight: .medium)
+            .foregroundStyle(Color(.fg))
+    }
+
+    private func exerciseValue(_ exercise: Exercise) -> some View {
+        Text(verbatim: ExerciseText.name(
+            of: exercise, custom: dependencies.customExercises.record(withID: exercise.id)
+        ))
+        .designFont(.body, 17)
+        .foregroundStyle(Color(.fg2))
+        .accessibilityIdentifier("newReminder.exerciseValue")
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(Color(.fg2))
+            .accessibilityHidden(true)
+    }
+
     private func exerciseRow(scale: DesignScale) -> some View {
         let selected = exercises.first { $0.id == viewModel.exerciseID } ?? .coherent
         return Menu {
@@ -154,20 +175,22 @@ struct NewReminderView: View {
                 }
             }
         } label: {
-            HStack(spacing: 8) {
-                Text("newReminder.exercise")
-                    .designFont(.body, 17, weight: .medium)
-                    .foregroundStyle(Color(.fg))
+            // Side by side as drawn; one under the other when a long language leaves no room for both.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    exerciseLabel.fixedSize()
+                    Spacer(minLength: 0)
+                    exerciseValue(selected).fixedSize()
+                    chevron
+                }
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        exerciseLabel
+                        exerciseValue(selected)
+                    }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: ExerciseText.name(
-                    of: selected, custom: dependencies.customExercises.record(withID: selected.id)
-                ))
-                .designFont(.body, 17)
-                .foregroundStyle(Color(.fg2))
-                .accessibilityIdentifier("newReminder.exerciseValue")
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Color(.fg2))
-                    .accessibilityHidden(true)
+                    chevron
+                }
             }
             .padding(.horizontal, 16)
             .frame(minHeight: scale(52, 88))
