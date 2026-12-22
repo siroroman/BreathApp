@@ -63,7 +63,11 @@ struct UserNotificationReminderNotifier: ReminderNotifier {
 
 /// Shows a Reminder that arrives while the app is open and sends a tap on one to `open` with its Exercise ID, so it
 /// opens the same detail sheet a tap on a row does (ADR 0002).
-final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate, Sendable {
+///
+/// The delegate methods are `@MainActor`. The system calls their Objective-C variants, and Swift calls the system's
+/// handler where the `async` body ends. UIKit asserts that the handler of a tap runs on the main thread, so a
+/// nonisolated body, which ends in the cooperative pool, aborted the app on every tap on a Reminder (#243).
+final class NotificationRouter: NSObject, @preconcurrency UNUserNotificationCenterDelegate, Sendable {
     typealias Destination = @MainActor @Sendable (String) -> Void
     private let destination = Mutex<Destination?>(nil)
 
@@ -72,18 +76,20 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate, Send
         destination.withLock { $0 = open }
     }
 
+    @MainActor
     func userNotificationCenter(
         _: UNUserNotificationCenter, willPresent _: UNNotification
     ) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
     }
 
+    @MainActor
     func userNotificationCenter(_: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         guard response.actionIdentifier == UNNotificationDefaultActionIdentifier,
               let id = response.notification.request.content.userInfo[UserNotificationReminderNotifier.exerciseIDKey]
               as? String
         else { return }
         let open = destination.withLock { $0 }
-        await open?(id)
+        open?(id)
     }
 }
