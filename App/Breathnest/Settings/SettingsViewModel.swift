@@ -15,8 +15,8 @@ final class SettingsViewModel {
     enum HealthOutcome: Equatable {
         /// The system's permission sheet was shown; the row now holds the answer.
         case requested
-        /// Allowed or denied: only the iOS Settings app changes it.
-        case opensSystemSettings
+        /// Allowed or denied: only the person changes it, in iOS Settings, and no link leads to that page.
+        case explainsWhereToChange
         case nothing
     }
 
@@ -43,7 +43,7 @@ final class SettingsViewModel {
             healthState = await health.requestAccess()
             return .requested
         case .allowed, .denied:
-            return .opensSystemSettings
+            return .explainsWhereToChange
         case .unavailable:
             return .nothing
         }
