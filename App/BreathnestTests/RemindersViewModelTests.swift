@@ -27,6 +27,11 @@ private final class StubNotifier: ReminderNotifier {
     var requestCount: Int { state.withLock { $0.requestCount } }
     var scheduled: [ReminderRequest] { state.withLock { $0.scheduled } }
     var cancelled: [String] { state.withLock { $0.cancelled } }
+    /// The newest request scheduled under `identifier`, which is the one the system would keep.
+    func scheduledLast(for identifier: String) -> ReminderRequest? {
+        state.withLock { $0.scheduled.last { $0.identifier == identifier } }
+    }
+
     /// What the system would still deliver: scheduled and not cancelled since.
     var pending: Set<String> { state.withLock { $0.pending } }
 
@@ -322,5 +327,30 @@ private final class StubNotifier: ReminderNotifier {
         let id = try #require(first.reminders.first?.id)
         _ = await first.update(id: id, hour: 20, minute: 0, weekdays: [5], exerciseID: "box")
         #expect(model(StubNotifier()).reminders.first?.hour == 20)
+    }
+
+    @Test func anEditDuringASyncLeavesOnlyTheNewRequestsPending() async throws {
+        let first = StubNotifier()
+        _ = await model(first).add(hour: 7, minute: 30, weekdays: [2, 3], exerciseID: "box")
+        let notifier = StubNotifier()
+        let relaunched = model(notifier)
+        let id = try #require(relaunched.reminders.first?.id)
+        notifier
+            .onFirstSchedule { await relaunched.update(id: id, hour: 9, minute: 15, weekdays: [4], exerciseID: "box") }
+        await relaunched.start()
+        #expect(notifier.pending == ["\(id).4"])
+        #expect(notifier.scheduledLast(for: "\(id).4")?.hour == 9)
+    }
+
+    @Test func aDeleteDuringASyncLeavesNothingPending() async throws {
+        let first = StubNotifier()
+        _ = await model(first).add(hour: 7, minute: 30, weekdays: [2, 4], exerciseID: "box")
+        let notifier = StubNotifier()
+        let relaunched = model(notifier)
+        let id = try #require(relaunched.reminders.first?.id)
+        notifier.onFirstSchedule { await relaunched.delete(id) }
+        await relaunched.start()
+        #expect(relaunched.reminders.isEmpty)
+        #expect(notifier.pending.isEmpty)
     }
 }

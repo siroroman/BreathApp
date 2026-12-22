@@ -47,8 +47,14 @@ final class RemindersViewModel {
             await scheduler.cancel(stale)
             guard let current = reminders.first(where: { $0.id == id }) else { continue }
             await scheduler.schedule(current, knownExerciseIDs: knownExerciseIDs())
-            // The adapter suspends per day: a switch turned off meanwhile already cancelled, so cancel what was added.
-            if reminders.first(where: { $0.id == id })?.isEnabled != true { await scheduler.cancel(current) }
+            // The adapter suspends per day, so the Reminder may have changed meanwhile. A change already cancelled and
+            // scheduled its own values, so cancel what this sync added and put the saved values back (nothing for a
+            // Reminder that is gone or off).
+            if let latest = reminders.first(where: { $0.id == id }), latest == current { continue }
+            await scheduler.cancel(current)
+            if let latest = reminders.first(where: { $0.id == id }) {
+                await scheduler.schedule(latest, knownExerciseIDs: knownExerciseIDs())
+            }
         }
     }
 
