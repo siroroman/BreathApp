@@ -8,24 +8,28 @@ public enum SoundID: String, CaseIterable, Sendable {
     case pulse
 }
 
-/// The settings the iPhone keeps between launches: Sound on or off, the chosen sound and Haptics on or off.
+/// The settings the iPhone keeps between launches: Sound on or off, the chosen sound, Haptics on or off and the
+/// voice on or off.
 /// Saved in `UserDefaults` under `breathnest.settings` (ADR 0003). The Watch uses the same type.
 public struct AppSettings: StoredDocument {
     public var isSoundOn: Bool
     public var soundID: SoundID
     public var isHapticsOn: Bool
+    /// The spoken Phase names (#251). Off until the user turns it on.
+    public var isVoiceOn: Bool
 
-    public init(isSoundOn: Bool, soundID: SoundID, isHapticsOn: Bool) {
+    public init(isSoundOn: Bool, soundID: SoundID, isHapticsOn: Bool, isVoiceOn: Bool = false) {
         self.isSoundOn = isSoundOn
         self.soundID = soundID
         self.isHapticsOn = isHapticsOn
+        self.isVoiceOn = isVoiceOn
     }
 
     public static let defaultValue = AppSettings(isSoundOn: true, soundID: .softBell, isHapticsOn: true)
     public static let currentVersion = 1
 
     private enum CodingKeys: String, CodingKey {
-        case version, isSoundOn, soundID, isHapticsOn
+        case version, isSoundOn, soundID, isHapticsOn, isVoiceOn
     }
 
     /// A missing, mistyped or unknown field takes its own default (rule F4).
@@ -35,6 +39,7 @@ public struct AppSettings: StoredDocument {
         isSoundOn = (try? container.decode(Bool.self, forKey: .isSoundOn)) ?? defaults.isSoundOn
         soundID = (try? container.decode(String.self, forKey: .soundID)).flatMap(SoundID.init) ?? defaults.soundID
         isHapticsOn = (try? container.decode(Bool.self, forKey: .isHapticsOn)) ?? defaults.isHapticsOn
+        isVoiceOn = (try? container.decode(Bool.self, forKey: .isVoiceOn)) ?? defaults.isVoiceOn
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -43,5 +48,6 @@ public struct AppSettings: StoredDocument {
         try container.encode(isSoundOn, forKey: .isSoundOn)
         try container.encode(soundID.rawValue, forKey: .soundID)
         try container.encode(isHapticsOn, forKey: .isHapticsOn)
+        try container.encode(isVoiceOn, forKey: .isVoiceOn)
     }
 }

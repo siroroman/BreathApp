@@ -1,9 +1,10 @@
 import BreathnestKit
 import SwiftUI
 
-/// Screen 4 of the design: the Settings menu, shown as a native popover under the gear of the Session. Three rows,
-/// Sounds (the chosen sound and a chevron, which opens the list of five as its own popover, screen 7), Sound and
-/// Haptics, divided by a 1 pt `line`. A change is written to the saved settings at once, so the detail and the
+/// Screen 4 of the design: the Settings menu, shown as a native popover under the gear of the Session. Four rows,
+/// Sounds (the chosen sound and a chevron, which opens the list of five as its own popover, screen 7), Sound, Voice
+/// (#251, not drawn) and Haptics, divided by a 1 pt `line`. A change is written to the saved settings at once, so the
+/// detail and the
 /// Quick Start card show it too.
 struct SessionMenu: View {
     let settings: AppSettingsStore
@@ -20,6 +21,11 @@ struct SessionMenu: View {
             switchRow(
                 "detail.sound", id: "session.menu.soundToggle",
                 isOn: Binding(get: { settings.settings.isSoundOn }, set: { settings.setSound(isOn: $0) })
+            )
+            divider
+            switchRow(
+                "detail.voice", id: "session.menu.voiceToggle",
+                isOn: Binding(get: { settings.settings.isVoiceOn }, set: { settings.setVoice(isOn: $0) })
             )
             divider
             switchRow(

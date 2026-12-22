@@ -76,11 +76,14 @@ import Testing
         viewModel.setHaptics(isOn: false)
         viewModel.setSound(isOn: false)
         viewModel.select(sound: .pulse)
+        #expect(viewModel.isVoiceOn == false)
+        viewModel.setVoice(isOn: true)
 
         let reopened = makeViewModel(.box, settings: settings)
         #expect(reopened.isHapticsOn == false)
         #expect(reopened.isSoundOn == false)
         #expect(reopened.soundID == .pulse)
+        #expect(reopened.isVoiceOn)
         #expect(reopened.selectedDuration == Exercise.box.defaultPickerDuration)
     }
 

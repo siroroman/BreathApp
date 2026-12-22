@@ -13,12 +13,18 @@ public protocol ScreenAwake {
 
 /// Plays the Sound plan of one Phase with the chosen sound: each event is the tone of its cue, played `time` after
 /// the call, so the ticks of a hold land with the haptic ticks. A new `play` replaces what is still playing. `stop`
-/// silences everything and releases the audio session, for Pause, Stop and Done. The app's adapter is
-/// `AVAudioPlayer`; it does nothing when no audio route is available.
+/// silences everything, the voice included, and releases the audio session, for Pause, Stop and Done. The app's adapter
+/// is `AVAudioPlayer`; it does nothing when no audio route is available.
 @MainActor
 public protocol SoundPlayer {
     func play(_ sound: SoundID, events: [SoundEvent])
     func stop()
+    /// Says `cue`, over the tones of the Phase and not instead of them. A new one replaces the one still being said.
+    /// Says nothing by default.
+    func speak(_ cue: VoiceCue)
+    /// The end of a Session that the voice announces: silences the tones and ends the keep-alive, says `cue` to its end
+    /// and then releases the audio session. Calls `stop` by default.
+    func finish(with cue: VoiceCue)
     /// Holds the audio session open under the cues while the scene is not active, so the app keeps running in the
     /// background (ADR 0004). `stop` ends it. Does nothing by default.
     func startKeepAlive()
@@ -29,6 +35,8 @@ public protocol SoundPlayer {
 }
 
 public extension SoundPlayer {
+    func speak(_: VoiceCue) {}
+    func finish(with _: VoiceCue) { stop() }
     func startKeepAlive() {}
     func stopKeepAlive() {}
     func interruptions() -> AsyncStream<Void> { AsyncStream { $0.finish() } }

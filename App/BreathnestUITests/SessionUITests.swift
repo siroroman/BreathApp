@@ -55,6 +55,10 @@ final class SessionUITests: XCTestCase {
         let haptics = app.switches["session.menu.hapticsToggle"]
         XCTAssertTrue(haptics.waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["session.menu.soundToggle"].exists)
+        let voice = app.switches["session.menu.voiceToggle"]
+        XCTAssertEqual(voice.value as? String, "0")
+        XCTAssertGreaterThan(voice.frame.midY, app.switches["session.menu.soundToggle"].frame.midY)
+        XCTAssertLessThan(voice.frame.midY, haptics.frame.midY)
         XCTAssertEqual(app.buttons["session.menu.soundsRow"].value as? String, "Soft bell")
         haptics.switches.firstMatch.tap()
 

@@ -224,13 +224,17 @@ struct ExerciseDetailView: View {
         .transition(.opacity)
     }
 
-    /// Sounds, Sound and Haptics: one group of three rows (design screen 6).
+    /// Sounds, Sound, Voice and Haptics: one group of four rows (design screen 6, plus Voice, #251).
     private func settingsGroup(scale: DesignScale) -> some View {
         VStack(spacing: 0) {
             soundsRow(scale: scale)
             switchRow(
                 "detail.sound", id: "detail.soundToggle", scale: scale,
                 isOn: Binding(get: { viewModel.isSoundOn }, set: { viewModel.setSound(isOn: $0) })
+            )
+            switchRow(
+                "detail.voice", id: "detail.voiceToggle", scale: scale,
+                isOn: Binding(get: { viewModel.isVoiceOn }, set: { viewModel.setVoice(isOn: $0) })
             )
             switchRow(
                 "detail.haptics", id: "detail.hapticsToggle", scale: scale,

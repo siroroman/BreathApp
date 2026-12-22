@@ -30,6 +30,8 @@ private final class RecordingHaptics: HapticPlayer {
 private final class RecordingSounds: SoundPlayer {
     private(set) var plays: [(sound: SoundID, events: [SoundEvent])] = []
     private(set) var stopCount = 0
+    private(set) var spoken: [VoiceCue] = []
+    private(set) var finished: [VoiceCue] = []
     var played: [SoundID] { plays.map(\.sound) }
     var cues: [[SoundCue]] { plays.map { $0.events.map(\.cue) } }
     func play(_ sound: SoundID, events: [SoundEvent]) {
@@ -38,6 +40,14 @@ private final class RecordingSounds: SoundPlayer {
 
     func stop() {
         stopCount += 1
+    }
+
+    func speak(_ cue: VoiceCue) {
+        spoken.append(cue)
+    }
+
+    func finish(with cue: VoiceCue) {
+        finished.append(cue)
     }
 
     private(set) var keepAliveStarts = 0
@@ -796,5 +806,127 @@ private final class RecordingActivity: SessionActivity {
         viewModel.begin()
         viewModel.end()
         #expect(activity.endCount == 1)
+    }
+}
+
+@MainActor
+@Suite struct SessionVoiceTests {
+    private let origin = ContinuousClock.now
+
+    private func at(_ seconds: Double) -> ContinuousClock.Instant {
+        origin.advanced(by: .seconds(seconds))
+    }
+
+    private func make(
+        isVoiceOn: Bool = true, isSoundOn: Bool = false
+    ) -> (SessionViewModel, RecordingSounds, RecordingHaptics) {
+        let sounds = RecordingSounds()
+        let haptics = RecordingHaptics()
+        let settings = AppSettingsStore(store: InMemoryDocumentStore())
+        settings.setSound(isOn: isSoundOn)
+        settings.setVoice(isOn: isVoiceOn)
+        let viewModel = SessionViewModel(
+            exercise: .box, requested: .seconds(64), screenAwake: FakeScreenAwake(), haptics: haptics,
+            sounds: sounds, settings: settings, startedAt: origin
+        )
+        return (viewModel, sounds, haptics)
+    }
+
+    private func run(_ viewModel: SessionViewModel, to lastSecond: Int) {
+        for second in 1 ... lastSecond {
+            viewModel.tick(now: at(Double(second)))
+        }
+    }
+
+    @Test func theLeadInSaysNothing() {
+        let (viewModel, sounds, _) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(1))
+        viewModel.tick(now: at(2.9))
+        #expect(sounds.spoken.isEmpty)
+        viewModel.end()
+    }
+
+    @Test func eachPhaseStartSaysItsName() {
+        let (viewModel, sounds, _) = make()
+        run(viewModel, to: 18)
+        #expect(sounds.spoken == [.inhale, .hold, .exhale, .hold])
+        #expect(sounds.plays.isEmpty)
+    }
+
+    @Test func withSoundOnAPhaseStartHasBothTheToneAndTheVoice() {
+        let (viewModel, sounds, _) = make(isSoundOn: true)
+        viewModel.tick(now: at(3.5))
+        #expect(sounds.cues == [[.inhale]])
+        #expect(sounds.spoken == [.inhale])
+    }
+
+    @Test func withTheVoiceOffNothingIsSaid() {
+        let (viewModel, sounds, _) = make(isVoiceOn: false, isSoundOn: true)
+        run(viewModel, to: 67)
+        #expect(sounds.spoken.isEmpty)
+        #expect(sounds.finished.isEmpty)
+    }
+
+    @Test func aGapThatCrossesSeveralPhasesSaysTheLastOneOnly() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3 + 8.5))
+        #expect(sounds.spoken == [.exhale])
+    }
+
+    @Test func completionSaysItOnceAndIsNotCutByTheEndOfTheSession() {
+        let (viewModel, sounds, _) = make()
+        run(viewModel, to: 68)
+        #expect(viewModel.stage == .completed)
+        #expect(sounds.finished == [.complete])
+        #expect(sounds.stopCount == 0)
+    }
+
+    @Test func doneSilencesTheClosingPhrase() {
+        let (viewModel, sounds, _) = make()
+        run(viewModel, to: 68)
+        viewModel.end()
+        #expect(sounds.finished == [.complete])
+        #expect(sounds.stopCount == 1)
+    }
+
+    @Test func aSessionThatRanOutWhileAwayIsNotAnnounced() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3.5))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.sceneChanged(isActive: true, now: at(1000))
+        #expect(viewModel.stage == .completed)
+        #expect(sounds.finished.isEmpty)
+    }
+
+    @Test func stopSaysNothingMore() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(8))
+        viewModel.stop(now: at(8))
+        #expect(sounds.finished.isEmpty)
+        #expect(sounds.stopCount == 1)
+    }
+
+    @Test func resumeDoesNotSayTheRunningPhaseAgain() {
+        let (viewModel, sounds, _) = make()
+        viewModel.tick(now: at(3.5))
+        viewModel.pause(now: at(5))
+        viewModel.resume(now: at(6))
+        viewModel.tick(now: at(6.5))
+        #expect(sounds.spoken == [.inhale])
+    }
+
+    @Test func theVoiceAloneKeepsTheAppRunningInTheBackground() {
+        let (viewModel, sounds, haptics) = make()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        #expect(sounds.keepAliveStarts == 1)
+        let before = haptics.played.count
+        viewModel.tick(now: at(3 + 4))
+        #expect(sounds.spoken == [.inhale, .hold])
+        #expect(haptics.played.count == before + 1)
+        viewModel.pause(now: at(8))
+        viewModel.resume(now: at(9))
+        #expect(sounds.keepAliveStarts == 2)
     }
 }

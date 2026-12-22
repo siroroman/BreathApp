@@ -83,10 +83,11 @@ No gear, no time block, no auto-dismiss and no "Again".
 
 ### 4. Session: Settings menu (`SessionMenuDark`)
 
-The Session in breathing state with the gear open (gear in `ring`). A popover below the gear, right aligned (top 110, right 16), 280 wide (AX5: full width minus 32), `pop` fill, 1 pt `line` border, radius 22, a soft shadow and a caret. Three rows, 48 high (AX5 92), 17 / 500, padding 0 16:
+The Session in breathing state with the gear open (gear in `ring`). A popover below the gear, right aligned (top 110, right 16), 280 wide (AX5: full width minus 32), `pop` fill, 1 pt `line` border, radius 22, a soft shadow and a caret. Four rows, 48 high (AX5 92), 17 / 500, padding 0 16:
 
 - **Sounds**: on the right the chosen sound in `fg2` ("Soft bell") and a chevron. Opens the single-choice list of 5.
 - **Sound**: a switch.
+- **Voice**: a switch, not drawn in the canvas (user, #251).
 - **Haptics**: a switch.
 
 The Session keeps running behind the menu unless the spec says otherwise (see "Not in the design", point 8).
@@ -107,9 +108,10 @@ A bottom sheet over the list (see Type and layout). Top to bottom:
 1. Cancel, left.
 2. Title: the Exercise name (30 / 700). Below, 6: the Pattern with Phase names (16, `fg2`), `Inhale 4 · Hold 4 · Exhale 4 · Hold 4`. Below, 10: a description (15, `fg2`, line height 1.4). Box: "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm." Physiological sigh is drawn only in German ("Zwei kurze Atemzüge durch die Nase, dann ein langes Ausatmen."); the English source is its translation, "Two short breaths in through the nose, then one long breath out.", and is not in the design. The descriptions of 4-7-8 and Coherent are not drawn either; the designer supplies them (point 14).
 3. **Duration** section (#222). One bordered row (`surface` fill, `ring` border 1.5, radius 16, padding 10 / 16, min height 64), no chips, no slider, no result line. "Duration" on the left (15 / 600, `fg2`). On the right: a round **minus** button (44, `track` fill, `fg` glyph), the chosen length as a text button ("5 min", 24 / 700, `ring`, tabular, with a small up-down chevron, min touch target 44) and a round **plus** button. Minus and plus change the length by one minute and are dimmed and disabled at 1 and 30 min. Tapping the value opens a native **wheel picker** inline under the row (the iOS inline picker pattern), with the values 1 to 30 min in steps of 1, for every Exercise; tapping it again closes the picker. VoiceOver: the value button reads "Duration, 5 minutes" with the hint "Opens the picker"; minus and plus read "Decrease duration" and "Increase duration". The values are read from the PDF "Detail · Sound menu · dark", not from the canvas source.
-4. A group (`surface`, radius 16) of three rows, 17 / 500, padding 10 / 16:
+4. A group (`surface`, radius 16) of four rows, 17 / 500, padding 10 / 16:
    - **Sounds**: the chosen sound ("Soft bell", `fg2`) and an up-down chevron. Opens the menu in 7.
    - **Sound**: a switch, on.
+   - **Voice**: a switch, off. Spoken cues from recordings; not drawn in the canvas (user, #251).
    - **Haptics**: a switch, on.
 5. The **Start** button, pinned to the bottom: primary, 54 high.
 
@@ -228,6 +230,7 @@ The design added screens and features the first brief put out of scope, and chan
 | Custom Patterns, edit button | Out of scope | A Custom exercise row and a New exercise sheet; no edit button on rows |
 | Reminders | Out of scope | A Reminder section and a New reminder sheet |
 | Sound | Out of scope | Sounds, Sound and Haptics on the detail and in the Session menu |
+| Voice | None | A Voice switch on the detail and in the Session menu, off by default (#251, not drawn) |
 | Settings screen | None | A Settings sheet (Appearance, Health access, Share, Version) |
 | Duration | Chips per Exercise only | A bordered row with minus and plus buttons and a tappable value that opens a 1 to 30 min wheel picker |
 | Haptics switch | On the detail, reset on every open | Saved setting, also in the Session menu |
