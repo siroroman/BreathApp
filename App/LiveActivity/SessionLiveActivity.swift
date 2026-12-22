@@ -13,6 +13,9 @@ struct SessionLiveActivity: Widget {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 // The app's dark blue in both appearances, so the card stands out from a black Lock Screen.
+                // An opaque fill of its own over the system's glass. Where iOS drops it (dimmed display), the glass
+                // stays: there is no switch for it.
+                .background(Color(.pop))
                 .environment(\.colorScheme, .dark)
                 .activityBackgroundTint(Color(.pop))
                 .activitySystemActionForegroundColor(Color(.fg))
