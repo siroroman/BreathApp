@@ -27,6 +27,8 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 - When the scene leaves `.active`, `SoundPlayer.startKeepAlive()` plays a silent looping buffer under the audible cues, so the audio session stays active between two cues. The loop stops when the scene is `.active` again and at Pause, Stop and Done. The app then keeps its clock (the display link is silent while no frame is drawn, so a 250 ms timer ticks beside it), plays the cue of every Phase and updates the Live Activity at each Phase change.
 - **App Review risk (Guideline 2.5.4).** The silent loop alone would be a background service used for a purpose it was not granted for. Here it carries a feature that is audible (the Phase cues, which the user chose by leaving Sound on), and it ends with the Session. It is only used while Sound is on. If review rejects it, the fallback is the Sound-off behaviour below for every Session, with the cues scheduled ahead on the audio clock only for the Phase that is playing. This needs a build on App Review to be confirmed; no document settles it in advance.
 
+- Off screen the activity gets the time left every second and draws it as plain text, because the system timer shows the seconds as `--` on a dimmed Always-On display (#255). How often iOS redraws there needs a physical iPhone.
+
 ### Sound off: no background execution, the Live Activity carries the Session
 
 - No audio, so no reason for the mode and no keep-alive. The app is suspended soon after it leaves the screen. This is not a bug: the Session position is a pure function of the time since its anchor (research note, section 5), so returning shows the right Phase and the end of a Session that ran out while away.

@@ -772,6 +772,19 @@ private final class RecordingActivity: SessionActivity {
         #expect(SessionRemote.handler == nil)
     }
 
+    @Test func offScreenWithSoundOnTheActivityGetsTheTimeLeftEverySecond() {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(3))
+        let count = activity.updates.count
+        viewModel.tick(now: at(4))
+        viewModel.tick(now: at(4.5))
+        viewModel.tick(now: at(5))
+        #expect(activity.updates.count == count + 2)
+        viewModel.end()
+    }
+
     @Test func theActivityEndsAtStop() {
         let (viewModel, _, activity) = make()
         viewModel.begin()

@@ -12,12 +12,9 @@ struct SessionLiveActivity: Widget {
             LockScreenView(attributes: context.attributes, state: context.state, isStale: context.isStale)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                // The system draws no edge of its own and a black card is lost on a black Lock Screen.
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(Color.white, lineWidth: 2)
-                )
-                .activityBackgroundTint(Color(.bg))
+                // The app's dark blue in both appearances, so the card stands out from a black Lock Screen.
+                .environment(\.colorScheme, .dark)
+                .activityBackgroundTint(Color(.pop))
                 .activitySystemActionForegroundColor(Color(.fg))
         } dynamicIsland: { context in
             DynamicIsland {
@@ -163,8 +160,10 @@ private struct PhaseText: View {
     }
 }
 
-/// The time left, in full as `4:32`: counted down by the system while running, fixed while paused or in the
-/// Lead-in. The range runs from the start of the Session to its end, never from "now", so the system always has
+/// The time left, in full as `4:32`. While the app runs (the state has a Phase) it is plain text the app updates:
+/// the system hides the seconds of its own timer as `--` on a dimmed Always-On display. With the app suspended the
+/// system counts down, and fixed while paused or in the Lead-in. The range runs from the start of the Session to its
+/// end, never from "now", so the system always has
 /// a whole interval to draw and shows no placeholder dashes.
 private struct TimeLeft: View {
     let state: SessionActivityState
@@ -174,7 +173,7 @@ private struct TimeLeft: View {
         Group {
             if isStale || state.isCompleted {
                 Text(verbatim: format(0))
-            } else if state.isPaused || state.isLeadIn {
+            } else if state.isPaused || state.isLeadIn || state.phase != nil {
                 Text(verbatim: format(state.timeLeft))
             } else {
                 Text(timerInterval: state.startsAt ... state.endsAt, countsDown: true, showsHours: false)
