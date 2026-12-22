@@ -13,15 +13,10 @@ final class LiveActivityController: SessionActivity {
     private var activity: Activity<SessionActivityAttributes>?
     private var latest: SessionActivityState?
 
-    func start(exerciseName: String, pattern: Pattern, state: SessionActivityState) {
+    func start(exerciseName: String, state: SessionActivityState) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         activity = try? Activity.request(
-            attributes: SessionActivityAttributes(
-                exerciseName: exerciseName, phaseKinds: pattern.phases.map(\.kind),
-                phaseSeconds: pattern.phases.map {
-                    Double($0.duration.components.seconds) + Double($0.duration.components.attoseconds) / 1e18
-                }
-            ),
+            attributes: SessionActivityAttributes(exerciseName: exerciseName),
             content: Self.content(state),
             pushType: nil
         )

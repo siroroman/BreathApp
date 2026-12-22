@@ -86,7 +86,7 @@ private final class RecordingActivity: SessionActivity {
     private(set) var updates: [SessionActivityState] = []
     private(set) var endCount = 0
     var latest: SessionActivityState? { updates.last ?? started.last?.state }
-    func start(exerciseName: String, pattern _: Pattern, state: SessionActivityState) {
+    func start(exerciseName: String, state: SessionActivityState) {
         started.append((exerciseName, state))
     }
 
@@ -734,7 +734,6 @@ private final class RecordingActivity: SessionActivity {
         viewModel.begin()
         #expect(activity.started.count == 1)
         #expect(activity.started.first?.name == "Box")
-        #expect(activity.started.first?.state.isLeadIn == true)
         viewModel.tick(now: at(1000))
         #expect(activity.endCount == 0)
         #expect(activity.latest?.isCompleted == true)
@@ -754,7 +753,6 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.latest?.isCompleted == false)
         #expect(sounds.keepAliveStarts == 2)
         viewModel.tick(now: at(1001 + 3))
-        #expect(activity.latest?.phase == .inhale)
         viewModel.end()
     }
 
@@ -793,38 +791,18 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.endCount == 1)
     }
 
-    @Test func theActivityFollowsPhaseChangesPauseAndResume() {
-        let (viewModel, _, activity) = make()
-        viewModel.begin()
-        viewModel.tick(now: at(3))
-        #expect(activity.latest?.phase == .inhale)
-        viewModel.tick(now: at(3 + 4))
-        #expect(activity.latest?.phase == .hold)
-        viewModel.pause(now: at(3 + 5))
-        #expect(activity.latest?.isPaused == true)
-        viewModel.resume(now: at(3 + 50))
-        #expect(activity.latest?.isPaused == false)
-    }
-
-    @Test func theActivityIsNotUpdatedWhenNothingChanged() {
+    @Test func theActivityFollowsPauseAndResumeButNotThePhases() {
         let (viewModel, _, activity) = make()
         viewModel.begin()
         viewModel.tick(now: at(3))
         let count = activity.updates.count
-        viewModel.tick(now: at(3.5))
-        viewModel.tick(now: at(3.6))
+        viewModel.tick(now: at(3 + 4))
+        viewModel.tick(now: at(3 + 8))
         #expect(activity.updates.count == count)
-    }
-
-    @Test func withSoundOffTheBackgroundActivityDropsThePhaseAndItComesBackOnReturn() {
-        let (viewModel, _, activity) = make(isSoundOn: false)
-        viewModel.begin()
-        viewModel.tick(now: at(3))
-        viewModel.sceneChanged(isActive: false, now: at(4))
-        #expect(activity.latest?.phase == nil)
-        #expect(activity.latest?.isLeadIn == false)
-        viewModel.sceneChanged(isActive: true, now: at(3 + 4))
-        #expect(activity.latest?.phase == .hold)
+        viewModel.pause(now: at(3 + 9))
+        #expect(activity.latest?.isPaused == true)
+        viewModel.resume(now: at(3 + 50))
+        #expect(activity.latest?.isPaused == false)
     }
 
     @Test func anAudioInterruptionPausesTheSessionAndTheActivityShowsIt() async {

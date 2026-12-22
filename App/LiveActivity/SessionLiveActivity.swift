@@ -22,12 +22,12 @@ struct SessionLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                    SessionRing(state: context.state, isStale: context.isStale)
                         .frame(width: 56, height: 56)
                 }
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 0) {
-                        PhaseText(state: context.state, isStale: context.isStale).font(.headline)
+                        Text(verbatim: context.attributes.exerciseName).font(.headline).lineLimit(1)
                         TimeLeft(state: context.state, isStale: context.isStale).font(.title3.weight(.semibold))
                     }
                 }
@@ -38,12 +38,12 @@ struct SessionLiveActivity: Widget {
                     }
                 }
             } compactLeading: {
-                PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                SessionRing(state: context.state, isStale: context.isStale)
                     .frame(width: 22, height: 22)
             } compactTrailing: {
                 TimeLeft(state: context.state, isStale: context.isStale).frame(width: 52)
             } minimal: {
-                PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                SessionRing(state: context.state, isStale: context.isStale)
                     .frame(width: 22, height: 22)
             }
             .keylineTint(Color(.ring))
@@ -59,15 +59,12 @@ private struct LockScreenView: View {
     /// The Lock Screen gives an activity about 160 points of height, so everything here is compact.
     var body: some View {
         VStack(spacing: 10) {
-            // Exercise over Phase on the left, time left on the right. VoiceOver reads them as one line; the
-            // buttons stay apart.
+            // The Exercise on the left, the time left on the right. VoiceOver reads them as one line; the buttons stay
+            // apart.
             HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(verbatim: attributes.exerciseName)
-                        .font(.footnote).foregroundStyle(Color(.fg2)).lineLimit(1)
-                    PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold)).lineLimit(1)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(verbatim: attributes.exerciseName)
+                    .font(.title3.weight(.semibold)).lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 // A timer text asks for no steady width and was cut off, so a hidden widest time holds its place.
                 Text(verbatim: "00:00")
                     .hidden()
@@ -84,23 +81,13 @@ private struct LockScreenView: View {
     }
 }
 
-/// The ring of the Session screen: one arc per Phase of the Pattern, lit up to the Phase the Session is in. The
-/// system cannot move it between two updates, so it steps at each Phase change (ADR 0004). Without a Phase
-/// (the Lead-in, or the app is suspended) it is drawn unlit.
-private struct PhaseRing: View {
-    let attributes: SessionActivityAttributes
+/// The progress of the whole Session as a ring, for the Dynamic Island.
+private struct SessionRing: View {
     let state: SessionActivityState
     let isStale: Bool
 
     var body: some View {
-        if let ring = attributes.ring {
-            ProgressRingView(
-                ring: ring,
-                fills: isStale || state.isCompleted
-                    ? ring.fills(phaseIndex: ring.arcs.count, fractionOfPhase: 1)
-                    : ring.fills(phaseIndex: state.phaseIndex, fractionOfPhase: state.fractionOfPhase)
-            )
-        }
+        Bar(state: state, isStale: isStale).progressViewStyle(.circular)
     }
 }
 
@@ -149,31 +136,8 @@ private struct FilledLabel: View {
     }
 }
 
-/// The Phase, or what the Session is doing when the Phase is not known: Lead-in, paused, running, done.
-private struct PhaseText: View {
-    let state: SessionActivityState
-    let isStale: Bool
-
-    var body: some View {
-        Text(key)
-    }
-
-    private var key: LocalizedStringKey {
-        if isStale || state.isCompleted { return "activity.done" }
-        if state.isPaused { return "activity.paused" }
-        if state.isLeadIn { return "session.leadIn.title" }
-        switch state.phase {
-        case .inhale: return "phase.inhale"
-        case .hold: return "phase.hold"
-        case .exhale: return "phase.exhale"
-        case .rest: return "phase.rest"
-        case nil: return "activity.running"
-        }
-    }
-}
-
 /// The time left, in full as `4:32`: counted down by the system while running, so it needs no update from the app,
-/// and fixed while paused or in the Lead-in. A dimmed Always-On display shows its seconds as `--`.
+/// and fixed while paused. A dimmed Always-On display shows its seconds as `--`.
 private struct TimeLeft: View {
     let state: SessionActivityState
     let isStale: Bool
@@ -182,7 +146,7 @@ private struct TimeLeft: View {
         Group {
             if isStale || state.isCompleted {
                 Text(verbatim: format(0))
-            } else if state.isPaused || state.isLeadIn {
+            } else if state.isPaused {
                 Text(verbatim: format(state.timeLeft))
             } else {
                 Text(timerInterval: state.startsAt ... state.endsAt, countsDown: true, showsHours: false)
@@ -209,7 +173,7 @@ private struct Bar: View {
         Group {
             if isStale || state.isCompleted {
                 ProgressView(value: 1)
-            } else if state.isPaused || state.isLeadIn {
+            } else if state.isPaused {
                 ProgressView(value: state.total > 0 ? 1 - state.timeLeft / state.total : 0)
             } else {
                 ProgressView(timerInterval: state.startsAt ... state.endsAt, countsDown: false) {

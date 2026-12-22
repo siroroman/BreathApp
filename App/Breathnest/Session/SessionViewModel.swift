@@ -50,19 +50,13 @@ final class SessionViewModel {
     @ObservationIgnored private let wallNow: () -> Date
     @ObservationIgnored private var isSceneActive = true
     @ObservationIgnored private var isActivityStarted = false
-    @ObservationIgnored private var lastActivityKey: ActivityKey?
+    /// The Live Activity is updated when this changes, and shows nothing else that could.
+    @ObservationIgnored private var lastActivityState: SessionEngine.State?
     /// Set when the Session completes with the voice on: it ends with the closing phrase.
     @ObservationIgnored private var isClosingPhraseDue = false
     /// The Session releases once when it completes or stops; a later tick must not cut the closing phrase.
     @ObservationIgnored private var hasEnded = false
     @ObservationIgnored private var interruptionTask: Task<Void, Never>?
-
-    /// What decides whether the Live Activity needs an update; a tick that changes none of it sends nothing.
-    private struct ActivityKey: Equatable {
-        let state: SessionEngine.State
-        let phaseIndex: Int?
-        let shownPhase: Bool
-    }
 
     /// `speed` scales the time fed to the engine; the app passes 1 except for the DEBUG launch argument.
     init(
@@ -192,7 +186,7 @@ final class SessionViewModel {
 
     /// The scene left or came back to `.active` (lock, Home, Control Center, app switch). The Session does not
     /// pause (ADR 0004). With Sound or Voice on the audio session is held open while away, so the app keeps running;
-    /// with both off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On
+    /// with both off the app is suspended. On
     /// return the time since the last tick is caught up at once, with no haptic, sound or voice for what it crossed.
     func sceneChanged(isActive: Bool, now: ContinuousClock.Instant) {
         guard isActive != isSceneActive else { return }
@@ -202,7 +196,6 @@ final class SessionViewModel {
             catchUp(now: now)
         } else {
             if isAudioOn { sounds.startKeepAlive() }
-            pushActivity()
         }
     }
 
@@ -317,30 +310,21 @@ final class SessionViewModel {
     /// Whether the Session makes a sound of any kind, which is what keeps the app running in the background.
     private var isAudioOn: Bool { settings.settings.isSoundOn || settings.settings.isVoiceOn }
 
-    private var showsPhaseInActivity: Bool { isSceneActive || isAudioOn }
-
     private func activityState() -> SessionActivityState {
-        SessionActivityState(
-            snapshot: engine.snapshot, total: totalLength, now: wallNow(), showsPhase: showsPhaseInActivity
-        )
+        SessionActivityState(snapshot: engine.snapshot, total: totalLength, now: wallNow())
     }
 
     private func startActivity() {
         guard let activity, !isActivityStarted else { return }
         isActivityStarted = true
-        lastActivityKey = activityKey()
-        activity.start(exerciseName: activityName, pattern: exercise.pattern, state: activityState())
-    }
-
-    private func activityKey() -> ActivityKey {
-        ActivityKey(state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity)
+        lastActivityState = snapshot.state
+        activity.start(exerciseName: activityName, state: activityState())
     }
 
     private func pushActivity() {
         guard isActivityStarted, stage != .stopped else { return }
-        let key = activityKey()
-        guard key != lastActivityKey else { return }
-        lastActivityKey = key
+        guard snapshot.state != lastActivityState else { return }
+        lastActivityState = snapshot.state
         activity?.update(activityState())
     }
 
