@@ -197,6 +197,8 @@ final class SessionViewModel {
             sounds.stopKeepAlive()
             catchUp(now: now)
         } else {
+            // Left running, the pattern would be suspended with the app and go on at the return, out of step.
+            haptics.stop()
             if isAudioOn { sounds.startKeepAlive() }
         }
     }
@@ -279,10 +281,9 @@ final class SessionViewModel {
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
-        // Core Haptics is silent off screen. While the audio session is held open (Sound or Voice on) the app runs
-        // and vibrates at each Phase start instead; with both off the app is suspended (ADR 0004).
-        let canPlayHaptics = isSceneActive || isAudioOn
-        let isHapticsPlaying = isPlaying && canPlayHaptics && settings.settings.isHapticsOn
+        // Off screen Core Haptics is silent and the system vibration cannot follow a Phase, so there is none until
+        // the app is back (ADR 0004).
+        let isHapticsPlaying = isPlaying && isSceneActive && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
         var voiceCue: VoiceCue?
         if plays, transitions.contains(.completed) { isClosingPhraseDue = settings.settings.isVoiceOn }
@@ -292,12 +293,7 @@ final class SessionViewModel {
             phasesStarted += 1
             guard isPlaying else { continue }
             if isHapticsPlaying {
-                if isSceneActive {
-                    haptics.play(pattern.hapticEvents(for: transition, phaseIndex: phaseIndex)
-                        .map { $0.sped(by: speed) })
-                } else {
-                    haptics.pulse()
-                }
+                haptics.play(pattern.hapticEvents(for: transition, phaseIndex: phaseIndex).map { $0.sped(by: speed) })
             }
             let events = pattern.soundEvents(for: transition, phaseIndex: phaseIndex)
             if !events.isEmpty { soundEvents = events.map { $0.sped(by: speed) } }

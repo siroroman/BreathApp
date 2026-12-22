@@ -57,7 +57,5 @@ public protocol SessionActivity {
 @MainActor
 public protocol HapticPlayer {
     func play(_ events: [HapticEvent])
-    /// One plain vibration, for a Phase that starts while the app is not on screen, where Core Haptics is silent.
-    func pulse()
     func stop()
 }

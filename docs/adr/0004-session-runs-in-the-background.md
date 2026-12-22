@@ -4,7 +4,7 @@ status: accepted
 
 # A Session keeps running in the background on audio, with a Live Activity that works without the app running
 
-While **Sound** is on, a Session holds a `playback` audio session (the `audio` background mode) and keeps running with the screen locked. While **Sound** is off it does not: the app is suspended, the Session's clock is still a pure function of time, and the Live Activity counts down by itself. A Live Activity follows the Session in both cases. **Haptics** are attempted in the background only while Sound is on.
+While **Sound** is on, a Session holds a `playback` audio session (the `audio` background mode) and keeps running with the screen locked. While **Sound** is off it does not: the app is suspended, the Session's clock is still a pure function of time, and the Live Activity counts down by itself. A Live Activity follows the Session in both cases. **Haptics** play only while the app is on screen.
 
 **Amended by [#251](https://github.com/siroroman/BreathApp/issues/251):** the voice is audio too. Wherever this record says "Sound is on" or "Sound off", read "Sound or Voice is on" and "both are off".
 
@@ -40,9 +40,9 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 - Nothing ends or announces the Session while the app is suspended. A local notification at the end is a possible follow-up and is not built here.
 - A call is not detected without an audio session (nothing to interrupt), so with Sound off a call does not pause the Session. With Sound on, the interruption notification pauses it.
 
-### Haptics in the background: one vibration at each Phase start
+### Haptics in the background: none
 
-Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone Core Haptics stopped as soon as the app left the screen. While the scene is not `.active` and Sound or Voice is on, a Phase start asks for one plain system vibration (`HapticPlayer.pulse()`, `kSystemSoundID_Vibrate`) instead of the Haptic plan, so the shape of the Phase (ramps, hold ticks) is lost until the app is back. On a physical iPhone the vibration is felt, but it is short: it has none of the length, strength or sharpness of the Haptic plan. A Core Haptics engine tied to the app's audio session (`CHHapticEngine(audioSession:)`) was tried as well: its plays returned no error off screen, and the vibrations were still not the same as in the app. No public API was found that plays the plan off screen. With Sound and Voice off the app is suspended, so nothing plays. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value and covers both.
+Changed by [#255](https://github.com/siroroman/BreathApp/issues/255). Core Haptics stops as soon as the app leaves the screen. A Core Haptics engine tied to the app's audio session (`CHHapticEngine(audioSession:)`) was tried too: its plays returned no error off screen, and the vibrations were still not the same as in the app. No public API was found that plays the Haptic plan off screen. One plain system vibration at each Phase start (`kSystemSoundID_Vibrate`) was built and removed: on a physical iPhone it was short and not in step with the sound. So while the scene is not `.active` there are no vibrations; the sound and the voice carry the Phase. Leaving the screen stops the pattern that is playing, so none is left to go on at the return, and the Haptics start again with the first Phase after it. Coming back from a gap counts the Phases it crossed and plays no burst.
 
 ### Pause, interruptions and the end
 

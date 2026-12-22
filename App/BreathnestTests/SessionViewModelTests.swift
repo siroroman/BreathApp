@@ -17,13 +17,8 @@ private final class FakeScreenAwake: ScreenAwake {
 private final class RecordingHaptics: HapticPlayer {
     private(set) var played: [[HapticEvent]] = []
     private(set) var stopCount = 0
-    private(set) var pulseCount = 0
     func play(_ events: [HapticEvent]) {
         played.append(events)
-    }
-
-    func pulse() {
-        pulseCount += 1
     }
 
     func stop() {
@@ -477,13 +472,12 @@ private final class RecordingActivity: SessionActivity {
         #expect(haptics.stopCount == 1)
     }
 
-    @Test func aPhaseThatStartsInTheBackgroundVibratesOnceWhileSoundKeepsTheAppRunning() {
+    @Test func aPhaseThatStartsInTheBackgroundPlaysNoHaptic() {
         let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
         viewModel.tick(now: at(3))
         viewModel.sceneChanged(isActive: false, now: at(4))
         viewModel.tick(now: at(3 + 4))
         #expect(haptics.played == [plan(0)])
-        #expect(haptics.pulseCount == 1)
     }
 
     @Test func aPhaseThatStartsInTheBackgroundWithSoundOffPlaysNoHaptic() {
@@ -494,6 +488,15 @@ private final class RecordingActivity: SessionActivity {
         viewModel.tick(now: at(3 + 4))
         #expect(haptics.played == [plan(0)])
         #expect(viewModel.phaseKind == .hold)
+    }
+
+    /// A pattern left running is suspended with the app and would go on at the return, out of step with the Phase.
+    @Test func leavingTheScreenStopsTheHapticThatIsPlaying() {
+        let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
+        viewModel.tick(now: at(3))
+        let stops = haptics.stopCount
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        #expect(haptics.stopCount == stops + 1)
     }
 
     @Test func comingBackFromALongGapPlaysNoBurstOfHaptics() {
@@ -658,7 +661,6 @@ private final class RecordingActivity: SessionActivity {
 
 @MainActor private final class StubAwake: ScreenAwake { func setAwake(_: Bool) {} }
 @MainActor private final class StubHaptics: HapticPlayer {
-    func pulse() {}
     func play(_: [HapticEvent]) {}
     func stop() {}
 }
@@ -974,7 +976,6 @@ private final class RecordingActivity: SessionActivity {
         viewModel.tick(now: at(3 + 4))
         #expect(sounds.spoken == [.inhale, .hold])
         #expect(haptics.played.count == before)
-        #expect(haptics.pulseCount == 1)
         viewModel.pause(now: at(8))
         viewModel.resume(now: at(9))
         #expect(sounds.keepAliveStarts == 2)
