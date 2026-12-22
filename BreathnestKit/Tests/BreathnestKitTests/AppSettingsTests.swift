@@ -16,6 +16,20 @@ import Testing
         #expect(saved.outcome == .empty)
     }
 
+    @Test func settingsSavedBeforeTheVoiceExistedLoadWithTheVoiceOff() {
+        let saved = settings(from: #"{"version":1,"isSoundOn":false,"soundID":"pulse","isHapticsOn":false}"#)
+        #expect(saved.value == AppSettings(isSoundOn: false, soundID: .pulse, isHapticsOn: false, isVoiceOn: false))
+        #expect(saved.outcome == .loaded)
+    }
+
+    @Test func theVoiceSwitchIsReadBackByANewInstance() {
+        let store = InMemoryDocumentStore()
+        let first = SavedDocument<AppSettings>(store: store)
+        #expect(first.value.isVoiceOn == false)
+        first.update(AppSettings(isSoundOn: true, soundID: .chime, isHapticsOn: true, isVoiceOn: true))
+        #expect(SavedDocument<AppSettings>(store: store).value.isVoiceOn)
+    }
+
     @Test func nothingIsWrittenUntilTheFirstChange() {
         let store = InMemoryDocumentStore()
         _ = SavedDocument<AppSettings>(store: store)
@@ -108,6 +122,6 @@ import Testing
         let saved = try store.load()
         let bytes = try #require(saved)
         #expect(String(decoding: bytes, as: UTF8.self) ==
-            #"{"isHapticsOn":true,"isSoundOn":false,"soundID":"wood-block","version":1}"#)
+            #"{"isHapticsOn":true,"isSoundOn":false,"isVoiceOn":false,"soundID":"wood-block","version":1}"#)
     }
 }

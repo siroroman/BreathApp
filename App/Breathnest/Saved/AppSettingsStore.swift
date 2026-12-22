@@ -1,7 +1,7 @@
 import BreathnestKit
 import Observation
 
-/// The saved settings as the screens see them: Sound, the chosen sound and Haptics. The detail, the Session menu
+/// The saved settings as the screens see them: Sound, the chosen sound, Haptics and Voice. The detail, the Session menu
 /// and the Quick Start card read this one object, so a change shows everywhere at once. Holds no text.
 @MainActor
 @Observable
@@ -24,6 +24,10 @@ final class AppSettingsStore {
 
     func setHaptics(isOn: Bool) {
         change { $0.isHapticsOn = isOn }
+    }
+
+    func setVoice(isOn: Bool) {
+        change { $0.isVoiceOn = isOn }
     }
 
     private func change(_ edit: (inout AppSettings) -> Void) {

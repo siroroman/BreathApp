@@ -2,7 +2,8 @@ import BreathnestKit
 import Observation
 
 /// The state of one Exercise detail sheet. A sheet makes a new one, so the Duration starts at its default
-/// every time it opens; Sound, the chosen sound and Haptics are the saved settings. Holds no text: the view builds it
+/// every time it opens; Sound, the chosen sound, Haptics and Voice are the saved settings. Holds no text: the view
+/// builds it
 /// from the catalog.
 @MainActor
 @Observable
@@ -27,6 +28,7 @@ final class ExerciseDetailViewModel {
     var isHapticsOn: Bool { settings.settings.isHapticsOn }
     var isSoundOn: Bool { settings.settings.isSoundOn }
     var soundID: SoundID { settings.settings.soundID }
+    var isVoiceOn: Bool { settings.settings.isVoiceOn }
 
     /// The whole minutes the Duration picker offers, 1 to 30, for every Exercise.
     var pickerMinutes: [Int] {
@@ -74,6 +76,10 @@ final class ExerciseDetailViewModel {
 
     func setSound(isOn: Bool) {
         settings.setSound(isOn: isOn)
+    }
+
+    func setVoice(isOn: Bool) {
+        settings.setVoice(isOn: isOn)
     }
 
     func select(sound: SoundID) {
