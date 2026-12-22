@@ -24,7 +24,8 @@ import Testing
 
     @Test(arguments: [("cs", "Nádech"), ("sk", "Nádych"), ("de", "Einatmen"), ("fr", "Inspirer"), ("es", "Inhalar")])
     func phaseNamesFollowTheTermTable(language: String, inhale: String) throws {
-        #expect(try string("phase.inhale", in: language) == inhale)
+        let shown = try string("phase.inhale", in: language)
+        #expect(shown == inhale)
     }
 
     private func string(_ key: String, in language: String) throws -> String {

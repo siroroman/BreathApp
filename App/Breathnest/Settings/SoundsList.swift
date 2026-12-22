@@ -11,6 +11,12 @@ struct SoundsList: View {
     let onChoose: (SoundID) -> Void
 
     var body: some View {
+        rows
+            .scrolls(if: scale.isAccessibility)
+            .background(Color(.pop))
+    }
+
+    private var rows: some View {
         VStack(spacing: 0) {
             ForEach(SoundID.allCases, id: \.self) { sound in
                 let isChosen = sound == chosen
@@ -20,6 +26,8 @@ struct SoundsList: View {
                     HStack {
                         Text(verbatim: ExerciseText.soundName(sound))
                             .designFont(.body, 17, weight: .medium)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         if isChosen {
                             Image(systemName: "checkmark")
@@ -37,6 +45,16 @@ struct SoundsList: View {
                 .accessibilityIdentifier("sounds.option.\(sound.rawValue)")
             }
         }
-        .background(Color(.pop))
+    }
+}
+
+extension View {
+    /// At the accessibility sizes wrapped words can make a popover taller than the room for it, so it scrolls.
+    @ViewBuilder func scrolls(if isScrolling: Bool) -> some View {
+        if isScrolling {
+            ScrollView { self }.scrollBounceBehavior(.basedOnSize)
+        } else {
+            self
+        }
     }
 }

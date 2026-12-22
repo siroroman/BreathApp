@@ -105,19 +105,21 @@ struct NewExerciseView: View {
                 prompt: Text("newExercise.name.placeholder"),
                 axis: typeSize.isAccessibilitySize ? .vertical : .horizontal
             )
-                .onChange(of: viewModel.name) {
-                    guard viewModel.name.contains("\n") else { return }
-                    viewModel.name.removeAll { $0 == "\n" }
-                    nameFocused = false
-                }
-                .focused($nameFocused)
-                .designFont(.body, 17)
-                .padding(.horizontal, 16)
-                .frame(minHeight: scale(48, 88))
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
-                .accessibilityLabel(Text("newExercise.name"))
-                .accessibilityIdentifier("newExercise.nameField")
+            // Two lines at least: the placeholder wraps only into lines the field already holds.
+            .lineLimit(typeSize.isAccessibilitySize ? 2 ... 3 : 1 ... 1)
+            .onChange(of: viewModel.name) {
+                guard viewModel.name.contains("\n") else { return }
+                viewModel.name.removeAll { $0 == "\n" }
+                nameFocused = false
+            }
+            .focused($nameFocused)
+            .designFont(.body, 17)
+            .padding(.horizontal, 16)
+            .frame(minHeight: scale(48, 88))
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
+            .accessibilityLabel(Text("newExercise.name"))
+            .accessibilityIdentifier("newExercise.nameField")
         }
     }
 
@@ -148,21 +150,24 @@ struct NewExerciseView: View {
     private var descriptionField: some View {
         VStack(alignment: .leading, spacing: 6) {
             label("newExercise.description")
-            TextField(
-                "",
-                text: $viewModel.details,
-                prompt: Text("newExercise.description.placeholder"),
-                axis: .vertical
-            )
-            .lineLimit(2 ... 4)
+            // The placeholder is drawn here: as the field's prompt it stays on one line and a long one is cut off.
+            ZStack(alignment: .topLeading) {
+                Text("newExercise.description.placeholder")
+                    .foregroundStyle(Color(.placeholderText))
+                    .opacity(viewModel.details.isEmpty ? 1 : 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                TextField("", text: $viewModel.details, axis: .vertical)
+                    .lineLimit(2 ... 4)
+                    .accessibilityLabel(Text("newExercise.description"))
+                    .accessibilityIdentifier("newExercise.descriptionField")
+            }
             .designFont(.body, 17)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(minHeight: 68, alignment: .topLeading)
             .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
-            .accessibilityLabel(Text("newExercise.description"))
-            .accessibilityIdentifier("newExercise.descriptionField")
         }
     }
 
