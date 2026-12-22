@@ -33,17 +33,17 @@ import Testing
         #expect(viewModel.healthState == .allowed)
     }
 
-    @Test func tappingHealthAfterADenialOpensTheSystemSettings() async {
+    @Test func tappingHealthAfterADenialExplainsWhereToChangeIt() async {
         let (viewModel, health) = make(.denied)
         let result = await viewModel.healthTapped()
-        #expect(result == .opensSystemSettings)
+        #expect(result == .explainsWhereToChange)
         #expect(health.requestCount == 0)
     }
 
-    @Test func tappingHealthWhenAllowedOpensTheSystemSettings() async {
+    @Test func tappingHealthWhenAllowedExplainsWhereToChangeIt() async {
         let (viewModel, _) = make(.allowed)
         let result = await viewModel.healthTapped()
-        #expect(result == .opensSystemSettings)
+        #expect(result == .explainsWhereToChange)
     }
 
     @Test func tappingHealthWhereItIsUnavailableDoesNothing() async {
