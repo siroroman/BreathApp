@@ -13,6 +13,8 @@ struct SessionLiveActivity: Widget {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 // The app's dark blue in both appearances, so the card stands out from a black Lock Screen.
+                // The tint alone turns into glass on a dimmed display, so the card also paints its own fill.
+                .background(Color(.pop))
                 .environment(\.colorScheme, .dark)
                 .activityBackgroundTint(Color(.pop))
                 .activitySystemActionForegroundColor(Color(.fg))
