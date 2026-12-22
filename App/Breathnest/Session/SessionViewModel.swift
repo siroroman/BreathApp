@@ -129,9 +129,11 @@ final class SessionViewModel {
             case .startAgain:
                 // A suspended app may not yet know that the time ran out.
                 catchUp(now: .now)
+                if isPaused { return resendActivity() }
                 restart(now: .now)
             case .done:
                 catchUp(now: .now)
+                if isPaused { return resendActivity() }
                 guard stage == .completed else { return }
                 end()
                 isDismissed = true
@@ -211,7 +213,7 @@ final class SessionViewModel {
         endActivity()
     }
 
-    /// Runs a completed Session again, the same Exercise for the same length, on the same Live Activity.
+    /// Runs a completed Session again, the same Exercise for the same length, on its Live Activity.
     func restart(now: ContinuousClock.Instant) {
         guard stage == .completed else { return }
         sounds.stop()
@@ -319,6 +321,13 @@ final class SessionViewModel {
         isActivityStarted = true
         lastActivityState = snapshot.state
         activity.start(exerciseName: activityName, state: activityState())
+    }
+
+    /// A paused card shows neither button, so one that was pressed comes from a pause iOS refused to show off
+    /// screen. During the press iOS takes the update.
+    private func resendActivity() {
+        lastActivityState = nil
+        pushActivity()
     }
 
     private func pushActivity() {

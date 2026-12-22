@@ -36,7 +36,7 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 ### Sound off: no background execution, the Live Activity carries the Session
 
 - No audio, so no reason for the mode and no keep-alive. The app is suspended soon after it leaves the screen. This is not a bug: the Session position is a pure function of the time since its anchor (research note, section 5), so returning shows the right Phase and the end of a Session that ran out while away.
-- The Live Activity shows the Exercise name, the time left and a progress bar with `Text(timerInterval:)` and `ProgressView(timerInterval:)`, which the system draws without the app. It cannot change the Phase label without code, so when the scene leaves `.active` Its `staleDate` is the end of the Session, and a stale activity reads "Done" and offers Start again.
+- The Live Activity shows the Exercise name, the time left and a progress bar with `Text(timerInterval:)` and `ProgressView(timerInterval:)`, which the system draws without the app. It cannot change the Phase label without code, so its `staleDate` is the end of the Session, and a stale activity reads "Done" and offers Start again.
 - Nothing ends or announces the Session while the app is suspended. A local notification at the end is a possible follow-up and is not built here.
 - A call is not detected without an audio session (nothing to interrupt), so with Sound off a call does not pause the Session. With Sound on, the interruption notification pauses it.
 
@@ -46,8 +46,8 @@ Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone
 
 ### Pause, interruptions and the end
 
-- Lock, Home and the app switcher **no longer pause**. `scenePhase != .active` only starts the keep-alive and the one last Live Activity update.
-- A phone call or another audio interruption pauses the Session (`SoundPlayer.interruptions()`), and the Live Activity shows it as paused. Nothing resumes it by itself, as before.
+- Lock, Home and the app switcher **no longer pause**. `scenePhase != .active` only starts the keep-alive.
+- A phone call or another audio interruption pauses the Session (`SoundPlayer.interruptions()`), and the Live Activity shows it as paused. Off screen iOS may refuse that update (inferred from the limit above, not reproduced); the card then offers Start again and Done, and either press sends the paused card again. Nothing resumes it by itself, as before.
 - The Live Activity is dismissed at Stop, or at Done. A Session that completes keeps its card, with a **Start again** button that runs the same Session and a **Done** button that dismisses the card and closes the Session screen (#255). ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
 - The idle timer is cleared when the Session ends, as before.
 - The Live Activity has Pause (Resume), Finish, Start again and Done buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming or starting again while the scene is away starts the keep-alive again.

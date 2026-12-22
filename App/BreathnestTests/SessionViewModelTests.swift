@@ -784,6 +784,23 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.endCount == 1)
     }
 
+    /// iOS may refuse to show a pause off screen; the card then goes stale and offers these two buttons.
+    @Test func startAgainAndDoneOnAPausedSessionSendThePausedCardAgain() throws {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.pause(now: at(4))
+        let handler = try #require(SessionRemote.handler)
+        let count = activity.updates.count
+        handler(.startAgain)
+        handler(.done)
+        #expect(activity.updates.count == count + 2)
+        #expect(activity.latest?.isPaused == true)
+        #expect(viewModel.isPaused)
+        #expect(!viewModel.isDismissed)
+        viewModel.end()
+    }
+
     @Test func theActivityEndsAtStop() {
         let (viewModel, _, activity) = make()
         viewModel.begin()
