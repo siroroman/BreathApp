@@ -44,9 +44,9 @@ Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone
 
 - Lock, Home and the app switcher **no longer pause**. `scenePhase != .active` only starts the keep-alive and the one last Live Activity update.
 - A phone call or another audio interruption pauses the Session (`SoundPlayer.interruptions()`), and the Live Activity shows it as paused. Nothing resumes it by itself, as before.
-- The Live Activity ends at Stop, or at Done. A Session that completes keeps it, with a **Start again** button that runs the same Session on the same activity (#255). ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
+- The Live Activity ends at Stop, or at Done. A Session that completes keeps it, with a **Start again** button that runs the same Session on the same activity and a **Done** button that ends the activity and closes the Session screen (#255). ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
 - The idle timer is cleared when the Session ends, as before.
-- The Live Activity has Pause (Resume), Finish and Start again buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming or starting again while the scene is away starts the keep-alive again.
+- The Live Activity has Pause (Resume), Finish, Start again and Done buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming or starting again while the scene is away starts the keep-alive again.
 - The buttons are also `AudioPlaybackIntent`s with `authenticationPolicy` `.alwaysAllowed`, so that they work on a locked phone. Whether iOS then still asks to unlock needs a physical iPhone (#255).
 - **Limit.** Start again needs the Session still in memory. If the system has ended the app meanwhile, the press launches it, the launch ends the leftover activity and no Session starts.
 

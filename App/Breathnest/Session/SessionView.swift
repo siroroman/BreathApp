@@ -38,6 +38,7 @@ struct SessionView: View {
             // Finish on the Live Activity stops the Session from outside the screen.
             if viewModel.stage == .stopped { close() }
         }
+        .onChange(of: viewModel.isDismissed) { close() }
         .onChange(of: isMenuOpen) {
             // VoiceOver focus goes back to the gear when the menu closes.
             if !isMenuOpen { isGearFocused = true }

@@ -772,6 +772,20 @@ private final class RecordingActivity: SessionActivity {
         #expect(SessionRemote.handler == nil)
     }
 
+    @Test func theDoneButtonOfTheActivityEndsItAndClosesACompletedSessionOnly() throws {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(0))
+        let handler = try #require(SessionRemote.handler)
+        handler(.done)
+        #expect(!viewModel.isDismissed)
+        #expect(activity.endCount == 0)
+        viewModel.tick(now: at(1000))
+        handler(.done)
+        #expect(viewModel.isDismissed)
+        #expect(activity.endCount == 1)
+    }
+
     @Test func theActivityEndsAtStop() {
         let (viewModel, _, activity) = make()
         viewModel.begin()

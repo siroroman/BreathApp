@@ -2,7 +2,7 @@ import AppIntents
 
 /// What the Live Activity asks of the running Session (ADR 0004).
 enum SessionCommand: Sendable {
-    case pauseOrResume, finish, startAgain
+    case pauseOrResume, finish, startAgain, done
 }
 
 /// The buttons of the Live Activity. A `LiveActivityIntent` runs in the app's process, so `perform` reaches the
@@ -39,6 +39,16 @@ struct StartSessionAgainIntent: AudioPlaybackIntent, LiveActivityIntent {
 
     func perform() async throws -> some IntentResult {
         await MainActor.run { SessionRemote.handler?(.startAgain) }
+        return .result()
+    }
+}
+
+struct DoneSessionIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "session.done"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+
+    func perform() async throws -> some IntentResult {
+        await MainActor.run { SessionRemote.handler?(.done) }
         return .result()
     }
 }

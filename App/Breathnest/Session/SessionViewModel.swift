@@ -20,6 +20,8 @@ final class SessionViewModel {
 
     let exercise: Exercise
     private(set) var snapshot: SessionEngine.Snapshot
+    /// Set by Done on the Live Activity: the screen closes.
+    private(set) var isDismissed = false
 
     @ObservationIgnored private var engine: SessionEngine
     @ObservationIgnored private let screenAwake: any ScreenAwake
@@ -134,6 +136,11 @@ final class SessionViewModel {
                 // A suspended app may not yet know that the time ran out.
                 catchUp(now: .now)
                 restart(now: .now)
+            case .done:
+                catchUp(now: .now)
+                guard stage == .completed else { return }
+                end()
+                isDismissed = true
             }
         }
     }

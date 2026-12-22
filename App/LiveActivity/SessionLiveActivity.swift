@@ -13,8 +13,6 @@ struct SessionLiveActivity: Widget {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 // The app's dark blue in both appearances, so the card stands out from a black Lock Screen.
-                // The tint alone turns into glass on a dimmed display, so the card also paints its own fill.
-                .background(Color(.pop))
                 .environment(\.colorScheme, .dark)
                 .activityBackgroundTint(Color(.pop))
                 .activitySystemActionForegroundColor(Color(.fg))
@@ -103,7 +101,8 @@ private struct PhaseRing: View {
     }
 }
 
-/// Pause or Resume, and Finish; Start again once the time is up. All run in the app (`LiveActivityIntent`). Solid
+/// Pause or Resume, and Finish; Start again and Done once the time is up. All run in the app (`LiveActivityIntent`).
+/// Solid
 /// fills: the system's tinted style is see-through and was barely visible.
 private struct Buttons: View {
     let state: SessionActivityState
@@ -114,6 +113,9 @@ private struct Buttons: View {
             if isStale || state.isCompleted {
                 Button(intent: StartSessionAgainIntent()) {
                     FilledLabel(key: "activity.startAgain", fill: Color(.ring))
+                }
+                Button(intent: DoneSessionIntent()) {
+                    FilledLabel(key: "session.done", fill: Color(.fg), fillsWidth: false)
                 }
             } else {
                 Button(intent: PauseResumeSessionIntent()) {
@@ -131,12 +133,14 @@ private struct Buttons: View {
 private struct FilledLabel: View {
     let key: LocalizedStringKey
     let fill: Color
+    var fillsWidth = true
 
     var body: some View {
         Text(key)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Color(.bg))
-            .frame(maxWidth: .infinity, minHeight: 36)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 36)
             .background(Capsule().fill(fill))
             .contentShape(Capsule())
     }
