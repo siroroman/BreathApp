@@ -7,14 +7,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "exhale %@"
+            "state" : "translated",
+            "value" : "výdech %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "exhale %@"
+            "state" : "translated",
+            "value" : "Ausatmen %@"
           }
         },
         "en" : {
@@ -25,20 +25,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "exhale %@"
+            "state" : "translated",
+            "value" : "exhalar %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "exhale %@"
+            "state" : "translated",
+            "value" : "expirer %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "exhale %@"
+            "state" : "translated",
+            "value" : "výdych %@"
           }
         }
       }
@@ -49,14 +49,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "hold %@"
+            "state" : "translated",
+            "value" : "zadržení %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "hold %@"
+            "state" : "translated",
+            "value" : "Halten %@"
           }
         },
         "en" : {
@@ -67,20 +67,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "hold %@"
+            "state" : "translated",
+            "value" : "sostener %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "hold %@"
+            "state" : "translated",
+            "value" : "bloquer %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "hold %@"
+            "state" : "translated",
+            "value" : "zadržanie %@"
           }
         }
       }
@@ -91,14 +91,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "inhale %@"
+            "state" : "translated",
+            "value" : "nádech %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "inhale %@"
+            "state" : "translated",
+            "value" : "Einatmen %@"
           }
         },
         "en" : {
@@ -109,20 +109,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "inhale %@"
+            "state" : "translated",
+            "value" : "inhalar %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "inhale %@"
+            "state" : "translated",
+            "value" : "inspirer %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "inhale %@"
+            "state" : "translated",
+            "value" : "nádych %@"
           }
         }
       }
@@ -133,14 +133,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "rest %@"
+            "state" : "translated",
+            "value" : "odpočinek %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "rest %@"
+            "state" : "translated",
+            "value" : "Ruhen %@"
           }
         },
         "en" : {
@@ -151,20 +151,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "rest %@"
+            "state" : "translated",
+            "value" : "descansar %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "rest %@"
+            "state" : "translated",
+            "value" : "repos %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "rest %@"
+            "state" : "translated",
+            "value" : "oddych %@"
           }
         }
       }
@@ -175,14 +175,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
         "en" : {
@@ -193,20 +193,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Listo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         }
       }
@@ -217,14 +217,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Ukončit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Beenden"
           }
         },
         "en" : {
@@ -235,20 +235,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Detener"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Arrêter"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finish"
+            "state" : "translated",
+            "value" : "Ukončiť"
           }
         }
       }
@@ -259,14 +259,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pozastaveno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pausiert"
           }
         },
         "en" : {
@@ -277,20 +277,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "En pausa"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "En pause"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pozastavené"
           }
         }
       }
@@ -301,14 +301,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathing"
+            "state" : "translated",
+            "value" : "Dýchání"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathing"
+            "state" : "translated",
+            "value" : "Atmen"
           }
         },
         "en" : {
@@ -319,20 +319,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathing"
+            "state" : "translated",
+            "value" : "Respirando"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathing"
+            "state" : "translated",
+            "value" : "Respiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathing"
+            "state" : "translated",
+            "value" : "Dýchanie"
           }
         }
       }
@@ -343,14 +343,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Cancel"
+            "state" : "translated",
+            "value" : "Zrušit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Cancel"
+            "state" : "translated",
+            "value" : "Abbrechen"
           }
         },
         "en" : {
@@ -361,20 +361,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Cancel"
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Cancel"
+            "state" : "translated",
+            "value" : "Annuler"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Cancel"
+            "state" : "translated",
+            "value" : "Zrušiť"
           }
         }
       }
@@ -385,14 +385,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Smazat"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Löschen"
           }
         },
         "en" : {
@@ -403,20 +403,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Eliminar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Supprimer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Odstrániť"
           }
         }
       }
@@ -427,14 +427,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
+            "state" : "translated",
+            "value" : "Smazat %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
+            "state" : "translated",
+            "value" : "%@ löschen"
           }
         },
         "en" : {
@@ -445,20 +445,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
+            "state" : "translated",
+            "value" : "Eliminar %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
+            "state" : "translated",
+            "value" : "Supprimer %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@"
+            "state" : "translated",
+            "value" : "Odstrániť %@"
           }
         }
       }
@@ -469,14 +469,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+            "state" : "translated",
+            "value" : "Zmizí ze seznamu nadobro. Dřívější lekce zůstanou v Záznamech. Připomínky na toto cvičení přestanou chodit."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+            "state" : "translated",
+            "value" : "Die Übung wird endgültig aus der Liste entfernt. Frühere Sitzungen bleiben im Protokoll. Erinnerungen dafür hören auf."
           }
         },
         "en" : {
@@ -487,20 +487,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+            "state" : "translated",
+            "value" : "Desaparece de la lista para siempre. Las sesiones anteriores siguen en el Registro. Sus recordatorios se detienen."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+            "state" : "translated",
+            "value" : "Il disparaît définitivement de la liste. Les séances passées restent dans le Journal. Ses rappels s’arrêtent."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It leaves the list for good. Past sessions stay in the Log. Reminders for it stop."
+            "state" : "translated",
+            "value" : "Zmizne zo zoznamu natrvalo. Predošlé lekcie zostanú v Záznamoch. Pripomienky na toto cvičenie prestanú chodiť."
           }
         }
       }
@@ -511,14 +511,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
+            "state" : "translated",
+            "value" : "Smazat %@?"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
+            "state" : "translated",
+            "value" : "%@ löschen?"
           }
         },
         "en" : {
@@ -529,20 +529,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
+            "state" : "translated",
+            "value" : "¿Eliminar %@?"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
+            "state" : "translated",
+            "value" : "Supprimer %@ ?"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete %@?"
+            "state" : "translated",
+            "value" : "Odstrániť %@?"
           }
         }
       }
@@ -553,14 +553,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Duration"
+            "state" : "translated",
+            "value" : "Délka"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Duration"
+            "state" : "translated",
+            "value" : "Dauer"
           }
         },
         "en" : {
@@ -571,20 +571,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Duration"
+            "state" : "translated",
+            "value" : "Duración"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Duration"
+            "state" : "translated",
+            "value" : "Durée"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Duration"
+            "state" : "translated",
+            "value" : "Trvanie"
           }
         }
       }
@@ -595,14 +595,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease duration"
+            "state" : "translated",
+            "value" : "Zkrátit délku"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease duration"
+            "state" : "translated",
+            "value" : "Dauer verkürzen"
           }
         },
         "en" : {
@@ -613,20 +613,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease duration"
+            "state" : "translated",
+            "value" : "Reducir la duración"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease duration"
+            "state" : "translated",
+            "value" : "Réduire la durée"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease duration"
+            "state" : "translated",
+            "value" : "Skrátiť trvanie"
           }
         }
       }
@@ -637,14 +637,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the picker"
+            "state" : "translated",
+            "value" : "Otevře výběr"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the picker"
+            "state" : "translated",
+            "value" : "Öffnet die Auswahl"
           }
         },
         "en" : {
@@ -655,20 +655,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the picker"
+            "state" : "translated",
+            "value" : "Abre el selector"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the picker"
+            "state" : "translated",
+            "value" : "Ouvre le sélecteur"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the picker"
+            "state" : "translated",
+            "value" : "Otvorí výber"
           }
         }
       }
@@ -679,14 +679,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase duration"
+            "state" : "translated",
+            "value" : "Prodloužit délku"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase duration"
+            "state" : "translated",
+            "value" : "Dauer verlängern"
           }
         },
         "en" : {
@@ -697,20 +697,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase duration"
+            "state" : "translated",
+            "value" : "Aumentar la duración"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase duration"
+            "state" : "translated",
+            "value" : "Augmenter la durée"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase duration"
+            "state" : "translated",
+            "value" : "Predĺžiť trvanie"
           }
         }
       }
@@ -721,14 +721,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
+            "state" : "translated",
+            "value" : "Upravit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
+            "state" : "translated",
+            "value" : "Bearbeiten"
           }
         },
         "en" : {
@@ -739,20 +739,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
+            "state" : "translated",
+            "value" : "Editar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
+            "state" : "translated",
+            "value" : "Modifier"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit"
+            "state" : "translated",
+            "value" : "Upraviť"
           }
         }
       }
@@ -763,14 +763,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
+            "state" : "translated",
+            "value" : "Upravit %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
+            "state" : "translated",
+            "value" : "%@ bearbeiten"
           }
         },
         "en" : {
@@ -781,20 +781,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
+            "state" : "translated",
+            "value" : "Editar %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
+            "state" : "translated",
+            "value" : "Modifier %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit %@"
+            "state" : "translated",
+            "value" : "Upraviť %@"
           }
         }
       }
@@ -805,14 +805,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics"
+            "state" : "translated",
+            "value" : "Vibrace"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics"
+            "state" : "translated",
+            "value" : "Haptik"
           }
         },
         "en" : {
@@ -823,20 +823,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics"
+            "state" : "translated",
+            "value" : "Vibración"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics"
+            "state" : "translated",
+            "value" : "Vibrations"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics"
+            "state" : "translated",
+            "value" : "Vibrácie"
           }
         }
       }
@@ -847,13 +847,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ %2$@"
           }
         },
@@ -865,19 +865,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ %2$@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ %2$@"
           }
         }
@@ -889,14 +889,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sound"
+            "state" : "translated",
+            "value" : "Zvuk"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sound"
+            "state" : "translated",
+            "value" : "Ton"
           }
         },
         "en" : {
@@ -907,20 +907,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sound"
+            "state" : "translated",
+            "value" : "Sonido"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sound"
+            "state" : "translated",
+            "value" : "Son"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sound"
+            "state" : "translated",
+            "value" : "Zvuk"
           }
         }
       }
@@ -931,14 +931,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sounds"
+            "state" : "translated",
+            "value" : "Zvuky"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sounds"
+            "state" : "translated",
+            "value" : "Töne"
           }
         },
         "en" : {
@@ -949,20 +949,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sounds"
+            "state" : "translated",
+            "value" : "Sonidos"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sounds"
+            "state" : "translated",
+            "value" : "Sons"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sounds"
+            "state" : "translated",
+            "value" : "Zvuky"
           }
         }
       }
@@ -973,14 +973,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Voice"
+            "state" : "translated",
+            "value" : "Hlas"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Voice"
+            "state" : "translated",
+            "value" : "Stimme"
           }
         },
         "en" : {
@@ -991,20 +991,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Voice"
+            "state" : "translated",
+            "value" : "Voz"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Voice"
+            "state" : "translated",
+            "value" : "Voix"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Voice"
+            "state" : "translated",
+            "value" : "Hlas"
           }
         }
       }
@@ -1015,14 +1015,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Start"
+            "state" : "translated",
+            "value" : "Začít"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Start"
+            "state" : "translated",
+            "value" : "Starten"
           }
         },
         "en" : {
@@ -1033,20 +1033,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Start"
+            "state" : "translated",
+            "value" : "Iniciar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Start"
+            "state" : "translated",
+            "value" : "Démarrer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Start"
+            "state" : "translated",
+            "value" : "Začať"
           }
         }
       }
@@ -1056,39 +1056,147 @@
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
           }
         },
         "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Min."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Min."
+                }
+              }
+            }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
           }
         },
         "sk" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld min"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
           }
         }
       }
@@ -1099,14 +1207,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Uložit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Sichern"
           }
         },
         "en" : {
@@ -1117,20 +1225,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Guardar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Enregistrer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Uložiť"
           }
         }
       }
@@ -1141,14 +1249,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
+            "state" : "translated",
+            "value" : "Upravit cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
+            "state" : "translated",
+            "value" : "Übung bearbeiten"
           }
         },
         "en" : {
@@ -1159,20 +1267,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
+            "state" : "translated",
+            "value" : "Editar ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
+            "state" : "translated",
+            "value" : "Modifier l’exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit exercise"
+            "state" : "translated",
+            "value" : "Upraviť cvičenie"
           }
         }
       }
@@ -1183,14 +1291,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Uložit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Sichern"
           }
         },
         "en" : {
@@ -1201,20 +1309,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Guardar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Enregistrer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Save"
+            "state" : "translated",
+            "value" : "Uložiť"
           }
         }
       }
@@ -1225,14 +1333,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
+            "state" : "translated",
+            "value" : "Upravit připomínku"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
+            "state" : "translated",
+            "value" : "Erinnerung bearbeiten"
           }
         },
         "en" : {
@@ -1243,20 +1351,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
+            "state" : "translated",
+            "value" : "Editar recordatorio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
+            "state" : "translated",
+            "value" : "Modifier le rappel"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder"
+            "state" : "translated",
+            "value" : "Upraviť pripomienku"
           }
         }
       }
@@ -1267,14 +1375,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm."
+            "state" : "translated",
+            "value" : "Čtyři stejné doby pro nádech, zadržení, výdech a zadržení. Stálý, vyrovnaný rytmus."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm."
+            "state" : "translated",
+            "value" : "Vier gleich lange Zählzeiten für Einatmen, Halten, Ausatmen und Halten. Ein ruhiger, gleichmäßiger Rhythmus."
           }
         },
         "en" : {
@@ -1285,20 +1393,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm."
+            "state" : "translated",
+            "value" : "Cuatro tiempos iguales para inhalar, sostener, exhalar y sostener. Un ritmo estable y parejo."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm."
+            "state" : "translated",
+            "value" : "Quatre temps égaux pour inspirer, bloquer, expirer et bloquer. Un rythme stable et régulier."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Four equal counts for every breath in, hold, breath out and hold. A steady, even rhythm."
+            "state" : "translated",
+            "value" : "Štyri rovnaké doby na nádych, zadržanie, výdych a zadržanie. Stály, vyrovnaný rytmus."
           }
         }
       }
@@ -1309,14 +1417,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Box breathing"
+            "state" : "translated",
+            "value" : "Čtvercové dýchání"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Box breathing"
+            "state" : "translated",
+            "value" : "Box-Atmung"
           }
         },
         "en" : {
@@ -1327,20 +1435,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Box breathing"
+            "state" : "translated",
+            "value" : "Respiración cuadrada"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Box breathing"
+            "state" : "translated",
+            "value" : "Respiration carrée"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Box breathing"
+            "state" : "translated",
+            "value" : "Štvorcové dýchanie"
           }
         }
       }
@@ -1351,14 +1459,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in and out for equal, unhurried counts of five and a half seconds. A smooth rhythm with no holds."
+            "state" : "translated",
+            "value" : "Nadechujte a vydechujte stejně dlouho, beze spěchu, pět a půl sekundy. Plynulý rytmus bez zadržení dechu."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in and out for equal, unhurried counts of five and a half seconds. A smooth rhythm with no holds."
+            "state" : "translated",
+            "value" : "Atme gleich lang und ohne Eile ein und aus, jeweils fünfeinhalb Sekunden. Ein fließender Rhythmus ohne Atempausen."
           }
         },
         "en" : {
@@ -1369,20 +1477,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in and out for equal, unhurried counts of five and a half seconds. A smooth rhythm with no holds."
+            "state" : "translated",
+            "value" : "Inhala y exhala en tiempos iguales y sin prisa de cinco segundos y medio. Un ritmo fluido y sin retenciones."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in and out for equal, unhurried counts of five and a half seconds. A smooth rhythm with no holds."
+            "state" : "translated",
+            "value" : "Inspirez et expirez sur des temps égaux et sans hâte de cinq secondes et demie. Un rythme fluide, sans blocage."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in and out for equal, unhurried counts of five and a half seconds. A smooth rhythm with no holds."
+            "state" : "translated",
+            "value" : "Nadychujte sa a vydychujte rovnako dlho, bez náhlenia, päť a pol sekundy. Plynulý rytmus bez zadržania dychu."
           }
         }
       }
@@ -1393,14 +1501,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Coherent breathing"
+            "state" : "translated",
+            "value" : "Koherentní dýchání"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Coherent breathing"
+            "state" : "translated",
+            "value" : "Kohärentes Atmen"
           }
         },
         "en" : {
@@ -1411,20 +1519,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Coherent breathing"
+            "state" : "translated",
+            "value" : "Respiración coherente"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Coherent breathing"
+            "state" : "translated",
+            "value" : "Respiration cohérente"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Coherent breathing"
+            "state" : "translated",
+            "value" : "Koherentné dýchanie"
           }
         }
       }
@@ -1435,14 +1543,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in for four counts, hold for seven and breathe out slowly for eight. A slow rhythm with a long breath out."
+            "state" : "translated",
+            "value" : "Nadechujte na čtyři doby, zadržte na sedm a pomalu vydechujte na osm. Pomalý rytmus s dlouhým výdechem."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in for four counts, hold for seven and breathe out slowly for eight. A slow rhythm with a long breath out."
+            "state" : "translated",
+            "value" : "Atme vier Zählzeiten lang ein, halte sieben und atme langsam acht lang aus. Ein langsamer Rhythmus mit langem Ausatmen."
           }
         },
         "en" : {
@@ -1453,20 +1561,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in for four counts, hold for seven and breathe out slowly for eight. A slow rhythm with a long breath out."
+            "state" : "translated",
+            "value" : "Inhala en cuatro tiempos, sostén en siete y exhala despacio en ocho. Un ritmo lento con una exhalación larga."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in for four counts, hold for seven and breathe out slowly for eight. A slow rhythm with a long breath out."
+            "state" : "translated",
+            "value" : "Inspirez sur quatre temps, bloquez sur sept et expirez lentement sur huit. Un rythme lent avec une longue expiration."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathe in for four counts, hold for seven and breathe out slowly for eight. A slow rhythm with a long breath out."
+            "state" : "translated",
+            "value" : "Nadychujte sa na štyri doby, zadržte na sedem a pomaly vydychujte na osem. Pomalý rytmus s dlhým výdychom."
           }
         }
       }
@@ -1477,13 +1585,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "4-7-8"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "4-7-8"
           }
         },
@@ -1495,19 +1603,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "4-7-8"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "4-7-8"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "4-7-8"
           }
         }
@@ -1519,14 +1627,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Two short breaths in through the nose, then one long breath out."
+            "state" : "translated",
+            "value" : "Dva krátké nádechy nosem a potom jeden dlouhý výdech."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Two short breaths in through the nose, then one long breath out."
+            "state" : "translated",
+            "value" : "Zweimal kurz durch die Nase einatmen, dann einmal lang ausatmen."
           }
         },
         "en" : {
@@ -1537,20 +1645,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Two short breaths in through the nose, then one long breath out."
+            "state" : "translated",
+            "value" : "Dos inhalaciones cortas por la nariz y después una exhalación larga."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Two short breaths in through the nose, then one long breath out."
+            "state" : "translated",
+            "value" : "Deux courtes inspirations par le nez, puis une longue expiration."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Two short breaths in through the nose, then one long breath out."
+            "state" : "translated",
+            "value" : "Dva krátke nádychy nosom a potom jeden dlhý výdych."
           }
         }
       }
@@ -1561,14 +1669,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Physiological sigh"
+            "state" : "translated",
+            "value" : "Fyziologický povzdech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Physiological sigh"
+            "state" : "translated",
+            "value" : "Physiologisches Seufzen"
           }
         },
         "en" : {
@@ -1579,20 +1687,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Physiological sigh"
+            "state" : "translated",
+            "value" : "Suspiro fisiológico"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Physiological sigh"
+            "state" : "translated",
+            "value" : "Soupir physiologique"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Physiological sigh"
+            "state" : "translated",
+            "value" : "Fyziologický povzdych"
           }
         }
       }
@@ -1603,14 +1711,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens a form to make your own exercise"
+            "state" : "translated",
+            "value" : "Otevře formulář pro vlastní cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens a form to make your own exercise"
+            "state" : "translated",
+            "value" : "Öffnet ein Formular für eine eigene Übung"
           }
         },
         "en" : {
@@ -1621,20 +1729,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens a form to make your own exercise"
+            "state" : "translated",
+            "value" : "Abre un formulario para crear tu ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens a form to make your own exercise"
+            "state" : "translated",
+            "value" : "Ouvre un formulaire pour créer votre exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens a form to make your own exercise"
+            "state" : "translated",
+            "value" : "Otvorí formulár na vlastné cvičenie"
           }
         }
       }
@@ -1645,14 +1753,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Custom exercise"
+            "state" : "translated",
+            "value" : "Vlastní cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Custom exercise"
+            "state" : "translated",
+            "value" : "Eigene Übung"
           }
         },
         "en" : {
@@ -1663,20 +1771,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Custom exercise"
+            "state" : "translated",
+            "value" : "Ejercicio personalizado"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Custom exercise"
+            "state" : "translated",
+            "value" : "Exercice personnalisé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Custom exercise"
+            "state" : "translated",
+            "value" : "Vlastné cvičenie"
           }
         }
       }
@@ -1687,14 +1795,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens details"
+            "state" : "translated",
+            "value" : "Otevře podrobnosti"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens details"
+            "state" : "translated",
+            "value" : "Öffnet die Details"
           }
         },
         "en" : {
@@ -1705,20 +1813,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens details"
+            "state" : "translated",
+            "value" : "Abre los detalles"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens details"
+            "state" : "translated",
+            "value" : "Ouvre les détails"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens details"
+            "state" : "translated",
+            "value" : "Otvorí podrobnosti"
           }
         }
       }
@@ -1729,14 +1837,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Übungen"
           }
         },
         "en" : {
@@ -1747,20 +1855,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Ejercicios"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Exercices"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Cvičenia"
           }
         }
       }
@@ -1771,14 +1879,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics off"
+            "state" : "translated",
+            "value" : "Vibrace vypnuté"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics off"
+            "state" : "translated",
+            "value" : "Haptik aus"
           }
         },
         "en" : {
@@ -1789,20 +1897,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics off"
+            "state" : "translated",
+            "value" : "Vibración desactivada"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics off"
+            "state" : "translated",
+            "value" : "Vibrations désactivées"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics off"
+            "state" : "translated",
+            "value" : "Vibrácie vypnuté"
           }
         }
       }
@@ -1813,14 +1921,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics on"
+            "state" : "translated",
+            "value" : "Vibrace zapnuté"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics on"
+            "state" : "translated",
+            "value" : "Haptik an"
           }
         },
         "en" : {
@@ -1831,20 +1939,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics on"
+            "state" : "translated",
+            "value" : "Vibración activada"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics on"
+            "state" : "translated",
+            "value" : "Vibrations activées"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Haptics on"
+            "state" : "translated",
+            "value" : "Vibrácie zapnuté"
           }
         }
       }
@@ -1855,14 +1963,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Leaf"
+            "state" : "translated",
+            "value" : "List"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Leaf"
+            "state" : "translated",
+            "value" : "Blatt"
           }
         },
         "en" : {
@@ -1873,20 +1981,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Leaf"
+            "state" : "translated",
+            "value" : "Hoja"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Leaf"
+            "state" : "translated",
+            "value" : "Feuille"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Leaf"
+            "state" : "translated",
+            "value" : "List"
           }
         }
       }
@@ -1897,14 +2005,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Moon"
+            "state" : "translated",
+            "value" : "Měsíc"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Moon"
+            "state" : "translated",
+            "value" : "Mond"
           }
         },
         "en" : {
@@ -1915,20 +2023,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Moon"
+            "state" : "translated",
+            "value" : "Luna"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Moon"
+            "state" : "translated",
+            "value" : "Lune"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Moon"
+            "state" : "translated",
+            "value" : "Mesiac"
           }
         }
       }
@@ -1939,13 +2047,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Ring"
+            "state" : "translated",
+            "value" : "Kruh"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ring"
           }
         },
@@ -1957,20 +2065,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Ring"
+            "state" : "translated",
+            "value" : "Aro"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Ring"
+            "state" : "translated",
+            "value" : "Anneau"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Ring"
+            "state" : "translated",
+            "value" : "Kruh"
           }
         }
       }
@@ -1981,14 +2089,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sun"
+            "state" : "translated",
+            "value" : "Slunce"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sun"
+            "state" : "translated",
+            "value" : "Sonne"
           }
         },
         "en" : {
@@ -1999,20 +2107,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sun"
+            "state" : "translated",
+            "value" : "Sol"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sun"
+            "state" : "translated",
+            "value" : "Soleil"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sun"
+            "state" : "translated",
+            "value" : "Slnko"
           }
         }
       }
@@ -2023,14 +2131,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wave"
+            "state" : "translated",
+            "value" : "Vlna"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wave"
+            "state" : "translated",
+            "value" : "Welle"
           }
         },
         "en" : {
@@ -2041,20 +2149,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wave"
+            "state" : "translated",
+            "value" : "Ola"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wave"
+            "state" : "translated",
+            "value" : "Vague"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wave"
+            "state" : "translated",
+            "value" : "Vlna"
           }
         }
       }
@@ -2065,13 +2173,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wind"
+            "state" : "translated",
+            "value" : "Vítr"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Wind"
           }
         },
@@ -2083,20 +2191,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wind"
+            "state" : "translated",
+            "value" : "Viento"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wind"
+            "state" : "translated",
+            "value" : "Vent"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wind"
+            "state" : "translated",
+            "value" : "Vietor"
           }
         }
       }
@@ -2107,14 +2215,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add exercise"
+            "state" : "translated",
+            "value" : "Přidat cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add exercise"
+            "state" : "translated",
+            "value" : "Übung hinzufügen"
           }
         },
         "en" : {
@@ -2125,20 +2233,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add exercise"
+            "state" : "translated",
+            "value" : "Añadir ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add exercise"
+            "state" : "translated",
+            "value" : "Ajouter l’exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add exercise"
+            "state" : "translated",
+            "value" : "Pridať cvičenie"
           }
         }
       }
@@ -2149,14 +2257,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease exhale"
+            "state" : "translated",
+            "value" : "Zkrátit výdech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease exhale"
+            "state" : "translated",
+            "value" : "Ausatmen verkürzen"
           }
         },
         "en" : {
@@ -2167,20 +2275,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease exhale"
+            "state" : "translated",
+            "value" : "Acortar la exhalación"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease exhale"
+            "state" : "translated",
+            "value" : "Raccourcir l’expiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease exhale"
+            "state" : "translated",
+            "value" : "Skrátiť výdych"
           }
         }
       }
@@ -2191,14 +2299,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after exhale"
+            "state" : "translated",
+            "value" : "Zkrátit zadržení po výdechu"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after exhale"
+            "state" : "translated",
+            "value" : "Halten nach dem Ausatmen verkürzen"
           }
         },
         "en" : {
@@ -2209,20 +2317,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after exhale"
+            "state" : "translated",
+            "value" : "Acortar la retención tras exhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after exhale"
+            "state" : "translated",
+            "value" : "Raccourcir le blocage après l’expiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after exhale"
+            "state" : "translated",
+            "value" : "Skrátiť zadržanie po výdychu"
           }
         }
       }
@@ -2233,14 +2341,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after inhale"
+            "state" : "translated",
+            "value" : "Zkrátit zadržení po nádechu"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after inhale"
+            "state" : "translated",
+            "value" : "Halten nach dem Einatmen verkürzen"
           }
         },
         "en" : {
@@ -2251,20 +2359,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after inhale"
+            "state" : "translated",
+            "value" : "Acortar la retención tras inhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after inhale"
+            "state" : "translated",
+            "value" : "Raccourcir le blocage après l’inspiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease hold after inhale"
+            "state" : "translated",
+            "value" : "Skrátiť zadržanie po nádychu"
           }
         }
       }
@@ -2275,14 +2383,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease inhale"
+            "state" : "translated",
+            "value" : "Zkrátit nádech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease inhale"
+            "state" : "translated",
+            "value" : "Einatmen verkürzen"
           }
         },
         "en" : {
@@ -2293,20 +2401,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease inhale"
+            "state" : "translated",
+            "value" : "Acortar la inhalación"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease inhale"
+            "state" : "translated",
+            "value" : "Raccourcir l’inspiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Decrease inhale"
+            "state" : "translated",
+            "value" : "Skrátiť nádych"
           }
         }
       }
@@ -2317,14 +2425,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Description"
+            "state" : "translated",
+            "value" : "Popis"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Description"
+            "state" : "translated",
+            "value" : "Beschreibung"
           }
         },
         "en" : {
@@ -2335,20 +2443,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Description"
+            "state" : "translated",
+            "value" : "Descripción"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Description"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Description"
+            "state" : "translated",
+            "value" : "Popis"
           }
         }
       }
@@ -2359,14 +2467,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "What is it for?"
+            "state" : "translated",
+            "value" : "K čemu slouží?"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "What is it for?"
+            "state" : "translated",
+            "value" : "Wofür ist sie gut?"
           }
         },
         "en" : {
@@ -2377,20 +2485,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "What is it for?"
+            "state" : "translated",
+            "value" : "¿Para qué sirve?"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "What is it for?"
+            "state" : "translated",
+            "value" : "À quoi sert-il ?"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "What is it for?"
+            "state" : "translated",
+            "value" : "Na čo slúži?"
           }
         }
       }
@@ -2401,14 +2509,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Icon"
+            "state" : "translated",
+            "value" : "Ikona"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Icon"
+            "state" : "translated",
+            "value" : "Symbol"
           }
         },
         "en" : {
@@ -2419,20 +2527,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Icon"
+            "state" : "translated",
+            "value" : "Icono"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Icon"
+            "state" : "translated",
+            "value" : "Icône"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Icon"
+            "state" : "translated",
+            "value" : "Ikona"
           }
         }
       }
@@ -2443,14 +2551,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase exhale"
+            "state" : "translated",
+            "value" : "Prodloužit výdech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase exhale"
+            "state" : "translated",
+            "value" : "Ausatmen verlängern"
           }
         },
         "en" : {
@@ -2461,20 +2569,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase exhale"
+            "state" : "translated",
+            "value" : "Alargar la exhalación"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase exhale"
+            "state" : "translated",
+            "value" : "Allonger l’expiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase exhale"
+            "state" : "translated",
+            "value" : "Predĺžiť výdych"
           }
         }
       }
@@ -2485,14 +2593,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after exhale"
+            "state" : "translated",
+            "value" : "Prodloužit zadržení po výdechu"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after exhale"
+            "state" : "translated",
+            "value" : "Halten nach dem Ausatmen verlängern"
           }
         },
         "en" : {
@@ -2503,20 +2611,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after exhale"
+            "state" : "translated",
+            "value" : "Alargar la retención tras exhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after exhale"
+            "state" : "translated",
+            "value" : "Allonger le blocage après l’expiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after exhale"
+            "state" : "translated",
+            "value" : "Predĺžiť zadržanie po výdychu"
           }
         }
       }
@@ -2527,14 +2635,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after inhale"
+            "state" : "translated",
+            "value" : "Prodloužit zadržení po nádechu"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after inhale"
+            "state" : "translated",
+            "value" : "Halten nach dem Einatmen verlängern"
           }
         },
         "en" : {
@@ -2545,20 +2653,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after inhale"
+            "state" : "translated",
+            "value" : "Alargar la retención tras inhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after inhale"
+            "state" : "translated",
+            "value" : "Allonger le blocage après l’inspiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase hold after inhale"
+            "state" : "translated",
+            "value" : "Predĺžiť zadržanie po nádychu"
           }
         }
       }
@@ -2569,14 +2677,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase inhale"
+            "state" : "translated",
+            "value" : "Prodloužit nádech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase inhale"
+            "state" : "translated",
+            "value" : "Einatmen verlängern"
           }
         },
         "en" : {
@@ -2587,20 +2695,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase inhale"
+            "state" : "translated",
+            "value" : "Alargar la inhalación"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase inhale"
+            "state" : "translated",
+            "value" : "Allonger l’inspiration"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Increase inhale"
+            "state" : "translated",
+            "value" : "Predĺžiť nádych"
           }
         }
       }
@@ -2611,13 +2719,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name"
+            "state" : "translated",
+            "value" : "Název"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Name"
           }
         },
@@ -2629,20 +2737,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name"
+            "state" : "translated",
+            "value" : "Nombre"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name"
+            "state" : "translated",
+            "value" : "Nom"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name"
+            "state" : "translated",
+            "value" : "Názov"
           }
         }
       }
@@ -2653,14 +2761,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name your exercise"
+            "state" : "translated",
+            "value" : "Pojmenujte cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name your exercise"
+            "state" : "translated",
+            "value" : "Gib der Übung einen Namen"
           }
         },
         "en" : {
@@ -2671,20 +2779,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name your exercise"
+            "state" : "translated",
+            "value" : "Ponle nombre a tu ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name your exercise"
+            "state" : "translated",
+            "value" : "Nommez votre exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Name your exercise"
+            "state" : "translated",
+            "value" : "Pomenujte cvičenie"
           }
         }
       }
@@ -2695,14 +2803,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pattern, in seconds"
+            "state" : "translated",
+            "value" : "Vzor v sekundách"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pattern, in seconds"
+            "state" : "translated",
+            "value" : "Muster in Sekunden"
           }
         },
         "en" : {
@@ -2713,27 +2821,23 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pattern, in seconds"
+            "state" : "translated",
+            "value" : "Patrón, en segundos"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pattern, in seconds"
+            "state" : "translated",
+            "value" : "Schéma, en secondes"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pattern, in seconds"
+            "state" : "translated",
+            "value" : "Vzor v sekundách"
           }
         }
       }
-    },
-    "newExercise.summary %@" : {
-      "comment" : "A label that shows the duration of one cycle of the exercise. The argument is the duration of one cycle in seconds.",
-      "isCommentAutoGenerated" : true
     },
     "newExercise.summary %lld" : {
       "comment" : "Live summary next to the Pattern label: the seconds of one Cycle. s is short for seconds.",
@@ -2741,14 +2845,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld s per cycle"
+            "state" : "translated",
+            "value" : "%lld s na cyklus"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld s per cycle"
+            "state" : "translated",
+            "value" : "%lld s pro Zyklus"
           }
         },
         "en" : {
@@ -2759,20 +2863,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld s per cycle"
+            "state" : "translated",
+            "value" : "%lld s por ciclo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld s per cycle"
+            "state" : "translated",
+            "value" : "%lld s par cycle"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%lld s per cycle"
+            "state" : "translated",
+            "value" : "%lld s na cyklus"
           }
         }
       }
@@ -2783,14 +2887,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New exercise"
+            "state" : "translated",
+            "value" : "Nové cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New exercise"
+            "state" : "translated",
+            "value" : "Neue Übung"
           }
         },
         "en" : {
@@ -2801,27 +2905,23 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New exercise"
+            "state" : "translated",
+            "value" : "Nuevo ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New exercise"
+            "state" : "translated",
+            "value" : "Nouvel exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New exercise"
+            "state" : "translated",
+            "value" : "Nové cvičenie"
           }
         }
       }
-    },
-    "newExercise.value %@" : {
-      "comment" : "A label displaying the number of seconds for a specific exercise phase. The argument is the number of seconds for that phase.",
-      "isCommentAutoGenerated" : true
     },
     "newExercise.value %lld" : {
       "comment" : "The seconds of one Phase between the minus and plus buttons. s is short for seconds.",
@@ -2829,13 +2929,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%lld s"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%lld s"
           }
         },
@@ -2847,19 +2947,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%lld s"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%lld s"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%lld s"
           }
         }
@@ -2871,14 +2971,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Přidat připomínku"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Erinnerung hinzufügen"
           }
         },
         "en" : {
@@ -2889,20 +2989,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Añadir recordatorio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Ajouter le rappel"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Pridať pripomienku"
           }
         }
       }
@@ -2913,14 +3013,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise"
+            "state" : "translated",
+            "value" : "Cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise"
+            "state" : "translated",
+            "value" : "Übung"
           }
         },
         "en" : {
@@ -2931,20 +3031,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise"
+            "state" : "translated",
+            "value" : "Ejercicio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise"
+            "state" : "translated",
+            "value" : "Exercice"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise"
+            "state" : "translated",
+            "value" : "Cvičenie"
           }
         }
       }
@@ -2955,14 +3055,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You will get a notification at this time. Tap it to start the exercise."
+            "state" : "translated",
+            "value" : "V tento čas vám přijde oznámení. Klepnutím na něj cvičení spustíte."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You will get a notification at this time. Tap it to start the exercise."
+            "state" : "translated",
+            "value" : "Zu dieser Uhrzeit erhältst du eine Mitteilung. Tippe darauf, um die Übung zu starten."
           }
         },
         "en" : {
@@ -2973,20 +3073,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You will get a notification at this time. Tap it to start the exercise."
+            "state" : "translated",
+            "value" : "Recibirás una notificación a esta hora. Tócala para iniciar el ejercicio."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You will get a notification at this time. Tap it to start the exercise."
+            "state" : "translated",
+            "value" : "Vous recevrez une notification à cette heure. Touchez-la pour démarrer l’exercice."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You will get a notification at this time. Tap it to start the exercise."
+            "state" : "translated",
+            "value" : "V tomto čase vám príde upozornenie. Ťuknutím naň cvičenie spustíte."
           }
         }
       }
@@ -2997,14 +3097,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat"
+            "state" : "translated",
+            "value" : "Opakovat"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat"
+            "state" : "translated",
+            "value" : "Wiederholen"
           }
         },
         "en" : {
@@ -3015,20 +3115,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat"
+            "state" : "translated",
+            "value" : "Repetir"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat"
+            "state" : "translated",
+            "value" : "Répéter"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat"
+            "state" : "translated",
+            "value" : "Opakovať"
           }
         }
       }
@@ -3039,14 +3139,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time"
+            "state" : "translated",
+            "value" : "Čas"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time"
+            "state" : "translated",
+            "value" : "Uhrzeit"
           }
         },
         "en" : {
@@ -3057,20 +3157,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time"
+            "state" : "translated",
+            "value" : "Hora"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time"
+            "state" : "translated",
+            "value" : "Heure"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time"
+            "state" : "translated",
+            "value" : "Čas"
           }
         }
       }
@@ -3081,14 +3181,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New reminder"
+            "state" : "translated",
+            "value" : "Nová připomínka"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New reminder"
+            "state" : "translated",
+            "value" : "Neue Erinnerung"
           }
         },
         "en" : {
@@ -3099,20 +3199,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New reminder"
+            "state" : "translated",
+            "value" : "Nuevo recordatorio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New reminder"
+            "state" : "translated",
+            "value" : "Nouveau rappel"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "New reminder"
+            "state" : "translated",
+            "value" : "Nová pripomienka"
           }
         }
       }
@@ -3123,14 +3223,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exhale"
+            "state" : "translated",
+            "value" : "Výdech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exhale"
+            "state" : "translated",
+            "value" : "Ausatmen"
           }
         },
         "en" : {
@@ -3141,20 +3241,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exhale"
+            "state" : "translated",
+            "value" : "Exhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exhale"
+            "state" : "translated",
+            "value" : "Expirer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exhale"
+            "state" : "translated",
+            "value" : "Výdych"
           }
         }
       }
@@ -3165,14 +3265,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Hold"
+            "state" : "translated",
+            "value" : "Zadržení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Hold"
+            "state" : "translated",
+            "value" : "Halten"
           }
         },
         "en" : {
@@ -3183,20 +3283,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Hold"
+            "state" : "translated",
+            "value" : "Sostener"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Hold"
+            "state" : "translated",
+            "value" : "Bloquer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Hold"
+            "state" : "translated",
+            "value" : "Zadržanie"
           }
         }
       }
@@ -3207,14 +3307,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Inhale"
+            "state" : "translated",
+            "value" : "Nádech"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Inhale"
+            "state" : "translated",
+            "value" : "Einatmen"
           }
         },
         "en" : {
@@ -3225,20 +3325,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Inhale"
+            "state" : "translated",
+            "value" : "Inhalar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Inhale"
+            "state" : "translated",
+            "value" : "Inspirer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Inhale"
+            "state" : "translated",
+            "value" : "Nádych"
           }
         }
       }
@@ -3249,14 +3349,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rest"
+            "state" : "translated",
+            "value" : "Odpočinek"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rest"
+            "state" : "translated",
+            "value" : "Ruhen"
           }
         },
         "en" : {
@@ -3267,20 +3367,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rest"
+            "state" : "translated",
+            "value" : "Descansar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rest"
+            "state" : "translated",
+            "value" : "Repos"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rest"
+            "state" : "translated",
+            "value" : "Oddych"
           }
         }
       }
@@ -3291,14 +3391,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Quick Start"
+            "state" : "translated",
+            "value" : "Rychlý start"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Quick Start"
+            "state" : "translated",
+            "value" : "Schnellstart"
           }
         },
         "en" : {
@@ -3309,20 +3409,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Quick Start"
+            "state" : "translated",
+            "value" : "Inicio rápido"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Quick Start"
+            "state" : "translated",
+            "value" : "Démarrage rapide"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Quick Start"
+            "state" : "translated",
+            "value" : "Rýchly štart"
           }
         }
       }
@@ -3333,14 +3433,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Přidat připomínku"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Erinnerung hinzufügen"
           }
         },
         "en" : {
@@ -3351,20 +3451,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Añadir recordatorio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Ajouter le rappel"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Add reminder"
+            "state" : "translated",
+            "value" : "Pridať pripomienku"
           }
         }
       }
@@ -3375,14 +3475,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Every day"
+            "state" : "translated",
+            "value" : "Každý den"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Every day"
+            "state" : "translated",
+            "value" : "Jeden Tag"
           }
         },
         "en" : {
@@ -3393,20 +3493,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Every day"
+            "state" : "translated",
+            "value" : "Todos los días"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Every day"
+            "state" : "translated",
+            "value" : "Tous les jours"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Every day"
+            "state" : "translated",
+            "value" : "Každý deň"
           }
         }
       }
@@ -3417,13 +3517,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@: %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@: %2$@"
           }
         },
@@ -3435,19 +3535,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@: %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$@"
+            "state" : "translated",
+            "value" : "%1$@ : %2$@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@: %2$@"
           }
         }
@@ -3459,14 +3559,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat: %@"
+            "state" : "translated",
+            "value" : "Opakování: %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat: %@"
+            "state" : "translated",
+            "value" : "Wiederholung: %@"
           }
         },
         "en" : {
@@ -3477,20 +3577,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat: %@"
+            "state" : "translated",
+            "value" : "Repetir: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat: %@"
+            "state" : "translated",
+            "value" : "Répétition : %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Repeat: %@"
+            "state" : "translated",
+            "value" : "Opakovanie: %@"
           }
         }
       }
@@ -3501,14 +3601,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekdays"
+            "state" : "translated",
+            "value" : "Pracovní dny"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekdays"
+            "state" : "translated",
+            "value" : "Werktage"
           }
         },
         "en" : {
@@ -3519,20 +3619,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekdays"
+            "state" : "translated",
+            "value" : "Entre semana"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekdays"
+            "state" : "translated",
+            "value" : "En semaine"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekdays"
+            "state" : "translated",
+            "value" : "Pracovné dni"
           }
         }
       }
@@ -3543,14 +3643,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekends"
+            "state" : "translated",
+            "value" : "Víkendy"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekends"
+            "state" : "translated",
+            "value" : "Wochenenden"
           }
         },
         "en" : {
@@ -3561,20 +3661,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekends"
+            "state" : "translated",
+            "value" : "Fines de semana"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekends"
+            "state" : "translated",
+            "value" : "Le week-end"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Weekends"
+            "state" : "translated",
+            "value" : "Víkendy"
           }
         }
       }
@@ -3585,14 +3685,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Smazat"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Löschen"
           }
         },
         "en" : {
@@ -3603,20 +3703,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Eliminar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Supprimer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete"
+            "state" : "translated",
+            "value" : "Odstrániť"
           }
         }
       }
@@ -3627,14 +3727,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Smazat připomínku, %1$@, %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Erinnerung löschen, %1$@, %2$@"
           }
         },
         "en" : {
@@ -3645,20 +3745,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Eliminar recordatorio, %1$@, %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Supprimer le rappel, %1$@, %2$@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Odstrániť pripomienku, %1$@, %2$@"
           }
         }
       }
@@ -3669,14 +3769,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
+            "state" : "translated",
+            "value" : "Přestane chodit nadobro. Vaše Záznamy zůstanou beze změny."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
+            "state" : "translated",
+            "value" : "Sie wird endgültig beendet. Dein Protokoll bleibt unverändert."
           }
         },
         "en" : {
@@ -3687,20 +3787,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
+            "state" : "translated",
+            "value" : "Se detiene para siempre. Tu Registro no cambia."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
+            "state" : "translated",
+            "value" : "Il s’arrête définitivement. Votre Journal ne change pas."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "It stops for good. Your Log stays as it is."
+            "state" : "translated",
+            "value" : "Prestane chodiť natrvalo. Vaše Záznamy zostanú bez zmeny."
           }
         }
       }
@@ -3711,14 +3811,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
+            "state" : "translated",
+            "value" : "Smazat připomínku v %@?"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
+            "state" : "translated",
+            "value" : "Erinnerung um %@ löschen?"
           }
         },
         "en" : {
@@ -3729,20 +3829,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
+            "state" : "translated",
+            "value" : "¿Eliminar el recordatorio (%@)?"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
+            "state" : "translated",
+            "value" : "Supprimer le rappel de %@ ?"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Delete the %@ reminder?"
+            "state" : "translated",
+            "value" : "Odstrániť pripomienku o %@?"
           }
         }
       }
@@ -3753,14 +3853,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Notifications are turned off for Breathnest, so reminders cannot arrive. Turn them on in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Oznámení pro Breathnest jsou vypnutá, takže připomínky nemohou chodit. Zapněte je v aplikaci Nastavení v iOS."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Notifications are turned off for Breathnest, so reminders cannot arrive. Turn them on in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Mitteilungen für Breathnest sind deaktiviert, daher kommen keine Erinnerungen an. Aktiviere sie in der iOS-App „Einstellungen“."
           }
         },
         "en" : {
@@ -3771,20 +3871,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Notifications are turned off for Breathnest, so reminders cannot arrive. Turn them on in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Las notificaciones de Breathnest están desactivadas, así que los recordatorios no pueden llegar. Actívalas en la app Ajustes de iOS."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Notifications are turned off for Breathnest, so reminders cannot arrive. Turn them on in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées pour Breathnest, les rappels ne peuvent donc pas arriver. Activez-les dans l’app Réglages d’iOS."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Notifications are turned off for Breathnest, so reminders cannot arrive. Turn them on in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Upozornenia pre Breathnest sú vypnuté, takže pripomienky nemôžu chodiť. Zapnite ich v aplikácii Nastavenia v iOS."
           }
         }
       }
@@ -3795,14 +3895,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Open Settings"
+            "state" : "translated",
+            "value" : "Otevřít Nastavení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Open Settings"
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
           }
         },
         "en" : {
@@ -3813,20 +3913,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Open Settings"
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Open Settings"
+            "state" : "translated",
+            "value" : "Ouvrir Réglages"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Open Settings"
+            "state" : "translated",
+            "value" : "Otvoriť Nastavenia"
           }
         }
       }
@@ -3837,14 +3937,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Upravit připomínku, %1$@, %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Erinnerung bearbeiten, %1$@, %2$@"
           }
         },
         "en" : {
@@ -3855,20 +3955,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Editar recordatorio, %1$@, %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Modifier le rappel, %1$@, %2$@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Edit reminder, %1$@, %2$@"
+            "state" : "translated",
+            "value" : "Upraviť pripomienku, %1$@, %2$@"
           }
         }
       }
@@ -3879,14 +3979,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise removed"
+            "state" : "translated",
+            "value" : "Cvičení odstraněno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise removed"
+            "state" : "translated",
+            "value" : "Übung entfernt"
           }
         },
         "en" : {
@@ -3897,20 +3997,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise removed"
+            "state" : "translated",
+            "value" : "Ejercicio eliminado"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise removed"
+            "state" : "translated",
+            "value" : "Exercice supprimé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercise removed"
+            "state" : "translated",
+            "value" : "Cvičenie odstránené"
           }
         }
       }
@@ -3921,14 +4021,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminders arrive as notifications. You can turn them off for Breathnest in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Připomínky chodí jako oznámení. Pro Breathnest je můžete vypnout v aplikaci Nastavení v iOS."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminders arrive as notifications. You can turn them off for Breathnest in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Erinnerungen kommen als Mitteilungen an. Du kannst sie für Breathnest in der iOS-App „Einstellungen“ deaktivieren."
           }
         },
         "en" : {
@@ -3939,20 +4039,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminders arrive as notifications. You can turn them off for Breathnest in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Los recordatorios llegan como notificaciones. Puedes desactivarlas para Breathnest en la app Ajustes de iOS."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminders arrive as notifications. You can turn them off for Breathnest in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Les rappels arrivent sous forme de notifications. Vous pouvez les désactiver pour Breathnest dans l’app Réglages d’iOS."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminders arrive as notifications. You can turn them off for Breathnest in the iOS Settings app."
+            "state" : "translated",
+            "value" : "Pripomienky chodia ako upozornenia. Pre Breathnest ich môžete vypnúť v aplikácii Nastavenia v iOS."
           }
         }
       }
@@ -3963,14 +4063,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A quiet nudge to take a few breaths at the times you choose."
+            "state" : "translated",
+            "value" : "Tichá pobídka, abyste se několikrát nadechli v čase, který si zvolíte."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A quiet nudge to take a few breaths at the times you choose."
+            "state" : "translated",
+            "value" : "Ein sanfter Anstoß, zu selbst gewählten Zeiten ein paar Atemzüge zu nehmen."
           }
         },
         "en" : {
@@ -3981,20 +4081,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A quiet nudge to take a few breaths at the times you choose."
+            "state" : "translated",
+            "value" : "Un suave aviso para respirar un poco a las horas que elijas."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A quiet nudge to take a few breaths at the times you choose."
+            "state" : "translated",
+            "value" : "Un petit rappel en douceur pour respirer un peu aux heures de votre choix."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A quiet nudge to take a few breaths at the times you choose."
+            "state" : "translated",
+            "value" : "Tiché pripomenutie, aby ste sa párkrát nadýchli v čase, ktorý si vyberiete."
           }
         }
       }
@@ -4005,14 +4105,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time to breathe"
+            "state" : "translated",
+            "value" : "Čas na dýchání"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time to breathe"
+            "state" : "translated",
+            "value" : "Zeit zum Atmen"
           }
         },
         "en" : {
@@ -4023,20 +4123,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time to breathe"
+            "state" : "translated",
+            "value" : "Hora de respirar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time to breathe"
+            "state" : "translated",
+            "value" : "C’est le moment de respirer"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Time to breathe"
+            "state" : "translated",
+            "value" : "Čas na dýchanie"
           }
         }
       }
@@ -4047,13 +4147,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         },
@@ -4065,19 +4165,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         }
@@ -4089,14 +4189,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Session complete"
+            "state" : "translated",
+            "value" : "Lekce dokončena"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Session complete"
+            "state" : "translated",
+            "value" : "Sitzung abgeschlossen"
           }
         },
         "en" : {
@@ -4107,20 +4207,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Session complete"
+            "state" : "translated",
+            "value" : "Sesión completada"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Session complete"
+            "state" : "translated",
+            "value" : "Séance terminée"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Session complete"
+            "state" : "translated",
+            "value" : "Lekcia dokončená"
           }
         }
       }
@@ -4131,14 +4231,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
         "en" : {
@@ -4149,20 +4249,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Listo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         }
       }
@@ -4173,14 +4273,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get ready"
+            "state" : "translated",
+            "value" : "Připravte se"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get ready"
+            "state" : "translated",
+            "value" : "Mach dich bereit"
           }
         },
         "en" : {
@@ -4191,20 +4291,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get ready"
+            "state" : "translated",
+            "value" : "Prepárate"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get ready"
+            "state" : "translated",
+            "value" : "Préparez-vous"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get ready"
+            "state" : "translated",
+            "value" : "Pripravte sa"
           }
         }
       }
@@ -4215,13 +4315,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pause"
+            "state" : "translated",
+            "value" : "Pauza"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Pause"
           }
         },
@@ -4233,20 +4333,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pause"
+            "state" : "translated",
+            "value" : "Pausa"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Pause"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pause"
+            "state" : "translated",
+            "value" : "Pauza"
           }
         }
       }
@@ -4257,14 +4357,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pozastaveno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pausiert"
           }
         },
         "en" : {
@@ -4275,20 +4375,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "En pausa"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "En pause"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Paused"
+            "state" : "translated",
+            "value" : "Pozastavené"
           }
         }
       }
@@ -4299,14 +4399,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "remaining"
+            "state" : "translated",
+            "value" : "zbývá"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "remaining"
+            "state" : "translated",
+            "value" : "verbleibend"
           }
         },
         "en" : {
@@ -4317,20 +4417,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "remaining"
+            "state" : "translated",
+            "value" : "restante"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "remaining"
+            "state" : "translated",
+            "value" : "restant"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "remaining"
+            "state" : "translated",
+            "value" : "zostáva"
           }
         }
       }
@@ -4341,14 +4441,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Resume"
+            "state" : "translated",
+            "value" : "Pokračovat"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Resume"
+            "state" : "translated",
+            "value" : "Fortsetzen"
           }
         },
         "en" : {
@@ -4359,20 +4459,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Resume"
+            "state" : "translated",
+            "value" : "Reanudar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Resume"
+            "state" : "translated",
+            "value" : "Reprendre"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Resume"
+            "state" : "translated",
+            "value" : "Pokračovať"
           }
         }
       }
@@ -4383,14 +4483,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Nastavení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Einstellungen"
           }
         },
         "en" : {
@@ -4401,20 +4501,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Réglages"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Nastavenia"
           }
         }
       }
@@ -4425,14 +4525,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stop"
+            "state" : "translated",
+            "value" : "Ukončit"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stop"
+            "state" : "translated",
+            "value" : "Beenden"
           }
         },
         "en" : {
@@ -4443,20 +4543,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stop"
+            "state" : "translated",
+            "value" : "Detener"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stop"
+            "state" : "translated",
+            "value" : "Arrêter"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stop"
+            "state" : "translated",
+            "value" : "Ukončiť"
           }
         }
       }
@@ -4467,38 +4567,206 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "state" : "translated",
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklus"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cykly"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklu"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklů"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "state" : "translated",
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Zyklus"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Zyklen"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Cycle"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Cycles"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "state" : "translated",
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ciclo"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg de ciclos"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ciclos"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "state" : "translated",
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cycle"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg de cycles"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cycles"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld Cycles · %3$@"
+            "state" : "translated",
+            "value" : "%1$@ · %#@cycles@ · %3$@"
+          },
+          "substitutions" : {
+            "cycles" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklus"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cykly"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklu"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cyklov"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4509,14 +4777,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Appearance"
+            "state" : "translated",
+            "value" : "Vzhled"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Appearance"
+            "state" : "translated",
+            "value" : "Erscheinungsbild"
           }
         },
         "en" : {
@@ -4527,20 +4795,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Appearance"
+            "state" : "translated",
+            "value" : "Apariencia"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Appearance"
+            "state" : "translated",
+            "value" : "Apparence"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Appearance"
+            "state" : "translated",
+            "value" : "Vzhľad"
           }
         }
       }
@@ -4551,13 +4819,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Aurora"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Aurora"
           }
         },
@@ -4569,19 +4837,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Aurora"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Aurora"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Aurora"
           }
         }
@@ -4593,14 +4861,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
         "en" : {
@@ -4611,20 +4879,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Listo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Done"
+            "state" : "translated",
+            "value" : "Hotovo"
           }
         }
       }
@@ -4635,14 +4903,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Health access"
+            "state" : "translated",
+            "value" : "Přístup ke Zdraví"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Health access"
+            "state" : "translated",
+            "value" : "Health-Zugriff"
           }
         },
         "en" : {
@@ -4653,20 +4921,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Health access"
+            "state" : "translated",
+            "value" : "Acceso a Salud"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Health access"
+            "state" : "translated",
+            "value" : "Accès à Santé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Health access"
+            "state" : "translated",
+            "value" : "Prístup k Zdraviu"
           }
         }
       }
@@ -4677,14 +4945,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allowed"
+            "state" : "translated",
+            "value" : "Povoleno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allowed"
+            "state" : "translated",
+            "value" : "Erlaubt"
           }
         },
         "en" : {
@@ -4695,20 +4963,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allowed"
+            "state" : "translated",
+            "value" : "Permitido"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allowed"
+            "state" : "translated",
+            "value" : "Autorisé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allowed"
+            "state" : "translated",
+            "value" : "Povolené"
           }
         }
       }
@@ -4719,14 +4987,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not allowed"
+            "state" : "translated",
+            "value" : "Nepovoleno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not allowed"
+            "state" : "translated",
+            "value" : "Nicht erlaubt"
           }
         },
         "en" : {
@@ -4737,20 +5005,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not allowed"
+            "state" : "translated",
+            "value" : "No permitido"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not allowed"
+            "state" : "translated",
+            "value" : "Non autorisé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not allowed"
+            "state" : "translated",
+            "value" : "Nepovolené"
           }
         }
       }
@@ -4761,14 +5029,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Asks for permission to write mindful minutes to Apple Health"
+            "state" : "translated",
+            "value" : "Požádá o povolení zapisovat do aplikace Zdraví minuty všímavosti"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Asks for permission to write mindful minutes to Apple Health"
+            "state" : "translated",
+            "value" : "Fragt nach der Erlaubnis, Achtsamkeitsminuten in Apple Health zu schreiben"
           }
         },
         "en" : {
@@ -4779,20 +5047,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Asks for permission to write mindful minutes to Apple Health"
+            "state" : "translated",
+            "value" : "Pide permiso para guardar minutos de atención plena en Salud"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Asks for permission to write mindful minutes to Apple Health"
+            "state" : "translated",
+            "value" : "Demande l’autorisation d’enregistrer des minutes de pleine conscience dans Santé"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Asks for permission to write mindful minutes to Apple Health"
+            "state" : "translated",
+            "value" : "Požiada o povolenie zapisovať do aplikácie Zdravie minúty všímavosti"
           }
         }
       }
@@ -4803,14 +5071,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "state" : "translated",
+            "value" : "Otevře aplikaci Nastavení v iOS"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "state" : "translated",
+            "value" : "Öffnet die iOS-App „Einstellungen“"
           }
         },
         "en" : {
@@ -4821,20 +5089,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "state" : "translated",
+            "value" : "Abre la app Ajustes de iOS"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "state" : "translated",
+            "value" : "Ouvre l’app Réglages d’iOS"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "state" : "translated",
+            "value" : "Otvorí aplikáciu Nastavenia v iOS"
           }
         }
       }
@@ -4845,14 +5113,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Apple Health is not available on this device"
+            "state" : "translated",
+            "value" : "Apple Zdraví není na tomto zařízení k dispozici"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Apple Health is not available on this device"
+            "state" : "translated",
+            "value" : "Apple Health ist auf diesem Gerät nicht verfügbar"
           }
         },
         "en" : {
@@ -4863,20 +5131,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Apple Health is not available on this device"
+            "state" : "translated",
+            "value" : "Apple Salud no está disponible en este dispositivo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Apple Health is not available on this device"
+            "state" : "translated",
+            "value" : "Apple Santé n’est pas disponible sur cet appareil"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Apple Health is not available on this device"
+            "state" : "translated",
+            "value" : "Apple Zdravie nie je na tomto zariadení k dispozícii"
           }
         }
       }
@@ -4887,14 +5155,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not set"
+            "state" : "translated",
+            "value" : "Nenastaveno"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not set"
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
           }
         },
         "en" : {
@@ -4905,20 +5173,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not set"
+            "state" : "translated",
+            "value" : "Sin definir"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not set"
+            "state" : "translated",
+            "value" : "Non défini"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Not set"
+            "state" : "translated",
+            "value" : "Nenastavené"
           }
         }
       }
@@ -4929,14 +5197,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Unavailable"
+            "state" : "translated",
+            "value" : "Nedostupné"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Unavailable"
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
           }
         },
         "en" : {
@@ -4947,20 +5215,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Unavailable"
+            "state" : "translated",
+            "value" : "No disponible"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Unavailable"
+            "state" : "translated",
+            "value" : "Indisponible"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Unavailable"
+            "state" : "translated",
+            "value" : "Nedostupné"
           }
         }
       }
@@ -4971,14 +5239,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share the app"
+            "state" : "translated",
+            "value" : "Sdílet aplikaci"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share the app"
+            "state" : "translated",
+            "value" : "App teilen"
           }
         },
         "en" : {
@@ -4989,20 +5257,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share the app"
+            "state" : "translated",
+            "value" : "Compartir la app"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share the app"
+            "state" : "translated",
+            "value" : "Partager l’app"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share the app"
+            "state" : "translated",
+            "value" : "Zdieľať aplikáciu"
           }
         }
       }
@@ -5013,14 +5281,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathnest: calm, guided breathing exercises. Take a few slow breaths."
+            "state" : "translated",
+            "value" : "Breathnest: klidná, vedená dechová cvičení. Párkrát se pomalu nadechněte."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathnest: calm, guided breathing exercises. Take a few slow breaths."
+            "state" : "translated",
+            "value" : "Breathnest: ruhige, geführte Atemübungen. Nimm ein paar langsame Atemzüge."
           }
         },
         "en" : {
@@ -5031,20 +5299,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathnest: calm, guided breathing exercises. Take a few slow breaths."
+            "state" : "translated",
+            "value" : "Breathnest: ejercicios de respiración guiados y tranquilos. Respira despacio unas cuantas veces."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathnest: calm, guided breathing exercises. Take a few slow breaths."
+            "state" : "translated",
+            "value" : "Breathnest : des exercices de respiration guidés, au calme. Prenez quelques respirations lentes."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Breathnest: calm, guided breathing exercises. Take a few slow breaths."
+            "state" : "translated",
+            "value" : "Breathnest: pokojné, vedené dychové cvičenia. Párkrát sa pomaly nadýchnite."
           }
         }
       }
@@ -5055,14 +5323,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Nastavení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Einstellungen"
           }
         },
         "en" : {
@@ -5073,20 +5341,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Réglages"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Settings"
+            "state" : "translated",
+            "value" : "Nastavenia"
           }
         }
       }
@@ -5097,13 +5365,13 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Version"
+            "state" : "translated",
+            "value" : "Verze"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Version"
           }
         },
@@ -5115,20 +5383,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Version"
+            "state" : "translated",
+            "value" : "Versión"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Version"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Version"
+            "state" : "translated",
+            "value" : "Verzia"
           }
         }
       }
@@ -5139,14 +5407,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Chime"
+            "state" : "translated",
+            "value" : "Zvonkohra"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Chime"
+            "state" : "translated",
+            "value" : "Glockenspiel"
           }
         },
         "en" : {
@@ -5157,20 +5425,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Chime"
+            "state" : "translated",
+            "value" : "Campanillas"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Chime"
+            "state" : "translated",
+            "value" : "Carillon"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Chime"
+            "state" : "translated",
+            "value" : "Zvonkohra"
           }
         }
       }
@@ -5181,14 +5449,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pulse"
+            "state" : "translated",
+            "value" : "Puls"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pulse"
+            "state" : "translated",
+            "value" : "Puls"
           }
         },
         "en" : {
@@ -5199,20 +5467,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pulse"
+            "state" : "translated",
+            "value" : "Pulso"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pulse"
+            "state" : "translated",
+            "value" : "Pulsation"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Pulse"
+            "state" : "translated",
+            "value" : "Pulz"
           }
         }
       }
@@ -5223,14 +5491,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Singing bowl"
+            "state" : "translated",
+            "value" : "Zpívající mísa"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Singing bowl"
+            "state" : "translated",
+            "value" : "Klangschale"
           }
         },
         "en" : {
@@ -5241,20 +5509,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Singing bowl"
+            "state" : "translated",
+            "value" : "Cuenco tibetano"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Singing bowl"
+            "state" : "translated",
+            "value" : "Bol chantant"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Singing bowl"
+            "state" : "translated",
+            "value" : "Spievajúca misa"
           }
         }
       }
@@ -5265,14 +5533,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Soft bell"
+            "state" : "translated",
+            "value" : "Jemný zvonek"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Soft bell"
+            "state" : "translated",
+            "value" : "Sanfte Glocke"
           }
         },
         "en" : {
@@ -5283,20 +5551,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Soft bell"
+            "state" : "translated",
+            "value" : "Campana suave"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Soft bell"
+            "state" : "translated",
+            "value" : "Cloche douce"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Soft bell"
+            "state" : "translated",
+            "value" : "Jemný zvonček"
           }
         }
       }
@@ -5307,14 +5575,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wood block"
+            "state" : "translated",
+            "value" : "Dřevěný blok"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wood block"
+            "state" : "translated",
+            "value" : "Holzblock"
           }
         },
         "en" : {
@@ -5325,20 +5593,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wood block"
+            "state" : "translated",
+            "value" : "Bloque de madera"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wood block"
+            "state" : "translated",
+            "value" : "Bloc de bois"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wood block"
+            "state" : "translated",
+            "value" : "Drevený blok"
           }
         }
       }
@@ -5349,38 +5617,206 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld min"
+            "state" : "translated",
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld min"
+            "state" : "translated",
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Min."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Min."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$lld min"
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld min"
+            "state" : "translated",
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld min"
+            "state" : "translated",
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld min"
+            "state" : "translated",
+            "value" : "%1$@, %#@minutes@"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg min"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -5391,14 +5827,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log"
+            "state" : "translated",
+            "value" : "Záznamy"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log"
+            "state" : "translated",
+            "value" : "Protokoll"
           }
         },
         "en" : {
@@ -5409,20 +5845,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log"
+            "state" : "translated",
+            "value" : "Registro"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log"
+            "state" : "translated",
+            "value" : "Journal"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log"
+            "state" : "translated",
+            "value" : "Záznamy"
           }
         }
       }
@@ -5433,14 +5869,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finished sessions appear here."
+            "state" : "translated",
+            "value" : "Zde se zobrazí dokončené lekce."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finished sessions appear here."
+            "state" : "translated",
+            "value" : "Abgeschlossene Sitzungen erscheinen hier."
           }
         },
         "en" : {
@@ -5451,20 +5887,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finished sessions appear here."
+            "state" : "translated",
+            "value" : "Aquí aparecen las sesiones completadas."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finished sessions appear here."
+            "state" : "translated",
+            "value" : "Les séances terminées apparaissent ici."
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Finished sessions appear here."
+            "state" : "translated",
+            "value" : "Tu sa zobrazia dokončené lekcie."
           }
         }
       }
@@ -5475,14 +5911,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Today, %@"
+            "state" : "translated",
+            "value" : "Dnes, %@"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Today, %@"
+            "state" : "translated",
+            "value" : "Heute, %@"
           }
         },
         "en" : {
@@ -5493,20 +5929,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Today, %@"
+            "state" : "translated",
+            "value" : "Hoy, %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Today, %@"
+            "state" : "translated",
+            "value" : "Aujourd’hui, %@"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Today, %@"
+            "state" : "translated",
+            "value" : "Dnes, %@"
           }
         }
       }
@@ -5517,14 +5953,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Section"
+            "state" : "translated",
+            "value" : "Sekce"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Section"
+            "state" : "translated",
+            "value" : "Bereich"
           }
         },
         "en" : {
@@ -5535,20 +5971,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Section"
+            "state" : "translated",
+            "value" : "Sección"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Section"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Section"
+            "state" : "translated",
+            "value" : "Sekcia"
           }
         }
       }
@@ -5559,14 +5995,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminder"
+            "state" : "translated",
+            "value" : "Připomínka"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminder"
+            "state" : "translated",
+            "value" : "Erinnerung"
           }
         },
         "en" : {
@@ -5577,20 +6013,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminder"
+            "state" : "translated",
+            "value" : "Recordatorio"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminder"
+            "state" : "translated",
+            "value" : "Rappel"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Reminder"
+            "state" : "translated",
+            "value" : "Pripomienka"
           }
         }
       }
@@ -5601,14 +6037,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistiky"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistik"
           }
         },
         "en" : {
@@ -5619,20 +6055,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Estadísticas"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistiques"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Štatistiky"
           }
         }
       }
@@ -5643,14 +6079,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "This week"
+            "state" : "translated",
+            "value" : "Tento týden"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "This week"
+            "state" : "translated",
+            "value" : "Diese Woche"
           }
         },
         "en" : {
@@ -5661,20 +6097,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "This week"
+            "state" : "translated",
+            "value" : "Esta semana"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "This week"
+            "state" : "translated",
+            "value" : "Cette semaine"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "This week"
+            "state" : "translated",
+            "value" : "Tento týždeň"
           }
         }
       }
@@ -5685,14 +6121,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Cvičení"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Übungen"
           }
         },
         "en" : {
@@ -5703,20 +6139,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Ejercicios"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Exercices"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Exercises"
+            "state" : "translated",
+            "value" : "Cvičenia"
           }
         }
       }
@@ -5727,14 +6163,14 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistiky"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistik"
           }
         },
         "en" : {
@@ -5745,20 +6181,20 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Estadísticas"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Statistiques"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Stats"
+            "state" : "translated",
+            "value" : "Štatistiky"
           }
         }
       }

@@ -1,0 +1,48 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "Shown in the system permission dialog when Breathnest asks to write to Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest saves your completed breathing sessions to Apple Health as mindful minutes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest ukládá vaše dokončené dechové lekce do aplikace Zdraví jako minuty všímavosti."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest ukladá vaše dokončené dychové lekcie do aplikácie Zdravie ako minúty všímavosti."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest sichert deine abgeschlossenen Atemsitzungen als Achtsamkeitsminuten in Apple Health."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest enregistre vos séances de respiration terminées dans Santé sous forme de minutes de pleine conscience."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathnest guarda tus sesiones de respiración completadas en Salud como minutos de atención plena."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
