@@ -12,17 +12,22 @@ struct SessionLiveActivity: Widget {
             LockScreenView(attributes: context.attributes, state: context.state, isStale: context.isStale)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                .activityBackgroundTint(Color(.bg))
+                // The app's dark blue in both appearances, so the card stands out from a black Lock Screen.
+                // An opaque fill of its own over the system's glass. Where iOS drops it (dimmed display), the glass
+                // stays: there is no switch for it.
+                .background(Color(.pop))
+                .environment(\.colorScheme, .dark)
+                .activityBackgroundTint(Color(.pop))
                 .activitySystemActionForegroundColor(Color(.fg))
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                    SessionRing(state: context.state, isStale: context.isStale)
                         .frame(width: 56, height: 56)
                 }
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 0) {
-                        PhaseText(state: context.state, isStale: context.isStale).font(.headline)
+                        Text(verbatim: context.attributes.exerciseName).font(.headline).lineLimit(1)
                         TimeLeft(state: context.state, isStale: context.isStale).font(.title3.weight(.semibold))
                     }
                 }
@@ -33,12 +38,12 @@ struct SessionLiveActivity: Widget {
                     }
                 }
             } compactLeading: {
-                PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                SessionRing(state: context.state, isStale: context.isStale)
                     .frame(width: 22, height: 22)
             } compactTrailing: {
                 TimeLeft(state: context.state, isStale: context.isStale).frame(width: 52)
             } minimal: {
-                PhaseRing(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                SessionRing(state: context.state, isStale: context.isStale)
                     .frame(width: 22, height: 22)
             }
             .keylineTint(Color(.ring))
@@ -54,14 +59,19 @@ private struct LockScreenView: View {
     /// The Lock Screen gives an activity about 160 points of height, so everything here is compact.
     var body: some View {
         VStack(spacing: 10) {
-            // Phase, time left and Exercise in one row. VoiceOver reads them as one line; the buttons stay apart.
+            // The Exercise on the left, the time left on the right. VoiceOver reads them as one line; the buttons stay
+            // apart.
             HStack(alignment: .center, spacing: 12) {
-                PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold))
-                TimeLeft(state: state, isStale: isStale)
-                    .font(.title2.weight(.semibold))
-                    .frame(maxWidth: .infinity, alignment: .center)
                 Text(verbatim: attributes.exerciseName)
-                    .font(.footnote).foregroundStyle(Color(.fg2)).lineLimit(1)
+                    .font(.title3.weight(.semibold)).lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                // A timer text asks for no steady width and was cut off, so a hidden widest time holds its place.
+                Text(verbatim: "00:00")
+                    .hidden()
+                    .overlay(alignment: .trailing) { TimeLeft(state: state, isStale: isStale) }
+                    .font(.title.weight(.semibold))
+                    .monospacedDigit()
+                    .fixedSize()
             }
             .accessibilityElement(children: .combine)
             Bar(state: state, isStale: isStale)
@@ -71,85 +81,72 @@ private struct LockScreenView: View {
     }
 }
 
-/// The ring of the Session screen: one arc per Phase of the Pattern, lit up to the Phase the Session is in. The
-/// system cannot move it between two updates, so it steps at each Phase change (ADR 0004). Without a Phase
-/// (the Lead-in, or the app is suspended) it is drawn unlit.
-private struct PhaseRing: View {
-    let attributes: SessionActivityAttributes
+/// The progress of the whole Session as a ring, for the Dynamic Island.
+private struct SessionRing: View {
     let state: SessionActivityState
     let isStale: Bool
 
     var body: some View {
-        if let ring = attributes.ring {
-            ProgressRingView(
-                ring: ring,
-                fills: isStale
-                    ? ring.fills(phaseIndex: ring.arcs.count, fractionOfPhase: 1)
-                    : ring.fills(phaseIndex: state.phaseIndex, fractionOfPhase: state.fractionOfPhase)
-            )
-        }
+        Bar(state: state, isStale: isStale).progressViewStyle(.circular)
     }
 }
 
-/// Pause or Resume, and Finish. Both run in the app (`LiveActivityIntent`). Nothing to press once the time is up.
+/// Pause or Resume, and Finish; Start again and Done once the time is up. All run in the app (`LiveActivityIntent`).
+/// Solid
+/// fills: the system's tinted style is see-through and was barely visible.
 private struct Buttons: View {
     let state: SessionActivityState
     let isStale: Bool
 
     var body: some View {
-        if !isStale {
-            HStack(spacing: 8) {
+        HStack(spacing: 8) {
+            if isStale || state.isCompleted {
+                Button(intent: StartSessionAgainIntent()) {
+                    FilledLabel(key: "activity.startAgain", fill: Color(.ring))
+                }
+                Button(intent: DoneSessionIntent()) {
+                    FilledLabel(key: "session.done", fill: Color(.fg), fillsWidth: false)
+                }
+            } else {
                 Button(intent: PauseResumeSessionIntent()) {
-                    Text(state.isPaused ? "session.resume" : "session.pause")
-                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 28)
+                    FilledLabel(key: state.isPaused ? "session.resume" : "session.pause", fill: Color(.ring))
                 }
-                .tint(Color(.ring))
                 Button(intent: FinishSessionIntent()) {
-                    Text("activity.finish")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 28)
+                    FilledLabel(key: "activity.finish", fill: Color(.fg))
                 }
-                .tint(Color(.fg2))
             }
         }
+        .buttonStyle(.plain)
     }
 }
 
-/// The Phase, or what the Session is doing when the Phase is not known: Lead-in, paused, running, done.
-private struct PhaseText: View {
-    let state: SessionActivityState
-    let isStale: Bool
+private struct FilledLabel: View {
+    let key: LocalizedStringKey
+    let fill: Color
+    var fillsWidth = true
 
     var body: some View {
         Text(key)
-    }
-
-    private var key: LocalizedStringKey {
-        if isStale { return "activity.done" }
-        if state.isPaused { return "activity.paused" }
-        if state.isLeadIn { return "session.leadIn.title" }
-        switch state.phase {
-        case .inhale: return "phase.inhale"
-        case .hold: return "phase.hold"
-        case .exhale: return "phase.exhale"
-        case .rest: return "phase.rest"
-        case nil: return "activity.running"
-        }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color(.bg))
+            .padding(.horizontal, 20)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 36)
+            .background(Capsule().fill(fill))
+            .contentShape(Capsule())
     }
 }
 
-/// The time left, in full as `4:32`: counted down by the system while running, fixed while paused or in the
-/// Lead-in. The range runs from the start of the Session to its end, never from "now", so the system always has
-/// a whole interval to draw and shows no placeholder dashes.
+/// The time left, in full as `4:32`: counted down by the system while running, so it needs no update from the app,
+/// and fixed while paused. A dimmed Always-On display shows its seconds as `--`.
 private struct TimeLeft: View {
     let state: SessionActivityState
     let isStale: Bool
 
     var body: some View {
         Group {
-            if isStale {
+            if isStale || state.isCompleted {
                 Text(verbatim: format(0))
-            } else if state.isPaused || state.isLeadIn {
+            } else if state.isPaused {
                 Text(verbatim: format(state.timeLeft))
             } else {
                 Text(timerInterval: state.startsAt ... state.endsAt, countsDown: true, showsHours: false)
@@ -158,7 +155,7 @@ private struct TimeLeft: View {
         .monospacedDigit()
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .multilineTextAlignment(.leading)
+        .multilineTextAlignment(.trailing)
     }
 
     private func format(_ seconds: TimeInterval) -> String {
@@ -174,9 +171,9 @@ private struct Bar: View {
 
     var body: some View {
         Group {
-            if isStale {
+            if isStale || state.isCompleted {
                 ProgressView(value: 1)
-            } else if state.isPaused || state.isLeadIn {
+            } else if state.isPaused {
                 ProgressView(value: state.total > 0 ? 1 - state.timeLeft / state.total : 0)
             } else {
                 ProgressView(timerInterval: state.startsAt ... state.endsAt, countsDown: false) {

@@ -14,20 +14,16 @@ import Testing
     @Test func runningEndsWhenTheSessionEnds() throws {
         var engine = engine()
         _ = engine.advance(to: origin.advanced(by: .seconds(3 + 10)))
-        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall)
         #expect(state.isPaused == false)
-        #expect(state.phase == .exhale)
-        #expect(state.phaseIndex == 2)
         #expect(state.endsAt == wall.addingTimeInterval(54))
         #expect(state.startsAt == wall.addingTimeInterval(-10))
         #expect(state.timeLeft == 54)
     }
 
-    @Test func theLeadInHasNoPhaseAndTheSessionEndsAfterIt() {
+    @Test func theSessionEndsAfterTheLeadIn() {
         let engine = engine()
-        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
-        #expect(state.phase == nil)
-        #expect(state.isLeadIn)
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall)
         #expect(state.endsAt == wall.addingTimeInterval(3 + 64))
     }
 
@@ -35,25 +31,23 @@ import Testing
         var engine = engine()
         _ = engine.advance(to: origin.advanced(by: .seconds(3 + 10)))
         _ = engine.pause(at: origin.advanced(by: .seconds(3 + 10)))
-        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall)
         #expect(state.isPaused)
         #expect(state.timeLeft == 54)
-        #expect(state.phase == .exhale)
     }
 
-    @Test func aHiddenPhaseIsLeftOut() {
+    @Test func aCompletedSessionSaysSo() {
         var engine = engine()
-        _ = engine.advance(to: origin.advanced(by: .seconds(3 + 10)))
-        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: false)
-        #expect(state.phase == nil)
-        #expect(state.phaseIndex == nil)
-        #expect(state.isLeadIn == false)
+        _ = engine.advance(to: origin.advanced(by: .seconds(3 + 100)))
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall)
+        #expect(state.isCompleted)
+        #expect(state.timeLeft == 0)
     }
 
     @Test func itSurvivesAnEncodeAndDecode() throws {
         var engine = engine()
         _ = engine.advance(to: origin.advanced(by: .seconds(3 + 5)))
-        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall)
         let decoded = try JSONDecoder().decode(SessionActivityState.self, from: JSONEncoder().encode(state))
         #expect(decoded == state)
     }
