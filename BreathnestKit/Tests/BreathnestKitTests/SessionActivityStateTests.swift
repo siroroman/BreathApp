@@ -50,6 +50,22 @@ import Testing
         #expect(state.isLeadIn == false)
     }
 
+    @Test func aCompletedSessionSaysSo() {
+        var engine = engine()
+        _ = engine.advance(to: origin.advanced(by: .seconds(3 + 100)))
+        let state = SessionActivityState(snapshot: engine.snapshot, total: .seconds(64), now: wall, showsPhase: true)
+        #expect(state.isCompleted)
+        #expect(state.timeLeft == 0)
+    }
+
+    @Test func aLeadInTheAppCannotFollowIsLeftToTheCountdown() {
+        let state = SessionActivityState(
+            snapshot: engine().snapshot, total: .seconds(64), now: wall, showsPhase: false
+        )
+        #expect(state.isLeadIn == false)
+        #expect(state.isCompleted == false)
+    }
+
     @Test func itSurvivesAnEncodeAndDecode() throws {
         var engine = engine()
         _ = engine.advance(to: origin.advanced(by: .seconds(3 + 5)))

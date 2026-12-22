@@ -12,6 +12,8 @@ public struct SessionActivityState: Codable, Hashable, Sendable {
     public let fractionOfPhase: Double
     public let isLeadIn: Bool
     public let isPaused: Bool
+    /// The Session ran to its end: the activity stays and offers to start it again.
+    public let isCompleted: Bool
     /// When the breathing part starts, or would have started: the start of the progress interval.
     public let startsAt: Date
     /// When the Session ends, if it runs on from `now`.
@@ -27,8 +29,9 @@ public struct SessionActivityState: Codable, Hashable, Sendable {
         let leadIn = snapshot.leadInLeft.seconds
         self.total = total.seconds
         timeLeft = left
-        isLeadIn = snapshot.phase == nil && leadIn > 0
+        isLeadIn = showsPhase && snapshot.phase == nil && leadIn > 0
         isPaused = snapshot.state == .paused
+        isCompleted = snapshot.state == .completed
         phase = showsPhase ? snapshot.phase?.kind : nil
         phaseIndex = showsPhase ? snapshot.phaseIndex : nil
         fractionOfPhase = showsPhase ? snapshot.fractionOfPhase : 0
