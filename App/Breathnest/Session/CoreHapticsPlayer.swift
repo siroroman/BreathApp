@@ -1,3 +1,4 @@
+import AudioToolbox
 import BreathnestKit
 import CoreHaptics
 import os
@@ -105,15 +106,18 @@ final class CoreHapticsPlayer: HapticPlayer {
 
     private let supportsHaptics: Bool
     private let makeEngine: EngineFactory
+    private let vibrate: @MainActor () -> Void
     private var engine: (any HapticEngineDriving)?
     private let log = Logger(subsystem: "com.siroroman.breathnest", category: "haptics")
 
     init(
         supportsHaptics: Bool = CHHapticEngine.capabilitiesForHardware().supportsHaptics,
-        makeEngine: @escaping EngineFactory = { try SystemHapticEngine(onReset: $0) }
+        makeEngine: @escaping EngineFactory = { try SystemHapticEngine(onReset: $0) },
+        vibrate: @escaping @MainActor () -> Void = { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) }
     ) {
         self.supportsHaptics = supportsHaptics
         self.makeEngine = makeEngine
+        self.vibrate = vibrate
     }
 
     func play(_ events: [HapticEvent]) {
@@ -126,6 +130,11 @@ final class CoreHapticsPlayer: HapticPlayer {
         } catch {
             log.error("Could not play a haptic: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    func pulse() {
+        guard supportsHaptics else { return }
+        vibrate()
     }
 
     func stop() {

@@ -47,7 +47,7 @@ final class LiveActivityController: SessionActivity {
     }
 
     private static func content(_ state: SessionActivityState) -> ActivityContent<SessionActivityState> {
-        // While paused nothing counts down, so the activity does not go stale.
-        ActivityContent(state: state, staleDate: state.isPaused ? nil : state.endsAt)
+        // While paused or completed nothing counts down, so the activity does not go stale.
+        ActivityContent(state: state, staleDate: state.isPaused || state.isCompleted ? nil : state.endsAt)
     }
 }

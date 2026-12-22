@@ -12,6 +12,11 @@ struct SessionLiveActivity: Widget {
             LockScreenView(attributes: context.attributes, state: context.state, isStale: context.isStale)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
+                // The system draws no edge of its own and a black card is lost on a black Lock Screen.
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(Color.white, lineWidth: 2)
+                )
                 .activityBackgroundTint(Color(.bg))
                 .activitySystemActionForegroundColor(Color(.fg))
         } dynamicIsland: { context in
@@ -56,9 +61,14 @@ private struct LockScreenView: View {
         VStack(spacing: 10) {
             // Phase, time left and Exercise in one row. VoiceOver reads them as one line; the buttons stay apart.
             HStack(alignment: .center, spacing: 12) {
-                PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold))
-                TimeLeft(state: state, isStale: isStale)
+                PhaseText(state: state, isStale: isStale).font(.title3.weight(.semibold)).lineLimit(1)
+                // A timer text asks for no steady width and was cut off, so a hidden widest time holds its place.
+                Text(verbatim: "00:00")
+                    .hidden()
+                    .overlay(alignment: .leading) { TimeLeft(state: state, isStale: isStale) }
                     .font(.title2.weight(.semibold))
+                    .monospacedDigit()
+                    .fixedSize()
                     .frame(maxWidth: .infinity, alignment: .center)
                 Text(verbatim: attributes.exerciseName)
                     .font(.footnote).foregroundStyle(Color(.fg2)).lineLimit(1)
@@ -83,7 +93,7 @@ private struct PhaseRing: View {
         if let ring = attributes.ring {
             ProgressRingView(
                 ring: ring,
-                fills: isStale
+                fills: isStale || state.isCompleted
                     ? ring.fills(phaseIndex: ring.arcs.count, fractionOfPhase: 1)
                     : ring.fills(phaseIndex: state.phaseIndex, fractionOfPhase: state.fractionOfPhase)
             )
@@ -91,27 +101,42 @@ private struct PhaseRing: View {
     }
 }
 
-/// Pause or Resume, and Finish. Both run in the app (`LiveActivityIntent`). Nothing to press once the time is up.
+/// Pause or Resume, and Finish; Start again once the time is up. All run in the app (`LiveActivityIntent`). Solid
+/// fills: the system's tinted style is see-through and was barely visible.
 private struct Buttons: View {
     let state: SessionActivityState
     let isStale: Bool
 
     var body: some View {
-        if !isStale {
-            HStack(spacing: 8) {
+        HStack(spacing: 8) {
+            if isStale || state.isCompleted {
+                Button(intent: StartSessionAgainIntent()) {
+                    FilledLabel(key: "activity.startAgain", fill: Color(.ring))
+                }
+            } else {
                 Button(intent: PauseResumeSessionIntent()) {
-                    Text(state.isPaused ? "session.resume" : "session.pause")
-                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 28)
+                    FilledLabel(key: state.isPaused ? "session.resume" : "session.pause", fill: Color(.ring))
                 }
-                .tint(Color(.ring))
                 Button(intent: FinishSessionIntent()) {
-                    Text("activity.finish")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 28)
+                    FilledLabel(key: "activity.finish", fill: Color(.fg))
                 }
-                .tint(Color(.fg2))
             }
         }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct FilledLabel: View {
+    let key: LocalizedStringKey
+    let fill: Color
+
+    var body: some View {
+        Text(key)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color(.bg))
+            .frame(maxWidth: .infinity, minHeight: 36)
+            .background(Capsule().fill(fill))
+            .contentShape(Capsule())
     }
 }
 
@@ -125,7 +150,7 @@ private struct PhaseText: View {
     }
 
     private var key: LocalizedStringKey {
-        if isStale { return "activity.done" }
+        if isStale || state.isCompleted { return "activity.done" }
         if state.isPaused { return "activity.paused" }
         if state.isLeadIn { return "session.leadIn.title" }
         switch state.phase {
@@ -147,7 +172,7 @@ private struct TimeLeft: View {
 
     var body: some View {
         Group {
-            if isStale {
+            if isStale || state.isCompleted {
                 Text(verbatim: format(0))
             } else if state.isPaused || state.isLeadIn {
                 Text(verbatim: format(state.timeLeft))
@@ -174,7 +199,7 @@ private struct Bar: View {
 
     var body: some View {
         Group {
-            if isStale {
+            if isStale || state.isCompleted {
                 ProgressView(value: 1)
             } else if state.isPaused || state.isLeadIn {
                 ProgressView(value: state.total > 0 ? 1 - state.timeLeft / state.total : 0)

@@ -32,6 +32,8 @@ final class SessionViewModel {
     @ObservationIgnored private let speed: Double
     @ObservationIgnored private let origin: ContinuousClock.Instant
     @ObservationIgnored private var task: Task<Void, Never>?
+    /// Kept so that Start again can run the Session once more.
+    @ObservationIgnored private var ticker: (any Ticker)?
     /// Called once, when the Session completes, with its exact length. A stopped Session never calls it (#58).
     @ObservationIgnored private let onCompleted: (@MainActor (Duration) -> Void)?
     @ObservationIgnored private var hasReportedCompletion = false
@@ -122,18 +124,23 @@ final class SessionViewModel {
     func begin() {
         screenAwake.setAwake(true)
         startActivity()
-        // The Pause and Finish buttons of the Live Activity (ADR 0004).
+        // The buttons of the Live Activity (ADR 0004).
         SessionRemote.handler = { [weak self] command in
             guard let self else { return }
             switch command {
             case .pauseOrResume: isPaused ? resume(now: .now) : pause(now: .now)
             case .finish: stop(now: .now)
+            case .startAgain:
+                // A suspended app may not yet know that the time ran out.
+                catchUp(now: .now)
+                restart(now: .now)
             }
         }
     }
 
     /// Reads the ticker until the Session ends or the task is cancelled.
     func run(ticker: any Ticker) {
+        self.ticker = ticker
         task?.cancel()
         task = Task { [weak self] in
             for await instant in ticker.ticks() {
@@ -185,8 +192,7 @@ final class SessionViewModel {
         isSceneActive = isActive
         if isActive {
             sounds.stopKeepAlive()
-            handle(engine.advance(to: fed(now)), plays: false)
-            refresh()
+            catchUp(now: now)
         } else {
             if isAudioOn { sounds.startKeepAlive() }
             pushActivity()
@@ -198,9 +204,34 @@ final class SessionViewModel {
         refresh()
     }
 
-    /// Releases the screen and the ticker and silences everything, for when the cover goes away by any path.
+    /// Releases the screen and the ticker, silences everything and ends the Live Activity, for when the cover goes
+    /// away by any path.
     func end() {
         release(saying: nil)
+        endActivity()
+    }
+
+    /// Runs a completed Session again, the same Exercise for the same length, on the same Live Activity.
+    func restart(now: ContinuousClock.Instant) {
+        guard stage == .completed else { return }
+        sounds.stop()
+        engine = SessionEngine(exercise: exercise, requested: requested, startingAt: fed(now))
+        snapshot = engine.snapshot
+        phasesStarted = 0
+        hasReportedCompletion = false
+        healthWrite = nil
+        isClosingPhraseDue = false
+        hasEnded = false
+        screenAwake.setAwake(true)
+        if !isSceneActive, isAudioOn { sounds.startKeepAlive() }
+        pushActivity()
+        if let ticker { run(ticker: ticker) }
+    }
+
+    /// Takes the engine to `now` with no haptic, sound or voice for what the time crossed.
+    private func catchUp(now: ContinuousClock.Instant) {
+        handle(engine.advance(to: fed(now)), plays: false)
+        refresh()
     }
 
     /// Releases the screen and the ticker. With a `phrase` the voice says it to its end, else everything is silenced.
@@ -209,11 +240,6 @@ final class SessionViewModel {
         task = nil
         interruptionTask?.cancel()
         interruptionTask = nil
-        SessionRemote.handler = nil
-        if isActivityStarted {
-            isActivityStarted = false
-            activity?.end()
-        }
         haptics.stop()
         if let phrase {
             sounds.finish(with: phrase)
@@ -221,6 +247,14 @@ final class SessionViewModel {
             sounds.stop()
         }
         screenAwake.setAwake(false)
+    }
+
+    private func endActivity() {
+        SessionRemote.handler = nil
+        if isActivityStarted {
+            isActivityStarted = false
+            activity?.end()
+        }
     }
 
     /// A completed Session, and only that (Stop means stop), goes to Apple Health once, when access is allowed.
@@ -243,9 +277,8 @@ final class SessionViewModel {
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
-        // Core Haptics has no background mode of its own. While the audio session is held open (Sound or Voice on)
-        // the app runs and the engine may keep playing, so the haptic is asked for; with both off the app is
-        // suspended (ADR 0004).
+        // Core Haptics is silent off screen. While the audio session is held open (Sound or Voice on) the app runs
+        // and vibrates at each Phase start instead; with both off the app is suspended (ADR 0004).
         let canPlayHaptics = isSceneActive || isAudioOn
         let isHapticsPlaying = isPlaying && canPlayHaptics && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
@@ -257,7 +290,12 @@ final class SessionViewModel {
             phasesStarted += 1
             guard isPlaying else { continue }
             if isHapticsPlaying {
-                haptics.play(pattern.hapticEvents(for: transition, phaseIndex: phaseIndex).map { $0.sped(by: speed) })
+                if isSceneActive {
+                    haptics.play(pattern.hapticEvents(for: transition, phaseIndex: phaseIndex)
+                        .map { $0.sped(by: speed) })
+                } else {
+                    haptics.pulse()
+                }
             }
             let events = pattern.soundEvents(for: transition, phaseIndex: phaseIndex)
             if !events.isEmpty { soundEvents = events.map { $0.sped(by: speed) } }
@@ -292,7 +330,7 @@ final class SessionViewModel {
     }
 
     private func pushActivity() {
-        guard isActivityStarted, stage != .completed, stage != .stopped else { return }
+        guard isActivityStarted, stage != .stopped else { return }
         let key = activityKey()
         guard key != lastActivityKey else { return }
         lastActivityKey = key
@@ -311,6 +349,8 @@ final class SessionViewModel {
             hasEnded = true
             release(saying: isClosingPhraseDue ? .complete : nil)
         }
+        // A completed Session keeps its Live Activity, which offers Start again, until Done.
+        if stage == .stopped { endActivity() }
     }
 }
 

@@ -30,21 +30,23 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 ### Sound off: no background execution, the Live Activity carries the Session
 
 - No audio, so no reason for the mode and no keep-alive. The app is suspended soon after it leaves the screen. This is not a bug: the Session position is a pure function of the time since its anchor (research note, section 5), so returning shows the right Phase and the end of a Session that ran out while away.
-- The Live Activity shows the Exercise name, the time left and a progress bar with `Text(timerInterval:)` and `ProgressView(timerInterval:)`, which the system draws without the app. It cannot change the Phase label without code, so when the scene leaves `.active` with Sound off the app pushes one last update **without the Phase** and the activity says only that the Session is running. Its `staleDate` is the end of the Session, and a stale activity reads "Done".
+- The Live Activity shows the Exercise name, the time left and a progress bar with `Text(timerInterval:)` and `ProgressView(timerInterval:)`, which the system draws without the app. It cannot change the Phase label without code, so when the scene leaves `.active` with Sound off the app pushes one last update **without the Phase** and the activity says only that the Session is running. Its `staleDate` is the end of the Session, and a stale activity reads "Done" and offers Start again.
 - Nothing ends or announces the Session while the app is suspended. A local notification at the end is a possible follow-up and is not built here.
 - A call is not detected without an audio session (nothing to interrupt), so with Sound off a call does not pause the Session. With Sound on, the interruption notification pauses it.
 
-### Haptics in the background: played while the app runs, to be confirmed on a device
+### Haptics in the background: one vibration at each Phase start
 
-Core Haptics has no background mode and the research note (section 4) says the engine stops when the app is suspended. While Sound is on the app is not suspended (audio mode, above), so `SessionViewModel` keeps asking for each Phase's haptic and `CoreHapticsPlayer` starts the engine on every `play`. Whether the system lets the engine run for an app in the background on the audio mode is **not documented and not tested**: it needs a physical iPhone (Device QA #36). If it does not, the haptic is silently lost and the Session sound carries the Phase. With Sound off the app is suspended, so no haptic plays; nothing substitutes for it. `UIFeedbackGenerator` does not run in the background either. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value.
+Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone Core Haptics stopped as soon as the app left the screen. While the scene is not `.active` and Sound or Voice is on, a Phase start asks for one plain system vibration (`HapticPlayer.pulse()`, `kSystemSoundID_Vibrate`) instead of the Haptic plan, so the shape of the Phase (ramps, hold ticks) is lost until the app is back. That the vibration is felt from the background is **not documented** and needs a physical iPhone (Device QA #36). With Sound and Voice off the app is suspended, so nothing plays. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value and covers both.
 
 ### Pause, interruptions and the end
 
 - Lock, Home and the app switcher **no longer pause**. `scenePhase != .active` only starts the keep-alive and the one last Live Activity update.
 - A phone call or another audio interruption pauses the Session (`SoundPlayer.interruptions()`), and the Live Activity shows it as paused. Nothing resumes it by itself, as before.
-- The Live Activity ends at Done or Stop. ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
+- The Live Activity ends at Stop, or at Done. A Session that completes keeps it, with a **Start again** button that runs the same Session on the same activity (#255). ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
 - The idle timer is cleared when the Session ends, as before.
-- The Live Activity has Pause (Resume) and Finish buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming while the scene is away starts the keep-alive again.
+- The Live Activity has Pause (Resume), Finish and Start again buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming or starting again while the scene is away starts the keep-alive again.
+- The buttons are also `AudioPlaybackIntent`s with `authenticationPolicy` `.alwaysAllowed`, so that they work on a locked phone. Whether iOS then still asks to unlock needs a physical iPhone (#255).
+- **Limit.** Start again needs the Session still in memory. If the system has ended the app meanwhile, the press launches it, the launch ends the leftover activity and no Session starts.
 
 ## Consequences
 

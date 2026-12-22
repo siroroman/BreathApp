@@ -17,8 +17,13 @@ private final class FakeScreenAwake: ScreenAwake {
 private final class RecordingHaptics: HapticPlayer {
     private(set) var played: [[HapticEvent]] = []
     private(set) var stopCount = 0
+    private(set) var pulseCount = 0
     func play(_ events: [HapticEvent]) {
         played.append(events)
+    }
+
+    func pulse() {
+        pulseCount += 1
     }
 
     func stop() {
@@ -472,12 +477,13 @@ private final class RecordingActivity: SessionActivity {
         #expect(haptics.stopCount == 1)
     }
 
-    @Test func aPhaseThatStartsInTheBackgroundPlaysItsHapticWhileSoundKeepsTheAppRunning() {
+    @Test func aPhaseThatStartsInTheBackgroundVibratesOnceWhileSoundKeepsTheAppRunning() {
         let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
         viewModel.tick(now: at(3))
         viewModel.sceneChanged(isActive: false, now: at(4))
         viewModel.tick(now: at(3 + 4))
-        #expect(haptics.played == [plan(0), plan(1)])
+        #expect(haptics.played == [plan(0)])
+        #expect(haptics.pulseCount == 1)
     }
 
     @Test func aPhaseThatStartsInTheBackgroundWithSoundOffPlaysNoHaptic() {
@@ -652,6 +658,7 @@ private final class RecordingActivity: SessionActivity {
 
 @MainActor private final class StubAwake: ScreenAwake { func setAwake(_: Bool) {} }
 @MainActor private final class StubHaptics: HapticPlayer {
+    func pulse() {}
     func play(_: [HapticEvent]) {}
     func stop() {}
 }
@@ -729,7 +736,40 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.started.first?.name == "Box")
         #expect(activity.started.first?.state.isLeadIn == true)
         viewModel.tick(now: at(1000))
+        #expect(activity.endCount == 0)
+        #expect(activity.latest?.isCompleted == true)
+        viewModel.end()
         #expect(activity.endCount == 1)
+    }
+
+    @Test func startAgainRunsTheSameSessionFromTheBeginningOnTheSameActivity() throws {
+        let (viewModel, sounds, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.tick(now: at(1000))
+        viewModel.restart(now: at(1001))
+        #expect(viewModel.stage == .leadIn)
+        #expect(activity.started.count == 1)
+        #expect(activity.latest?.isCompleted == false)
+        #expect(sounds.keepAliveStarts == 2)
+        viewModel.tick(now: at(1001 + 3))
+        #expect(activity.latest?.phase == .inhale)
+        viewModel.end()
+    }
+
+    @Test func theStartAgainButtonRestartsACompletedSessionOnly() throws {
+        let (viewModel, _, _) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(0))
+        let handler = try #require(SessionRemote.handler)
+        handler(.startAgain)
+        #expect(viewModel.stage == .leadIn)
+        viewModel.tick(now: at(1000))
+        handler(.startAgain)
+        #expect(viewModel.stage == .leadIn)
+        viewModel.end()
+        #expect(SessionRemote.handler == nil)
     }
 
     @Test func theActivityEndsAtStop() {
@@ -924,7 +964,8 @@ private final class RecordingActivity: SessionActivity {
         let before = haptics.played.count
         viewModel.tick(now: at(3 + 4))
         #expect(sounds.spoken == [.inhale, .hold])
-        #expect(haptics.played.count == before + 1)
+        #expect(haptics.played.count == before)
+        #expect(haptics.pulseCount == 1)
         viewModel.pause(now: at(8))
         viewModel.resume(now: at(9))
         #expect(sounds.keepAliveStarts == 2)

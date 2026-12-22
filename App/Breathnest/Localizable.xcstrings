@@ -337,6 +337,48 @@
         }
       }
     },
+    "activity.startAgain" : {
+      "comment" : "Live Activity button on a completed Session: runs the same Session again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start again"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start again"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start again"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start again"
+          }
+        }
+      }
+    },
     "common.cancel" : {
       "comment" : "Text button that closes a sheet without doing anything.",
       "extractionState" : "manual",
