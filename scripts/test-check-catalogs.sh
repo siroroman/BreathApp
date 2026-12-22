@@ -42,9 +42,10 @@ expect_message() {
 
 en=$(unit translated "Hello")
 cs=$(unit translated "Ahoj")
+all="\"en\":$en,\"cs\":$cs,\"sk\":$cs,\"de\":$cs,\"fr\":$cs,\"es\":$cs"
 
 fixture "{\"hello\":{\"comment\":\"Greeting on the placeholder screen\",\"localizations\":{\"en\":$en}}}"
-case_ 0 "clean catalog, only English required"
+case_ 0 "clean catalog, only English required" "en"
 
 fixture "{\"hello\":{\"comment\":\"Greeting\",\"localizations\":{\"en\":$en,\"cs\":$cs}}}"
 case_ 0 "clean catalog with Czech, English and Czech required" "en cs"
@@ -90,7 +91,7 @@ plural() {
 }
 
 fixture "{\"cycles\":{\"comment\":\"Number of cycles\",\"localizations\":{$(plural en one other)}}}"
-case_ 0 "English plural with one and other"
+case_ 0 "English plural with one and other" "en"
 
 fixture "{\"cycles\":{\"comment\":\"Number of cycles\",\"localizations\":{$(plural en one)}}}"
 case_ 1 "English plural without other"
@@ -113,7 +114,7 @@ fixture "{\"cycles\":{\"comment\":\"Number of cycles\",\"localizations\":{$(plur
 case_ 0 "Spanish with many, German with one and other" "en es de"
 
 fixture "{\"cycles\":{\"comment\":\"Number of cycles\",\"localizations\":{$(plural en one other),$(plural cs one)}}}"
-case_ 0 "plural of a language that is not required is not checked"
+case_ 0 "plural of a language that is not required is not checked" "en"
 
 fixture "{\"cycles\":{\"comment\":\"Number of cycles\",\"localizations\":{\"en\":{\"variations\":{\"plural\":{\"one\":$(unit needs_review "x"),\"other\":$en}}}}}}"
 case_ 1 "needs review inside a plural category"
@@ -132,7 +133,7 @@ case_ 1 "one good and one bad entry"
 expect_message "bye" "names the bad entry"
 
 fixture "{}"
-case_ 0 "empty catalog"
+case_ 0 "empty catalog" "en"
 
 fixture "{}"
 printf '{ not json' >"$catalog"
@@ -152,6 +153,35 @@ if ! grep -q 'docs/agents/testing.md' "$tmp/out"; then
   echo "FAIL: the message should name docs/agents/testing.md"
   failed=1
 fi
+
+fixture "{\"hello\":{\"comment\":\"Greeting\",\"localizations\":{$all}}}"
+case_ 0 "all six languages, none named in the setting"
+
+fixture "{\"hello\":{\"comment\":\"Greeting\",\"localizations\":{\"en\":$en}}}"
+case_ 1 "the default requires every language"
+for lang in cs sk de fr es; do expect_message "\[$lang\]" "the default requires $lang"; done
+
+# info_plist <json of the "strings" object>: the catalog of the Info.plist texts, next to a clean main one.
+info_plist() {
+  fixture "{}"
+  printf '{"sourceLanguage":"en","version":"1.0","strings":%s}\n' "$1" >App/Breathnest/InfoPlist.xcstrings
+}
+
+info_plist "{\"NSHealthUpdateUsageDescription\":{\"comment\":\"Health dialog\",\"localizations\":{$all}}}"
+case_ 0 "Info.plist catalog with all six languages"
+
+info_plist "{\"NSHealthUpdateUsageDescription\":{\"comment\":\"Health dialog\",\"localizations\":{\"en\":$en}}}"
+case_ 1 "Info.plist catalog with a missing translation"
+expect_message "InfoPlist" "names the catalog"
+
+fixture "{}"
+printf 'settings:\n  INFOPLIST_KEY_NSHealthUpdateUsageDescription: Why\n' >project.yml
+case_ 1 "a permission text in project.yml with no Info.plist catalog"
+expect_message "NSHealthUpdateUsageDescription" "names the key"
+
+info_plist "{}"
+printf 'settings:\n  INFOPLIST_KEY_NSHealthUpdateUsageDescription: Why\n' >project.yml
+case_ 1 "a permission text in project.yml that the Info.plist catalog does not have"
 
 if [[ $failed -eq 0 ]]; then echo "all check-catalogs cases passed"; fi
 exit $failed

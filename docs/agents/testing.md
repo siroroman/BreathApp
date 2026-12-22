@@ -36,15 +36,18 @@ That is the inner loop: `swift test` in `BreathnestKit/`, a few seconds, no simu
 
 ## Localization catalog
 
-User-facing strings live in `App/Breathnest/Localizable.xcstrings`. `scripts/check-catalogs.sh` (in `make lint` and `make test-catalogs`, so also in `make test`) fails on:
+User-facing strings live in `App/Breathnest/Localizable.xcstrings`, the permission texts of `Info.plist` in `App/Breathnest/InfoPlist.xcstrings`. `scripts/check-catalogs.sh` (in `make lint` and `make test-catalogs`, so also in `make test`) fails on:
 
 - a string with no translator comment, or a blank one (a string with `"shouldTranslate": false`, such as an exercise name that is never translated, needs the comment too)
 - an entry or variation in the state `needs_review`, in any language
 - a translation with an empty value, in any language
 - a string that is missing or not translated yet in a **required language**
 - a plural that lacks a category of a required language: en and de `one other`, cs and sk `one few many other`, fr and es `one many other`
+- a permission text in `project.yml` (`INFOPLIST_KEY_…UsageDescription`) with no entry in `InfoPlist.xcstrings`
 
-Required languages are the setting `CATALOG_REQUIRED_LANGUAGES` (space separated, from `en cs sk de fr es`), default `en`. Only English is filled in today, so the other five are declared as entries in the state `new` whose value is the English text (XcodeGen reads the languages of the catalog into `knownRegions`). The value is never empty: an empty value compiles to a blank string and does not fall back to English, so the screen would show nothing in that language. The check fails on an empty value in any language. #34 changes the default in the script to all six when the translations land. Try a language early with `CATALOG_REQUIRED_LANGUAGES="en cs" make test-catalogs`. `scripts/test-check-catalogs.sh` tests the script and runs in the `Script tests` job of CI.
+Required languages are the setting `CATALOG_REQUIRED_LANGUAGES` (space separated, from `en cs sk de fr es`), default all six. A new string gets all of them in the same pull request, with the wording of the [term table](../product/term-table.md). A value is never empty: an empty value compiles to a blank string and does not fall back to English. `scripts/test-check-catalogs.sh` tests the script and runs in the `Script tests` job of CI.
+
+The simulator takes the language of the Mac, so the app tests are pinned to English in `project.yml` and the UI tests pass the language to the app.
 
 ## Time
 

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Fails when the main String Catalog breaks a rule (rules: docs/agents/testing.md, Localization catalog):
+# Fails when a String Catalog of the app breaks a rule (rules: docs/agents/testing.md, Localization catalog):
 #   - a string has no translator comment (or a blank one)
 #   - a string or one of its plural/device variations is in the state needs_review, in any language
 #   - a translation has an empty value, in any language: it compiles to a blank string and hides the English text
 #   - a string is missing, or not translated yet, in a required language
 #   - a plural of a required language lacks a CLDR category of that language
+#   - a permission text of project.yml (INFOPLIST_KEY_...UsageDescription) is not in InfoPlist.xcstrings
 #   scripts/check-catalogs.sh [repo root]    root defaults to the repository
 #
-# Checks App/Breathnest/Localizable.xcstrings.
+# Checks App/Breathnest/Localizable.xcstrings and, when there is one, App/Breathnest/InfoPlist.xcstrings.
 # Languages required: the environment variable CATALOG_REQUIRED_LANGUAGES, a space separated list of
-# en cs sk de fr es. Default "en": only English is filled in for now. #34 (localization in six languages) changes
-# the default below to all six when the translations land.
+# en cs sk de fr es. Default: all six.
 # A string with "shouldTranslate": false (for example the exercise name 4-7-8) needs a comment, not translations.
 # A string with no localizations at all is its own English value (the key), so it counts as English.
 # Needs ruby (ships with macOS and the ubuntu runners), like scripts/check-docs.sh.
@@ -19,12 +19,10 @@ set -euo pipefail
 root=${1:-$(git rev-parse --show-toplevel)}
 [[ -d "$root" ]] || { echo "check-catalogs: no such directory '$root'" >&2; exit 1; }
 
-# The languages the app is declared in, and the ones the check fills in. #34 changes the default to "en cs sk de fr es".
-export CATALOG_REQUIRED_LANGUAGES=${CATALOG_REQUIRED_LANGUAGES-en}
+export CATALOG_REQUIRED_LANGUAGES=${CATALOG_REQUIRED_LANGUAGES-en cs sk de fr es}
 
 ruby -E UTF-8 -rjson -e '
   root = ARGV[0]
-  catalog = File.join(root, "App/Breathnest/Localizable.xcstrings")
   declared = %w[en cs sk de fr es]
   # CLDR plural categories of each language, as Xcode writes them.
   categories = {
@@ -40,17 +38,32 @@ ruby -E UTF-8 -rjson -e '
   end
   required &= declared
 
-  unless File.file?(catalog)
-    bad << "App/Breathnest/Localizable.xcstrings does not exist"
-  else
+  main = "App/Breathnest/Localizable.xcstrings"
+  info_plist = "App/Breathnest/InfoPlist.xcstrings"
+  catalogs = {}
+  [main, info_plist].each do |name|
+    path = File.join(root, name)
+    unless File.file?(path)
+      bad << "#{name} does not exist" if name == main
+      next
+    end
     begin
-      data = JSON.parse(File.read(catalog))
+      catalogs[name] = JSON.parse(File.read(path))
     rescue JSON::ParserError => e
-      bad << "App/Breathnest/Localizable.xcstrings is not valid JSON (#{e.message.lines.first.strip})"
+      bad << "#{name} is not valid JSON (#{e.message.lines.first.strip})"
     end
   end
 
-  if data.is_a?(Hash)
+  project = File.join(root, "project.yml")
+  if File.file?(project)
+    File.read(project).scan(/INFOPLIST_KEY_(\w+UsageDescription)/).flatten.each do |key|
+      next if catalogs.dig(info_plist, "strings", key)
+      bad << "#{info_plist} has no entry for #{key}, a permission text of project.yml"
+    end
+  end
+
+  catalogs.each do |name, data|
+    next unless data.is_a?(Hash)
     source = data["sourceLanguage"] || "en"
     strings = data["strings"] || {}
 
@@ -82,7 +95,7 @@ ruby -E UTF-8 -rjson -e '
 
     strings.each do |key, entry|
       entry = {} unless entry.is_a?(Hash)
-      label = key.inspect
+      label = name == main ? key.inspect : "#{File.basename(name)} #{key.inspect}"
       comment = entry["comment"]
       bad << "#{label} has no translator comment" if comment.to_s.strip.empty?
 
@@ -131,5 +144,5 @@ ruby -E UTF-8 -rjson -e '
     warn "  Required languages: CATALOG_REQUIRED_LANGUAGES. Rules: docs/agents/testing.md, Localization catalog."
     exit 1
   end
-  puts "The catalog has a comment on every string, nothing in review, and #{required.join(" ")} complete."
+  puts "Every string catalog has a comment on every string, nothing in review, and #{required.join(" ")} complete."
 ' "$root"
