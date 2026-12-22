@@ -60,8 +60,6 @@ final class SessionViewModel {
         let state: SessionEngine.State
         let phaseIndex: Int?
         let shownPhase: Bool
-        /// Set only off screen while the app runs: the activity then draws the time as plain text.
-        let secondsLeft: Int?
     }
 
     /// `speed` scales the time fed to the engine; the app passes 1 except for the DEBUG launch argument.
@@ -328,10 +326,7 @@ final class SessionViewModel {
     }
 
     private func activityKey() -> ActivityKey {
-        ActivityKey(
-            state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity,
-            secondsLeft: !isSceneActive && isAudioOn ? Int((snapshot.timeLeft / .seconds(1)).rounded(.up)) : nil
-        )
+        ActivityKey(state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity)
     }
 
     private func pushActivity() {
