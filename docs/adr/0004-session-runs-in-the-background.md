@@ -42,7 +42,7 @@ Decided in [#235](https://github.com/siroroman/BreathApp/issues/235). It reverse
 
 ### Haptics in the background: one vibration at each Phase start
 
-Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone Core Haptics stopped as soon as the app left the screen. While the scene is not `.active` and Sound or Voice is on, a Phase start asks for one plain system vibration (`HapticPlayer.pulse()`, `kSystemSoundID_Vibrate`) instead of the Haptic plan, so the shape of the Phase (ramps, hold ticks) is lost until the app is back. That the vibration is felt from the background is **not documented** and needs a physical iPhone (Device QA #36). With Sound and Voice off the app is suspended, so nothing plays. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value and covers both.
+Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone Core Haptics stopped as soon as the app left the screen. While the scene is not `.active` and Sound or Voice is on, a Phase start asks for one plain system vibration (`HapticPlayer.pulse()`, `kSystemSoundID_Vibrate`) instead of the Haptic plan, so the shape of the Phase (ramps, hold ticks) is lost until the app is back. On a physical iPhone the vibration is felt, but it is short: it has none of the length, strength or sharpness of the Haptic plan. A Core Haptics engine tied to the app's audio session (`CHHapticEngine(audioSession:)`) was tried as well: its plays returned no error off screen, and the vibrations were still not the same as in the app. No public API was found that plays the plan off screen. With Sound and Voice off the app is suspended, so nothing plays. Coming back from a gap counts the Phases it crossed and plays no burst. The Haptics switch keeps its value and covers both.
 
 ### Pause, interruptions and the end
 
@@ -51,7 +51,7 @@ Changed by [#255](https://github.com/siroroman/BreathApp/issues/255): on a phone
 - The Live Activity is dismissed at Stop, or at Done. A Session that completes keeps its card, with a **Start again** button that runs the same Session and a **Done** button that dismisses the card and closes the Session screen (#255). ActivityKit does not end an activity when the app is killed, so the app ends every activity of an earlier run at launch, and the `staleDate` marks an activity that nobody updated.
 - The idle timer is cleared when the Session ends, as before.
 - The Live Activity has Pause (Resume), Finish, Start again and Done buttons, `LiveActivityIntent`s that run in the app process (`SessionRemote`). Resuming or starting again while the scene is away starts the keep-alive again.
-- The buttons are also `AudioPlaybackIntent`s with `authenticationPolicy` `.alwaysAllowed`, so that they work on a locked phone. Whether iOS then still asks to unlock needs a physical iPhone (#255).
+- The buttons are also `AudioPlaybackIntent`s with `authenticationPolicy` `.alwaysAllowed`, so that they work on a locked phone. It still does: on a physical iPhone the buttons act only after an unlock, and Apple documents that buttons on a locked device are inactive until the person authenticates ([adding interactivity](https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities)).
 - **Limit.** Start again needs the Session still in memory. If the system has ended the app meanwhile, the press launches it, the launch ends the leftover activity and no Session starts.
 
 ## Consequences
