@@ -754,7 +754,7 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.latest?.isCompleted == false)
         #expect(sounds.keepAliveStarts == 2)
         viewModel.tick(now: at(1001 + 3))
-        #expect(activity.latest?.phase == nil)
+        #expect(activity.latest?.phase == .inhale)
         viewModel.end()
     }
 
@@ -784,21 +784,6 @@ private final class RecordingActivity: SessionActivity {
         handler(.done)
         #expect(viewModel.isDismissed)
         #expect(activity.endCount == 1)
-    }
-
-    @Test func offScreenTheActivityDropsThePhaseAndAsksForNoMoreUpdatesAlsoWithSoundOn() {
-        let (viewModel, _, activity) = make()
-        viewModel.begin()
-        viewModel.tick(now: at(3))
-        viewModel.sceneChanged(isActive: false, now: at(4))
-        #expect(activity.latest?.phase == nil)
-        let count = activity.updates.count
-        viewModel.tick(now: at(3 + 4))
-        viewModel.tick(now: at(3 + 8))
-        #expect(activity.updates.count == count)
-        viewModel.sceneChanged(isActive: true, now: at(3 + 9))
-        #expect(activity.latest?.phase == .exhale)
-        viewModel.end()
     }
 
     @Test func theActivityEndsAtStop() {

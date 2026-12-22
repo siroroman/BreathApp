@@ -192,7 +192,7 @@ final class SessionViewModel {
 
     /// The scene left or came back to `.active` (lock, Home, Control Center, app switch). The Session does not
     /// pause (ADR 0004). With Sound or Voice on the audio session is held open while away, so the app keeps running;
-    /// with both off the app is suspended. Either way the Live Activity drops the Phase it cannot keep current. On
+    /// with both off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On
     /// return the time since the last tick is caught up at once, with no haptic, sound or voice for what it crossed.
     func sceneChanged(isActive: Bool, now: ContinuousClock.Instant) {
         guard isActive != isSceneActive else { return }
@@ -317,8 +317,7 @@ final class SessionViewModel {
     /// Whether the Session makes a sound of any kind, which is what keeps the app running in the background.
     private var isAudioOn: Bool { settings.settings.isSoundOn || settings.settings.isVoiceOn }
 
-    /// Off screen iOS drops the updates of an app that plays audio, so a Phase shown there would go stale.
-    private var showsPhaseInActivity: Bool { isSceneActive }
+    private var showsPhaseInActivity: Bool { isSceneActive || isAudioOn }
 
     private func activityState() -> SessionActivityState {
         SessionActivityState(
@@ -334,10 +333,7 @@ final class SessionViewModel {
     }
 
     private func activityKey() -> ActivityKey {
-        ActivityKey(
-            state: snapshot.state, phaseIndex: showsPhaseInActivity ? snapshot.phaseIndex : nil,
-            shownPhase: showsPhaseInActivity
-        )
+        ActivityKey(state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity)
     }
 
     private func pushActivity() {
