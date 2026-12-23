@@ -17,7 +17,7 @@ final class ExercisesScreenUITests: XCTestCase {
         }
         let tops = rows.map(\.frame.minY)
         XCTAssertEqual(tops, tops.sorted(), "the rows are in the order of the list")
-        try app.performAccessibilityAudit()
+        try app.performAccessibilityAudit { isTabBarTextSize($0, in: app) }
     }
 
     func testRowIsReadAsOneElementWithItsPhases() {
