@@ -60,4 +60,4 @@ The safe commands above are allowlisted in `.claude/settings.json`, so they run 
 - `xcodegen` and `gitleaks` are only recorded in `tools.env`: the `Brewfile` installs the current versions and a difference is a warning, not an error.
 - **Xcode** 26 or later, last run with Xcode 27.0. The Simulator runtime is pinned to iOS 26.2 whatever Xcode is installed, see [iOS](ios.md) (Supported Xcode and runtime).
 
-`swiftformat` settings live in `.swiftformat`, `swiftlint` rules in `.swiftlint.yml`.
+`swiftformat` settings live in `.swiftformat`, `swiftlint` rules in `.swiftlint.yml`. `make lint` and `make format` pass `--config .swiftformat`, so only the file of the checkout they run in counts: without it an agent worktree, which sits inside the main checkout, also reads the main checkout's file, whose `.claude` exclude skips the whole worktree. Pass the same flag when you run `swiftformat` by hand in a worktree.

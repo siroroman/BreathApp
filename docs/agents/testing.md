@@ -21,6 +21,7 @@ That is the inner loop: `swift test` in `BreathnestKit/`, a few seconds, no simu
 - Swift Testing (`import Testing`, `@Suite`, `@Test`, `#expect`), not XCTest. `@testable import BreathnestKit` is fine. The one exception is the UI test target, see [UI tests](#ui-tests).
 - Test names say the behaviour in glossary terms: `lastCycleEndsAfterRequestedDuration`, not `testSession1`.
 - Test through the public interface of a module, not its private helpers.
+- Hoist `await` and `try` out of `#expect` into a local first: `let value = await x`, then `#expect(value == 1)`. SwiftFormat 0.51.13 (rules `hoistAwait`, `hoistTry`) rewrites `#expect(await x)` to `#expectawait (x)` and `#expect(try x)` to `#expecttry (x)`, which does not compile. Its `redundantParens` likewise breaks `Mutex<(@MainActor @Sendable (String) -> Void)?>(nil)`: name the closure type with a `typealias`.
 - Test files mirror source files: `Sources/BreathnestKit/Foo.swift` has `Tests/BreathnestKitTests/FooTests.swift`.
 
 ## UI tests
