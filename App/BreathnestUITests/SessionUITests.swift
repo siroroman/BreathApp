@@ -87,7 +87,15 @@ final class SessionUITests: XCTestCase {
     func testGearIsNotOnTheEndScreen() {
         let app = launchApp(sessionSpeed: 20)
         app.buttons["exercises.row.box"].tap()
-        app.buttons["detail.chip.60"].tap()
+        app.buttons["detail.durationValue"].tap()
+        app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "1 min")
+        // Sound off: starting a cue on the simulator's audio can block the app for minutes.
+        let sound = app.switches["detail.soundToggle"]
+        for _ in 0 ..< 4 where !sound.isHittable {
+            app.swipeUp()
+        }
+        sound.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(sound.value as? String, "0")
         app.buttons["detail.startButton"].tap()
         XCTAssertTrue(app.buttons["session.gearButton"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["session.doneButton"].waitForExistence(timeout: 15))

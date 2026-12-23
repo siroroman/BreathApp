@@ -35,3 +35,13 @@ func launchApp(
     app.launch()
     return app
 }
+
+/// The Dynamic Type issue of the tab bar labels. They are `caption2`, drawn at 11 pt as in the design, which does not
+/// shrink below the default text size, and the audit calls that partial support. They do grow with the text.
+@MainActor
+func isTabBarTextSize(_ issue: XCUIAccessibilityAuditIssue, in app: XCUIApplication) -> Bool {
+    guard issue.auditType == .dynamicType, let element = issue.element, element.elementType == .button else {
+        return false
+    }
+    return element.frame.minY >= app.buttons["tab.exercises"].frame.minY
+}
