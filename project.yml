@@ -19,6 +19,9 @@ schemes:
       targets:
         Breathnest: all
     test:
+      # The simulator takes the language of the Mac: the tests read English texts, whatever it is.
+      language: en
+      region: US
       targets:
         - BreathnestTests
   # UI tests have their own scheme, so `make test-app` and `make test` do not run them. `make test-ui` does.

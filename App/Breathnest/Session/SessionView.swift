@@ -200,26 +200,12 @@ struct SessionView: View {
 
     private func completeScreen(scale: DesignScale) -> some View {
         VStack(spacing: 0) {
-            Spacer(minLength: 0)
-            torus(level: 0, side: scale(240, 190))
-                .padding(.bottom, 24)
-            VStack(spacing: 8) {
-                Text("session.complete")
-                    .designFont(.title, 32, weight: .semibold)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("session.completeTitle")
-                Text(verbatim: SessionText.summary(
-                    of: viewModel.exercise,
-                    custom: custom,
-                    length: viewModel.sessionLength
-                ))
-                .designFont(.body, 17)
-                .foregroundStyle(Color(.fg2))
-                .multilineTextAlignment(.center)
-                .accessibilityIdentifier("session.summary")
+            // Scrolls only when the words of a long language are taller than the room above Done.
+            ViewThatFits(in: .vertical) {
+                completeSummary(scale: scale)
+                ScrollView { completeSummary(scale: scale) }
             }
-            Spacer(minLength: 0)
+            .frame(maxHeight: .infinity)
             Button(action: close) {
                 Text("session.done")
                     .designFont(.title3, 19, weight: .semibold)
@@ -235,5 +221,27 @@ struct SessionView: View {
         .padding(.top, 64)
         .padding(.bottom, 34)
         .ignoresSafeArea()
+    }
+
+    private func completeSummary(scale: DesignScale) -> some View {
+        VStack(spacing: 8) {
+            torus(level: 0, side: scale(240, 190))
+                .padding(.bottom, 16)
+            Text("session.complete")
+                .designFont(.title, 32, weight: .semibold)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("session.completeTitle")
+            Text(verbatim: SessionText.summary(
+                of: viewModel.exercise,
+                custom: custom,
+                length: viewModel.sessionLength
+            ))
+            .designFont(.body, 17)
+            .foregroundStyle(Color(.fg2))
+            .multilineTextAlignment(.center)
+            .accessibilityIdentifier("session.summary")
+        }
+        .frame(maxWidth: .infinity)
     }
 }

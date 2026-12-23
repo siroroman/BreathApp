@@ -97,15 +97,29 @@ struct NewExerciseView: View {
     private func nameField(scale: DesignScale) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             label("newExercise.name")
-            TextField("", text: $viewModel.name, prompt: Text("newExercise.name.placeholder"))
-                .focused($nameFocused)
-                .designFont(.body, 17)
-                .padding(.horizontal, 16)
-                .frame(minHeight: scale(48, 88))
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
-                .accessibilityLabel(Text("newExercise.name"))
-                .accessibilityIdentifier("newExercise.nameField")
+            // At the accessibility sizes the placeholder of a long language wraps instead of being cut off. A name
+            // stays one line: Return ends the editing there too.
+            TextField(
+                "",
+                text: $viewModel.name,
+                prompt: Text("newExercise.name.placeholder"),
+                axis: typeSize.isAccessibilitySize ? .vertical : .horizontal
+            )
+            // Two lines at least: the placeholder wraps only into lines the field already holds.
+            .lineLimit(typeSize.isAccessibilitySize ? 2 ... 3 : 1 ... 1)
+            .onChange(of: viewModel.name) {
+                guard viewModel.name.contains("\n") else { return }
+                viewModel.name.removeAll { $0 == "\n" }
+                nameFocused = false
+            }
+            .focused($nameFocused)
+            .designFont(.body, 17)
+            .padding(.horizontal, 16)
+            .frame(minHeight: scale(48, 88))
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
+            .accessibilityLabel(Text("newExercise.name"))
+            .accessibilityIdentifier("newExercise.nameField")
         }
     }
 
@@ -136,21 +150,24 @@ struct NewExerciseView: View {
     private var descriptionField: some View {
         VStack(alignment: .leading, spacing: 6) {
             label("newExercise.description")
-            TextField(
-                "",
-                text: $viewModel.details,
-                prompt: Text("newExercise.description.placeholder"),
-                axis: .vertical
-            )
-            .lineLimit(2 ... 4)
+            // The placeholder is drawn here: as the field's prompt it stays on one line and a long one is cut off.
+            ZStack(alignment: .topLeading) {
+                Text("newExercise.description.placeholder")
+                    .foregroundStyle(Color(.placeholderText))
+                    .opacity(viewModel.details.isEmpty ? 1 : 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                TextField("", text: $viewModel.details, axis: .vertical)
+                    .lineLimit(2 ... 4)
+                    .accessibilityLabel(Text("newExercise.description"))
+                    .accessibilityIdentifier("newExercise.descriptionField")
+            }
             .designFont(.body, 17)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(minHeight: 68, alignment: .topLeading)
             .background(RoundedRectangle(cornerRadius: 14).fill(Color(.surface)))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.outline), lineWidth: 1.5))
-            .accessibilityLabel(Text("newExercise.description"))
-            .accessibilityIdentifier("newExercise.descriptionField")
         }
     }
 
@@ -176,6 +193,12 @@ struct NewExerciseView: View {
         }
     }
 
+    /// The key as a String first: written inside the initializer, the interpolation makes it `newExercise.%@.%@`.
+    private func stepLabel(_ direction: String, _ field: NewExerciseViewModel.Field) -> LocalizedStringKey {
+        let key = "newExercise.\(direction).\(field.key)"
+        return LocalizedStringKey(key)
+    }
+
     private func stepperRow(_ field: NewExerciseViewModel.Field, scale: DesignScale) -> some View {
         HStack(spacing: 4) {
             Text(verbatim: ExerciseText.phaseName(field.phaseKind))
@@ -184,7 +207,7 @@ struct NewExerciseView: View {
             stepButton(systemName: "minus", enabled: viewModel.canDecrease(field), scale: scale) {
                 viewModel.decrease(field)
             }
-            .accessibilityLabel(Text(LocalizedStringKey("newExercise.decrease.\(field.key)")))
+            .accessibilityLabel(Text(stepLabel("decrease", field)))
             .accessibilityIdentifier("newExercise.decrease.\(field.key)")
             Text("newExercise.value \(viewModel.seconds(field))")
                 .designFont(.body, 17, weight: .semibold)
@@ -194,7 +217,7 @@ struct NewExerciseView: View {
             stepButton(systemName: "plus", enabled: viewModel.canIncrease(field), scale: scale) {
                 viewModel.increase(field)
             }
-            .accessibilityLabel(Text(LocalizedStringKey("newExercise.increase.\(field.key)")))
+            .accessibilityLabel(Text(stepLabel("increase", field)))
             .accessibilityIdentifier("newExercise.increase.\(field.key)")
         }
         .padding(.leading, 16)
