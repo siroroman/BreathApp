@@ -18,6 +18,17 @@ final class NewExerciseUITests: XCTestCase {
 
     func testSheetPassesAccessibilityAudit() throws {
         let app = openSheet()
+        let add = app.buttons["newExercise.addButton"]
+        XCTAssertFalse(add.isEnabled)
+        // The button is dimmed until there is a name. WCAG 1.4.3 asks no contrast of an inactive control.
+        try app.performAccessibilityAudit { issue in
+            issue.auditType == .contrast && issue.element?.identifier == "newExercise.addButton"
+        }
+        // With a name it is active and the audit checks it like everything else.
+        let field = app.textFields["newExercise.nameField"]
+        field.tap()
+        field.typeText("Evening calm\n")
+        XCTAssertTrue(add.isEnabled)
         try app.performAccessibilityAudit()
     }
 
