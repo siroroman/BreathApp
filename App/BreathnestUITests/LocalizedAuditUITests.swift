@@ -10,20 +10,46 @@ final class LocalizedAuditUITests: XCTestCase {
         continueAfterFailure = true
     }
 
-    func testGermanScreensPassTheAudit() throws {
-        try auditEveryScreen(in: .german)
+    // One test for each group of screens: a failure or a sleeping Mac costs one group, not the whole run.
+
+    func testGermanExercisesAndDetailPassTheAudit() throws {
+        try auditExercisesAndDetail(in: .german)
     }
 
-    func testDoubleLengthScreensPassTheAudit() throws {
-        try auditEveryScreen(in: .doubleLength)
+    func testGermanCustomExercisePassTheAudit() throws {
+        try auditCustomExercise(in: .german)
     }
 
-    private func auditEveryScreen(in language: UITestLanguage) throws {
-        try auditExercisesAndDetail(in: language)
-        try auditCustomExercise(in: language)
-        try auditSettings(in: language)
-        try auditStatsAndReminders(in: language)
-        try auditSession(in: language)
+    func testGermanSettingsPassTheAudit() throws {
+        try auditSettings(in: .german)
+    }
+
+    func testGermanStatsAndRemindersPassTheAudit() throws {
+        try auditStatsAndReminders(in: .german)
+    }
+
+    func testGermanSessionPassTheAudit() throws {
+        try auditSession(in: .german)
+    }
+
+    func testDoubleLengthExercisesAndDetailPassTheAudit() throws {
+        try auditExercisesAndDetail(in: .doubleLength)
+    }
+
+    func testDoubleLengthCustomExercisePassTheAudit() throws {
+        try auditCustomExercise(in: .doubleLength)
+    }
+
+    func testDoubleLengthSettingsPassTheAudit() throws {
+        try auditSettings(in: .doubleLength)
+    }
+
+    func testDoubleLengthStatsAndRemindersPassTheAudit() throws {
+        try auditStatsAndReminders(in: .doubleLength)
+    }
+
+    func testDoubleLengthSessionPassTheAudit() throws {
+        try auditSession(in: .doubleLength)
     }
 
     private func launch(_ language: UITestLanguage, sessionSpeed: Int? = nil) -> XCUIApplication {
@@ -50,14 +76,33 @@ final class LocalizedAuditUITests: XCTestCase {
     private func audit(_ app: XCUIApplication, _ screen: String, scrolls: Bool = true) throws {
         try auditPage(app, screen)
         guard scrolls else { return }
-        var shown = app.screenshot().pngRepresentation
-        for page in 2 ... 8 {
-            app.swipeUp(velocity: .slow)
-            let next = app.screenshot().pngRepresentation
+        var shown = try places(in: app.snapshot())
+        for page in 2 ... 16 {
+            // The audit may leave the screen back at its top: go down to where the last page stood.
+            if try places(in: app.snapshot()) != shown {
+                for _ in 2 ..< page {
+                    drag(app)
+                }
+            }
+            drag(app)
+            let next = try places(in: app.snapshot())
             if next == shown { return }
             shown = next
             try auditPage(app, "\(screen)-\(page)")
         }
+        XCTFail("\(screen) did not reach its end")
+    }
+
+    /// Dragged in the left margin: the time wheel and the text field keep a swipe over them to themselves.
+    private func drag(_ app: XCUIApplication) {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.75))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.3))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
+    /// Where everything stands. The page has stopped moving when this stays the same.
+    private func places(in snapshot: XCUIElementSnapshot) -> [String] {
+        ["\(snapshot.label) \(snapshot.frame.integral)"] + snapshot.children.flatMap { places(in: $0) }
     }
 
     private func auditPage(_ app: XCUIApplication, _ screen: String) throws {
@@ -94,6 +139,8 @@ final class LocalizedAuditUITests: XCTestCase {
         if issue.auditType == .dynamicType, element.elementType == .button, element.frame.minY >= bottom {
             return true
         }
+        // The count in the torus has one size, set by the drawing (design screen 3). Not a text of a language.
+        if issue.auditType == .dynamicType, element.identifier == "session.digit" { return true }
         // German paragraphs that hyphenate are reported as clipped although every line is drawn, also with a fixed
         // vertical size. Only these three; see the attached screenshots.
         let hyphenated = ["detail.pattern", "detail.description"].contains(element.identifier)
@@ -200,6 +247,8 @@ final class LocalizedAuditUITests: XCTestCase {
         tap(app.buttons["exercises.row.box"], in: app)
         tap(app.buttons["detail.startButton"], in: app)
         wait(for: app.buttons["session.stopButton"])
+        // Paused: while the torus moves, the audit does not finish in time.
+        app.buttons["session.pauseButton"].tap()
         try audit(app, "session", scrolls: false)
         tap(app.buttons["session.gearButton"], in: app)
         wait(for: app.buttons["session.menu.soundsRow"])
@@ -210,6 +259,11 @@ final class LocalizedAuditUITests: XCTestCase {
 
         app = launch(language, sessionSpeed: 20)
         tap(app.buttons["exercises.row.box"], in: app)
+        // Sound off: starting a cue on the simulator's audio can block the app for minutes.
+        let sound = app.switches["detail.soundToggle"]
+        tap(sound, in: app)
+        if sound.value as? String == "1" { sound.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap() }
+        XCTAssertEqual(sound.value as? String, "0")
         tap(app.buttons["detail.startButton"], in: app)
         XCTAssertTrue(app.buttons["session.doneButton"].waitForExistence(timeout: 60))
         try audit(app, "sessionDone")
