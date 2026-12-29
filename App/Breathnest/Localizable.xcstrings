@@ -5023,6 +5023,90 @@
         }
       }
     },
+    "settings.health.explanation" : {
+      "comment" : "Message of the alert that the Health access row shows once the person has answered. Privacy & Security and Health are names in the iOS Settings app, use the names iOS shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcete-li to změnit, otevřete v iOS aplikaci Nastavení a pak Soukromí a zabezpečení, Zdraví, Breathnest."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um das zu ändern, öffne die iOS-App „Einstellungen“ und dann „Datenschutz & Sicherheit“, „Health“, „Breathnest“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cambiarlo, abre la app Ajustes de iOS y después Privacidad y seguridad, Salud, Breathnest."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour le modifier, ouvrez l’app Réglages d’iOS, puis Confidentialité et sécurité, Santé, Breathnest."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak to chcete zmeniť, otvorte v iOS aplikáciu Nastavenia a potom Súkromie a bezpečnosť, Zdravie, Breathnest."
+          }
+        }
+      }
+    },
+    "settings.health.explanation.ok" : {
+      "comment" : "Button that closes the alert about Health access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "settings.health.hint.ask" : {
       "comment" : "VoiceOver hint of the Health access row before the person has been asked.",
       "extractionState" : "manual",
@@ -5065,44 +5149,44 @@
         }
       }
     },
-    "settings.health.hint.settings" : {
+    "settings.health.hint.explain" : {
       "comment" : "VoiceOver hint of the Health access row once the person has answered.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevře aplikaci Nastavení v iOS"
+            "value" : "Vysvětlí, kde to změnit"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet die iOS-App „Einstellungen“"
+            "value" : "Erklärt, wo du das ändern kannst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre la app Ajustes de iOS"
+            "value" : "Explica dónde cambiarlo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre l’app Réglages d’iOS"
+            "value" : "Explique où le modifier"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorí aplikáciu Nastavenia v iOS"
+            "value" : "Vysvetlí, kde to zmeniť"
           }
         }
       }
