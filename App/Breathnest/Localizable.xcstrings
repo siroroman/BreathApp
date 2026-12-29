@@ -4797,44 +4797,128 @@
         }
       }
     },
-    "settings.health.hint.settings" : {
+    "settings.health.explanation" : {
+      "comment" : "Message of the alert that the Health access row shows once the person has answered. Privacy & Security and Health are names in the iOS Settings app, use the names iOS shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "To change it, open the iOS Settings app, then Privacy & Security, Health, Breathnest."
+          }
+        }
+      }
+    },
+    "settings.health.explanation.ok" : {
+      "comment" : "Button that closes the alert about Health access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OK"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OK"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "settings.health.hint.explain" : {
       "comment" : "VoiceOver hint of the Health access row once the person has answered.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opens the iOS Settings app"
+            "value" : "Explains where to change it"
           }
         }
       }
