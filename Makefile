@@ -15,6 +15,9 @@ XCODEBUILD = xcodebuild -project Breathnest.xcodeproj -scheme $(1) -derivedDataP
 	-destination "platform=iOS Simulator,id=$$(scripts/simulator.sh)"
 APP := $(BUILD_DIR)/Build/Products/Debug-iphonesimulator/Breathnest.app
 SWIFT_DIRS := App BreathnestKit/Sources BreathnestKit/Tests
+# `--config` makes swiftformat ignore the config files of parent directories. Without it a worktree under
+# .claude/worktrees/ reads the main checkout's .swiftformat, whose `--exclude .claude` skips every file of the worktree.
+SWIFTFORMAT := swiftformat --config .swiftformat $(SWIFT_DIRS)
 
 .PHONY: setup gen build test test-kit test-app test-ui test-catalogs coverage lint format run screenshot sim
 
@@ -51,7 +54,7 @@ coverage: ## Kit tests with line coverage per source file and in total, no simul
 
 lint: ## Check the tool versions, formatting and the repo rules, changes nothing
 	scripts/check-tools.sh
-	swiftformat $(SWIFT_DIRS) --lint
+	$(SWIFTFORMAT) --lint
 	swiftlint lint --strict --quiet || { echo "A Swift convention is broken, see docs/agents/ios.md (Conventions) and docs/agents/testing.md (Time)" >&2; exit 1; }
 	scripts/check-workflows.sh
 	scripts/check-docs.sh
@@ -60,7 +63,7 @@ lint: ## Check the tool versions, formatting and the repo rules, changes nothing
 	scripts/check-catalogs.sh
 
 format: ## Format the Swift sources in place
-	swiftformat $(SWIFT_DIRS)
+	$(SWIFTFORMAT)
 
 run: build ## Install and launch the app on the simulator
 	scripts/simulator.sh boot >/dev/null
