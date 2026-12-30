@@ -101,4 +101,81 @@ final class SessionUITests: XCTestCase {
         XCTAssertTrue(app.buttons["session.doneButton"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["session.gearButton"].exists)
     }
+
+    func testTimeLeftAndSecondsLeftInThePhaseAreElementValues() {
+        let app = launchApp()
+        app.buttons["exercises.row.box"].tap()
+        app.buttons["detail.startButton"].tap()
+        let pause = app.buttons["session.pauseButton"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 5))
+        let title = app.staticTexts["session.title"]
+        XCTAssertTrue(title.wait(for: \.label, toEqual: "Inhale", timeout: 10))
+        pause.tap()
+
+        XCTAssertTrue(["4 seconds", "3 seconds"].contains(title.value as? String))
+        let time = app.descendants(matching: .any)["session.time"]
+        XCTAssertEqual(time.label, "remaining")
+        XCTAssertTrue((time.value as? String)?.contains("minutes") == true)
+    }
+
+    func testSessionMenuAndEndScreenPassTheAccessibilityAudit() throws {
+        var app = launchApp()
+        app.buttons["exercises.row.box"].tap()
+        app.buttons["detail.startButton"].tap()
+        XCTAssertTrue(app.buttons["session.pauseButton"].waitForExistence(timeout: 5))
+        // Paused: while the torus moves, the audit does not finish in time.
+        app.buttons["session.pauseButton"].tap()
+        try app.performAccessibilityAudit { issue in
+            // The count in the torus has one size, set by the drawing (design screen 3).
+            issue.auditType == .dynamicType && issue.element?.identifier == "session.digit"
+        }
+        app.buttons["session.gearButton"].tap()
+        XCTAssertTrue(app.switches["session.menu.soundToggle"].waitForExistence(timeout: 5))
+        // Without contrast: it is reported for popover rows (`LocalizedAuditUITests`).
+        try app.performAccessibilityAudit(for: XCUIAccessibilityAuditType.all.subtracting(.contrast))
+
+        app = launchApp(sessionSpeed: 20)
+        app.buttons["exercises.row.box"].tap()
+        app.buttons["detail.durationValue"].tap()
+        app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "1 min")
+        // Sound off: starting a cue on the simulator's audio can block the app for minutes.
+        let sound = app.switches["detail.soundToggle"]
+        for _ in 0 ..< 4 where !sound.isHittable {
+            app.swipeUp()
+        }
+        sound.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.buttons["detail.startButton"].tap()
+        XCTAssertTrue(app.buttons["session.doneButton"].waitForExistence(timeout: 15))
+        try app.performAccessibilityAudit()
+    }
+
+    func testAtTheLargestTextSizeTheTextAndTheStackedButtonsDoNotOverlap() {
+        let app = launchApp(contentSize: "UICTContentSizeCategoryAccessibilityXXXL")
+        // At this size the row starts below the tab bar.
+        let row = app.buttons["exercises.row.box"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        for _ in 0 ..< 8 where !row.isHittable || row.frame.midY > app.buttons["tab.exercises"].frame.minY {
+            app.swipeUp()
+        }
+        row.tap()
+        let start = app.buttons["detail.startButton"]
+        XCTAssertTrue(app.staticTexts["detail.title"].waitForExistence(timeout: 5))
+        for _ in 0 ..< 8 where !start.exists || !start.isHittable {
+            app.swipeUp()
+        }
+        start.tap()
+        let pause = app.buttons["session.pauseButton"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 5))
+        pause.tap()
+
+        let gear = app.buttons["session.gearButton"].frame
+        let time = app.descendants(matching: .any)["session.time"].frame
+        let title = app.staticTexts["session.title"].frame
+        let stop = app.buttons["session.stopButton"].frame
+        XCTAssertFalse(time.intersects(gear), "time \(time) under the gear \(gear)")
+        XCTAssertLessThanOrEqual(time.maxY, title.minY)
+        XCTAssertLessThanOrEqual(title.maxY, pause.frame.minY)
+        XCTAssertLessThanOrEqual(pause.frame.maxY, stop.minY)
+        XCTAssertLessThanOrEqual(stop.maxY, app.frame.maxY)
+    }
 }
