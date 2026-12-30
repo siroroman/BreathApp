@@ -1,15 +1,14 @@
 import BreathnestKit
 import SwiftUI
-import UIKit
 
 /// Screen 9 of the design: the Settings sheet. Done at the top right, the title and four groups of one row:
 /// Appearance, Health access, Share the app and Version (#60).
 struct SettingsView: View {
     @State private var viewModel: SettingsViewModel
     @State private var isAppearanceOpen = false
+    @State private var isHealthExplanationShown = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
     init(dependencies: AppDependencies, bundle: Bundle = .main) {
@@ -84,10 +83,8 @@ struct SettingsView: View {
             group {
                 Button {
                     Task {
-                        if await viewModel.healthTapped() == .opensSystemSettings,
-                           let url = URL(string: UIApplication.openSettingsURLString)
-                        {
-                            openURL(url)
+                        if await viewModel.healthTapped() == .explainsWhereToChange {
+                            isHealthExplanationShown = true
                         }
                     }
                 } label: {
@@ -101,6 +98,11 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
                 .accessibilityHint(Text(Self.healthHint(viewModel.healthState)))
                 .accessibilityIdentifier("settings.healthRow")
+                .alert("settings.health", isPresented: $isHealthExplanationShown) {
+                    Button("settings.health.explanation.ok", role: .cancel) {}
+                } message: {
+                    Text("settings.health.explanation")
+                }
             }
             group {
                 ShareLink(item: Self.shareText) {
@@ -230,7 +232,7 @@ struct SettingsView: View {
     private static func healthHint(_ state: HealthAccessState) -> LocalizedStringKey {
         switch state {
         case .notDetermined: "settings.health.hint.ask"
-        case .allowed, .denied: "settings.health.hint.settings"
+        case .allowed, .denied: "settings.health.hint.explain"
         case .unavailable: "settings.health.hint.unavailable"
         }
     }
