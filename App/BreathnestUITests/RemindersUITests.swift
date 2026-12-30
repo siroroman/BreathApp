@@ -56,9 +56,10 @@ final class RemindersUITests: XCTestCase {
         app.buttons["reminders.addRow"].tap()
         XCTAssertTrue(app.buttons["newReminder.addButton"].waitForExistence(timeout: 5))
         app.buttons["newReminder.addButton"].tap()
-        // The first Reminder asks for the notification permission in a system alert.
+        // The first Reminder asks for the notification permission in a system alert, in the language of the
+        // simulator: the second button allows.
         let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-        if alert.waitForExistence(timeout: 5) { alert.buttons["Allow"].tap() }
+        if alert.waitForExistence(timeout: 5) { alert.buttons.element(boundBy: 1).tap() }
         let edit = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'reminders.edit.'")).firstMatch
         XCTAssertTrue(edit.waitForExistence(timeout: 5))
