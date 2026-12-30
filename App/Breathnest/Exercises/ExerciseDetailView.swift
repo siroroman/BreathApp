@@ -7,6 +7,7 @@ struct ExerciseDetailView: View {
     @State private var session: SessionViewModel?
     @State private var isSoundsOpen = false
     @State private var isPickerOpen = false
+    @AccessibilityFocusState private var isStartFocused: Bool
     @State private var isEditing = false
     private let dependencies: AppDependencies
     private let savedCustom: CustomExerciseRecord?
@@ -74,7 +75,8 @@ struct ExerciseDetailView: View {
             }
         }
         // Closing the cover leaves the sheet as it was, with the same Duration and Haptics choice.
-        .fullScreenCover(item: $session) { session in
+        // After Stop or Done VoiceOver is back on Start, so the Session can be started again without a search.
+        .fullScreenCover(item: $session, onDismiss: { isStartFocused = true }) { session in
             SessionView(viewModel: session, dependencies: dependencies, custom: custom) { self.session = nil }
         }
     }
@@ -315,5 +317,6 @@ struct ExerciseDetailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("detail.startButton")
+        .accessibilityFocused($isStartFocused)
     }
 }

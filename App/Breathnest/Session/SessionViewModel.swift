@@ -101,6 +101,7 @@ final class SessionViewModel {
     var isPaused: Bool { snapshot.state == .paused }
     var phaseKind: PhaseKind? { snapshot.phase?.kind }
     var timeLeft: Duration { snapshot.timeLeft }
+    var secondsLeftInPhase: Int { snapshot.secondsLeftInPhase }
     /// 0 (empty) to 1 (full) for the torus; 0 in the Lead-in and after the end.
     var breathLevel: Double { snapshot.breathLevel }
     var cycleCount: Int { snapshot.cycleCount }
