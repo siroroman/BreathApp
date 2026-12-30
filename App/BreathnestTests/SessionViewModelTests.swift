@@ -81,7 +81,7 @@ private final class RecordingActivity: SessionActivity {
     private(set) var updates: [SessionActivityState] = []
     private(set) var endCount = 0
     var latest: SessionActivityState? { updates.last ?? started.last?.state }
-    func start(exerciseName: String, pattern _: Pattern, state: SessionActivityState) {
+    func start(exerciseName: String, state: SessionActivityState) {
         started.append((exerciseName, state))
     }
 
@@ -472,12 +472,12 @@ private final class RecordingActivity: SessionActivity {
         #expect(haptics.stopCount == 1)
     }
 
-    @Test func aPhaseThatStartsInTheBackgroundPlaysItsHapticWhileSoundKeepsTheAppRunning() {
+    @Test func aPhaseThatStartsInTheBackgroundPlaysNoHaptic() {
         let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
         viewModel.tick(now: at(3))
         viewModel.sceneChanged(isActive: false, now: at(4))
         viewModel.tick(now: at(3 + 4))
-        #expect(haptics.played == [plan(0), plan(1)])
+        #expect(haptics.played == [plan(0)])
     }
 
     @Test func aPhaseThatStartsInTheBackgroundWithSoundOffPlaysNoHaptic() {
@@ -488,6 +488,15 @@ private final class RecordingActivity: SessionActivity {
         viewModel.tick(now: at(3 + 4))
         #expect(haptics.played == [plan(0)])
         #expect(viewModel.phaseKind == .hold)
+    }
+
+    /// A pattern left running is suspended with the app and would go on at the return, out of step with the Phase.
+    @Test func leavingTheScreenStopsTheHapticThatIsPlaying() {
+        let (viewModel, haptics) = makeWithHaptics(requested: .seconds(600))
+        viewModel.tick(now: at(3))
+        let stops = haptics.stopCount
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        #expect(haptics.stopCount == stops + 1)
     }
 
     @Test func comingBackFromALongGapPlaysNoBurstOfHaptics() {
@@ -727,9 +736,71 @@ private final class RecordingActivity: SessionActivity {
         viewModel.begin()
         #expect(activity.started.count == 1)
         #expect(activity.started.first?.name == "Box")
-        #expect(activity.started.first?.state.isLeadIn == true)
         viewModel.tick(now: at(1000))
+        #expect(activity.endCount == 0)
+        #expect(activity.latest?.isCompleted == true)
+        viewModel.end()
         #expect(activity.endCount == 1)
+    }
+
+    @Test func startAgainRunsTheSameSessionFromTheBeginningOnTheSameActivity() throws {
+        let (viewModel, sounds, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.sceneChanged(isActive: false, now: at(4))
+        viewModel.tick(now: at(1000))
+        viewModel.restart(now: at(1001))
+        #expect(viewModel.stage == .leadIn)
+        #expect(activity.started.count == 1)
+        #expect(activity.latest?.isCompleted == false)
+        #expect(sounds.keepAliveStarts == 2)
+        viewModel.tick(now: at(1001 + 3))
+        viewModel.end()
+    }
+
+    @Test func theStartAgainButtonRestartsACompletedSessionOnly() throws {
+        let (viewModel, _, _) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(0))
+        let handler = try #require(SessionRemote.handler)
+        handler(.startAgain)
+        #expect(viewModel.stage == .leadIn)
+        viewModel.tick(now: at(1000))
+        handler(.startAgain)
+        #expect(viewModel.stage == .leadIn)
+        viewModel.end()
+        #expect(SessionRemote.handler == nil)
+    }
+
+    @Test func theDoneButtonOfTheActivityEndsItAndClosesACompletedSessionOnly() throws {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(0))
+        let handler = try #require(SessionRemote.handler)
+        handler(.done)
+        #expect(!viewModel.isDismissed)
+        #expect(activity.endCount == 0)
+        viewModel.tick(now: at(1000))
+        handler(.done)
+        #expect(viewModel.isDismissed)
+        #expect(activity.endCount == 1)
+    }
+
+    /// iOS may refuse to show a pause off screen; the card then goes stale and offers these two buttons.
+    @Test func startAgainAndDoneOnAPausedSessionSendThePausedCardAgain() throws {
+        let (viewModel, _, activity) = make()
+        viewModel.begin()
+        viewModel.tick(now: at(3))
+        viewModel.pause(now: at(4))
+        let handler = try #require(SessionRemote.handler)
+        let count = activity.updates.count
+        handler(.startAgain)
+        handler(.done)
+        #expect(activity.updates.count == count + 2)
+        #expect(activity.latest?.isPaused == true)
+        #expect(viewModel.isPaused)
+        #expect(!viewModel.isDismissed)
+        viewModel.end()
     }
 
     @Test func theActivityEndsAtStop() {
@@ -739,38 +810,18 @@ private final class RecordingActivity: SessionActivity {
         #expect(activity.endCount == 1)
     }
 
-    @Test func theActivityFollowsPhaseChangesPauseAndResume() {
-        let (viewModel, _, activity) = make()
-        viewModel.begin()
-        viewModel.tick(now: at(3))
-        #expect(activity.latest?.phase == .inhale)
-        viewModel.tick(now: at(3 + 4))
-        #expect(activity.latest?.phase == .hold)
-        viewModel.pause(now: at(3 + 5))
-        #expect(activity.latest?.isPaused == true)
-        viewModel.resume(now: at(3 + 50))
-        #expect(activity.latest?.isPaused == false)
-    }
-
-    @Test func theActivityIsNotUpdatedWhenNothingChanged() {
+    @Test func theActivityFollowsPauseAndResumeButNotThePhases() {
         let (viewModel, _, activity) = make()
         viewModel.begin()
         viewModel.tick(now: at(3))
         let count = activity.updates.count
-        viewModel.tick(now: at(3.5))
-        viewModel.tick(now: at(3.6))
+        viewModel.tick(now: at(3 + 4))
+        viewModel.tick(now: at(3 + 8))
         #expect(activity.updates.count == count)
-    }
-
-    @Test func withSoundOffTheBackgroundActivityDropsThePhaseAndItComesBackOnReturn() {
-        let (viewModel, _, activity) = make(isSoundOn: false)
-        viewModel.begin()
-        viewModel.tick(now: at(3))
-        viewModel.sceneChanged(isActive: false, now: at(4))
-        #expect(activity.latest?.phase == nil)
-        #expect(activity.latest?.isLeadIn == false)
-        viewModel.sceneChanged(isActive: true, now: at(3 + 4))
-        #expect(activity.latest?.phase == .hold)
+        viewModel.pause(now: at(3 + 9))
+        #expect(activity.latest?.isPaused == true)
+        viewModel.resume(now: at(3 + 50))
+        #expect(activity.latest?.isPaused == false)
     }
 
     @Test func anAudioInterruptionPausesTheSessionAndTheActivityShowsIt() async {
@@ -924,7 +975,7 @@ private final class RecordingActivity: SessionActivity {
         let before = haptics.played.count
         viewModel.tick(now: at(3 + 4))
         #expect(sounds.spoken == [.inhale, .hold])
-        #expect(haptics.played.count == before + 1)
+        #expect(haptics.played.count == before)
         viewModel.pause(now: at(8))
         viewModel.resume(now: at(9))
         #expect(sounds.keepAliveStarts == 2)

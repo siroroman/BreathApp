@@ -20,6 +20,8 @@ final class SessionViewModel {
 
     let exercise: Exercise
     private(set) var snapshot: SessionEngine.Snapshot
+    /// Set by Done on the Live Activity: the screen closes.
+    private(set) var isDismissed = false
 
     @ObservationIgnored private var engine: SessionEngine
     @ObservationIgnored private let screenAwake: any ScreenAwake
@@ -32,6 +34,8 @@ final class SessionViewModel {
     @ObservationIgnored private let speed: Double
     @ObservationIgnored private let origin: ContinuousClock.Instant
     @ObservationIgnored private var task: Task<Void, Never>?
+    /// Kept so that Start again can run the Session once more.
+    @ObservationIgnored private var ticker: (any Ticker)?
     /// Called once, when the Session completes, with its exact length. A stopped Session never calls it (#58).
     @ObservationIgnored private let onCompleted: (@MainActor (Duration) -> Void)?
     @ObservationIgnored private var hasReportedCompletion = false
@@ -46,19 +50,13 @@ final class SessionViewModel {
     @ObservationIgnored private let wallNow: () -> Date
     @ObservationIgnored private var isSceneActive = true
     @ObservationIgnored private var isActivityStarted = false
-    @ObservationIgnored private var lastActivityKey: ActivityKey?
+    /// The Live Activity is updated when this changes, and shows nothing else that could.
+    @ObservationIgnored private var lastActivityState: SessionEngine.State?
     /// Set when the Session completes with the voice on: it ends with the closing phrase.
     @ObservationIgnored private var isClosingPhraseDue = false
     /// The Session releases once when it completes or stops; a later tick must not cut the closing phrase.
     @ObservationIgnored private var hasEnded = false
     @ObservationIgnored private var interruptionTask: Task<Void, Never>?
-
-    /// What decides whether the Live Activity needs an update; a tick that changes none of it sends nothing.
-    private struct ActivityKey: Equatable {
-        let state: SessionEngine.State
-        let phaseIndex: Int?
-        let shownPhase: Bool
-    }
 
     /// `speed` scales the time fed to the engine; the app passes 1 except for the DEBUG launch argument.
     init(
@@ -122,18 +120,30 @@ final class SessionViewModel {
     func begin() {
         screenAwake.setAwake(true)
         startActivity()
-        // The Pause and Finish buttons of the Live Activity (ADR 0004).
+        // The buttons of the Live Activity (ADR 0004).
         SessionRemote.handler = { [weak self] command in
             guard let self else { return }
             switch command {
             case .pauseOrResume: isPaused ? resume(now: .now) : pause(now: .now)
             case .finish: stop(now: .now)
+            case .startAgain:
+                // A suspended app may not yet know that the time ran out.
+                catchUp(now: .now)
+                if isPaused { return resendActivity() }
+                restart(now: .now)
+            case .done:
+                catchUp(now: .now)
+                if isPaused { return resendActivity() }
+                guard stage == .completed else { return }
+                end()
+                isDismissed = true
             }
         }
     }
 
     /// Reads the ticker until the Session ends or the task is cancelled.
     func run(ticker: any Ticker) {
+        self.ticker = ticker
         task?.cancel()
         task = Task { [weak self] in
             for await instant in ticker.ticks() {
@@ -178,18 +188,18 @@ final class SessionViewModel {
 
     /// The scene left or came back to `.active` (lock, Home, Control Center, app switch). The Session does not
     /// pause (ADR 0004). With Sound or Voice on the audio session is held open while away, so the app keeps running;
-    /// with both off the app is suspended and the Live Activity drops the Phase it can no longer keep current. On
+    /// with both off the app is suspended. On
     /// return the time since the last tick is caught up at once, with no haptic, sound or voice for what it crossed.
     func sceneChanged(isActive: Bool, now: ContinuousClock.Instant) {
         guard isActive != isSceneActive else { return }
         isSceneActive = isActive
         if isActive {
             sounds.stopKeepAlive()
-            handle(engine.advance(to: fed(now)), plays: false)
-            refresh()
+            catchUp(now: now)
         } else {
+            // Left running, the pattern would be suspended with the app and go on at the return, out of step.
+            haptics.stop()
             if isAudioOn { sounds.startKeepAlive() }
-            pushActivity()
         }
     }
 
@@ -198,9 +208,34 @@ final class SessionViewModel {
         refresh()
     }
 
-    /// Releases the screen and the ticker and silences everything, for when the cover goes away by any path.
+    /// Releases the screen and the ticker, silences everything and ends the Live Activity, for when the cover goes
+    /// away by any path.
     func end() {
         release(saying: nil)
+        endActivity()
+    }
+
+    /// Runs a completed Session again, the same Exercise for the same length, on its Live Activity.
+    func restart(now: ContinuousClock.Instant) {
+        guard stage == .completed else { return }
+        sounds.stop()
+        engine = SessionEngine(exercise: exercise, requested: requested, startingAt: fed(now))
+        snapshot = engine.snapshot
+        phasesStarted = 0
+        hasReportedCompletion = false
+        healthWrite = nil
+        isClosingPhraseDue = false
+        hasEnded = false
+        screenAwake.setAwake(true)
+        if !isSceneActive, isAudioOn { sounds.startKeepAlive() }
+        pushActivity()
+        if let ticker { run(ticker: ticker) }
+    }
+
+    /// Takes the engine to `now` with no haptic, sound or voice for what the time crossed.
+    private func catchUp(now: ContinuousClock.Instant) {
+        handle(engine.advance(to: fed(now)), plays: false)
+        refresh()
     }
 
     /// Releases the screen and the ticker. With a `phrase` the voice says it to its end, else everything is silenced.
@@ -209,11 +244,6 @@ final class SessionViewModel {
         task = nil
         interruptionTask?.cancel()
         interruptionTask = nil
-        SessionRemote.handler = nil
-        if isActivityStarted {
-            isActivityStarted = false
-            activity?.end()
-        }
         haptics.stop()
         if let phrase {
             sounds.finish(with: phrase)
@@ -221,6 +251,14 @@ final class SessionViewModel {
             sounds.stop()
         }
         screenAwake.setAwake(false)
+    }
+
+    private func endActivity() {
+        SessionRemote.handler = nil
+        if isActivityStarted {
+            isActivityStarted = false
+            activity?.end()
+        }
     }
 
     /// A completed Session, and only that (Stop means stop), goes to Apple Health once, when access is allowed.
@@ -243,11 +281,9 @@ final class SessionViewModel {
     private func handle(_ transitions: [SessionEngine.Transition], plays: Bool = true) {
         let pattern = exercise.pattern
         let isPlaying = plays && !transitions.contains(.completed)
-        // Core Haptics has no background mode of its own. While the audio session is held open (Sound or Voice on)
-        // the app runs and the engine may keep playing, so the haptic is asked for; with both off the app is
-        // suspended (ADR 0004).
-        let canPlayHaptics = isSceneActive || isAudioOn
-        let isHapticsPlaying = isPlaying && canPlayHaptics && settings.settings.isHapticsOn
+        // Off screen Core Haptics is silent and the system vibration cannot follow a Phase, so there is none until
+        // the app is back (ADR 0004).
+        let isHapticsPlaying = isPlaying && isSceneActive && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
         var voiceCue: VoiceCue?
         if plays, transitions.contains(.completed) { isClosingPhraseDue = settings.settings.isVoiceOn }
@@ -272,30 +308,28 @@ final class SessionViewModel {
     /// Whether the Session makes a sound of any kind, which is what keeps the app running in the background.
     private var isAudioOn: Bool { settings.settings.isSoundOn || settings.settings.isVoiceOn }
 
-    private var showsPhaseInActivity: Bool { isSceneActive || isAudioOn }
-
     private func activityState() -> SessionActivityState {
-        SessionActivityState(
-            snapshot: engine.snapshot, total: totalLength, now: wallNow(), showsPhase: showsPhaseInActivity
-        )
+        SessionActivityState(snapshot: engine.snapshot, total: totalLength, now: wallNow())
     }
 
     private func startActivity() {
         guard let activity, !isActivityStarted else { return }
         isActivityStarted = true
-        lastActivityKey = activityKey()
-        activity.start(exerciseName: activityName, pattern: exercise.pattern, state: activityState())
+        lastActivityState = snapshot.state
+        activity.start(exerciseName: activityName, state: activityState())
     }
 
-    private func activityKey() -> ActivityKey {
-        ActivityKey(state: snapshot.state, phaseIndex: snapshot.phaseIndex, shownPhase: showsPhaseInActivity)
+    /// A paused card shows neither button, so one that was pressed comes from a pause iOS refused to show off
+    /// screen. During the press iOS takes the update.
+    private func resendActivity() {
+        lastActivityState = nil
+        pushActivity()
     }
 
     private func pushActivity() {
-        guard isActivityStarted, stage != .completed, stage != .stopped else { return }
-        let key = activityKey()
-        guard key != lastActivityKey else { return }
-        lastActivityKey = key
+        guard isActivityStarted, stage != .stopped else { return }
+        guard snapshot.state != lastActivityState else { return }
+        lastActivityState = snapshot.state
         activity?.update(activityState())
     }
 
@@ -311,6 +345,8 @@ final class SessionViewModel {
             hasEnded = true
             release(saying: isClosingPhraseDue ? .complete : nil)
         }
+        // A completed Session keeps its Live Activity, which offers Start again, until Done.
+        if stage == .stopped { endActivity() }
     }
 }
 

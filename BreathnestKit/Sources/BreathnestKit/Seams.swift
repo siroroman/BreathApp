@@ -47,7 +47,7 @@ public extension SoundPlayer {
 /// Activities are off. The name is the text of the Exercise, looked up by the caller.
 @MainActor
 public protocol SessionActivity {
-    func start(exerciseName: String, pattern: Pattern, state: SessionActivityState)
+    func start(exerciseName: String, state: SessionActivityState)
     func update(_ state: SessionActivityState)
     func end()
 }
