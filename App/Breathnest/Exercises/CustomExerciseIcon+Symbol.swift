@@ -15,7 +15,9 @@ extension CustomExerciseIcon {
     }
 
     var label: LocalizedStringKey {
-        LocalizedStringKey("icon.\(rawValue)")
+        // A String first: written inside the initializer, the interpolation makes the key `icon.%@`.
+        let key = "icon.\(rawValue)"
+        return LocalizedStringKey(key)
     }
 }
 

@@ -15,6 +15,14 @@ struct SessionMenu: View {
     @State private var isSoundsOpen = false
 
     var body: some View {
+        rows
+            .scrolls(if: scale.isAccessibility)
+            .frame(width: scale.isAccessibility ? nil : 280)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("session.menu")
+    }
+
+    private var rows: some View {
         VStack(spacing: 0) {
             soundsRow
             divider
@@ -33,9 +41,6 @@ struct SessionMenu: View {
                 isOn: Binding(get: { settings.settings.isHapticsOn }, set: { setHaptics($0) })
             )
         }
-        .frame(width: scale.isAccessibility ? nil : 280)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("session.menu")
     }
 
     private var divider: some View {
@@ -48,13 +53,21 @@ struct SessionMenu: View {
             isSoundsOpen = true
         } label: {
             HStack(spacing: 8) {
-                Text("detail.sounds")
-                    .designFont(.body, 17, weight: .medium)
-                    .foregroundStyle(tint)
-                Spacer(minLength: 8)
-                Text(verbatim: ExerciseText.soundName(settings.settings.soundID))
-                    .designFont(.body, 17, weight: .medium)
-                    .foregroundStyle(Color(isSoundsOpen ? .ring : .fg2))
+                // The chosen sound goes under the title at the accessibility sizes, where both do not fit.
+                let words = scale.isAccessibility
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                    : AnyLayout(HStackLayout(spacing: 8))
+                words {
+                    Text("detail.sounds")
+                        .designFont(.body, 17, weight: .medium)
+                        .foregroundStyle(tint)
+                    if !scale.isAccessibility { Spacer(minLength: 8) }
+                    Text(verbatim: ExerciseText.soundName(settings.settings.soundID))
+                        .designFont(.body, 17, weight: .medium)
+                        .foregroundStyle(Color(isSoundsOpen ? .ring : .fg2))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Color(isSoundsOpen ? .ring : .fg2))
@@ -88,6 +101,7 @@ struct SessionMenu: View {
             Text(title)
                 .designFont(.body, 17, weight: .medium)
                 .foregroundStyle(Color(.fg))
+                .fixedSize(horizontal: false, vertical: true)
         }
         .tint(Color(.ring))
         .padding(.horizontal, 16)
