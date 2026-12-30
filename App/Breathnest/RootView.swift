@@ -38,8 +38,10 @@ private struct TabBar: View {
         .padding(.horizontal, 16)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
-        // The 34 pt at the bottom is the home indicator's safe area, which the background fills.
-        .frame(height: scale(88, 150) - 34)
+        // The 34 pt at the bottom is the home indicator's safe area, which the background fills. A minimum, so
+        // the labels can grow with the text.
+        .frame(minHeight: scale(88, 150) - 34)
+        .fixedSize(horizontal: false, vertical: true)
         .background(Color(.bg).ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Color(.line)).frame(height: 1) }
     }
@@ -52,6 +54,8 @@ private struct TabBar: View {
                     .frame(width: scale(26, 40), height: scale(26, 40))
                 Text(title)
                     .designFont(.caption2, 11, weight: isCurrent ? .bold : .medium)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Color(isCurrent ? .ring : .fg2))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
