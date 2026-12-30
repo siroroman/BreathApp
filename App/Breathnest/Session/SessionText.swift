@@ -17,4 +17,17 @@ enum SessionText {
             localized: "session.summary \(ExerciseText.name(of: exercise, custom: custom)) \(cycles) \(total)"
         )
     }
+
+    /// What VoiceOver says for `announcement`; `name` is the Exercise's name.
+    static func announcement(_ announcement: SessionAnnouncement, name: String) -> String {
+        switch announcement {
+        case .starting: String(localized: "session.announcement.starting \(name)")
+        case .phase(.inhale): String(localized: "phase.inhale")
+        case .phase(.hold): String(localized: "phase.hold")
+        case .phase(.exhale): String(localized: "phase.exhale")
+        case .phase(.rest): String(localized: "phase.rest")
+        case .paused: String(localized: "session.paused")
+        case .completed: String(localized: "session.complete")
+        }
+    }
 }
