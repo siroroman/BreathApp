@@ -4141,6 +4141,48 @@
         }
       }
     },
+    "session.announcement.starting %@" : {
+      "comment" : "Read by VoiceOver once when a Session starts. %@ is the Exercise name, as in Box breathing, starting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, začínáme"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ beginnt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, starting"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, comenzando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, début"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, začíname"
+          }
+        }
+      }
+    },
     "session.complete" : {
       "comment" : "Title of the calm screen shown when a Session ends.",
       "extractionState" : "manual",

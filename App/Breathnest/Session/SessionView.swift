@@ -15,6 +15,7 @@ struct SessionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isMenuOpen = false
     @AccessibilityFocusState private var isGearFocused: Bool
+    @AccessibilityFocusState private var isDoneFocused: Bool
 
     var body: some View {
         let scale = DesignScale(typeSize: typeSize)
@@ -128,12 +129,15 @@ struct SessionView: View {
             Text(verbatim: SessionText.remaining(viewModel.timeLeft))
                 .designFont(.title, 32, weight: .semibold)
                 .monospacedDigit()
-                .accessibilityIdentifier("session.time")
             Text("session.remaining")
                 .designFont(.footnote, 13)
                 .foregroundStyle(Color(.fg2))
         }
-        .accessibilityElement(children: .combine)
+        // One element with the time as its value, to look up when wanted.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("session.remaining"))
+        .accessibilityValue(ExerciseText.spokenLength(.seconds((viewModel.timeLeft / .seconds(1)).rounded(.up))))
+        .accessibilityIdentifier("session.time")
     }
 
     private var phaseBlock: some View {
@@ -141,6 +145,10 @@ struct SessionView: View {
             Text(title)
                 .designFont(.largeTitle, 44, weight: .semibold, tracking: -0.01)
                 .accessibilityAddTraits(.isHeader)
+                // Seconds left are never shown or announced, only read on demand.
+                .accessibilityValue(viewModel.phaseKind == nil
+                    ? ""
+                    : ExerciseText.spokenSeconds(.seconds(viewModel.secondsLeftInPhase)))
                 .accessibilityIdentifier("session.title")
             Text(viewModel.isPaused ? "session.paused" : "")
                 .designFont(.body, 17)
@@ -217,6 +225,8 @@ struct SessionView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("session.doneButton")
+            .accessibilityFocused($isDoneFocused)
+            .onAppear { isDoneFocused = true }
         }
         .padding(.horizontal, 16)
         .padding(.top, 64)

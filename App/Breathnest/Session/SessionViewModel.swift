@@ -57,14 +57,19 @@ final class SessionViewModel {
     /// The Session releases once when it completes or stops; a later tick must not cut the closing phrase.
     @ObservationIgnored private var hasEnded = false
     @ObservationIgnored private var interruptionTask: Task<Void, Never>?
+    /// Speaks to VoiceOver; nil in previews and older tests.
+    @ObservationIgnored private let announcer: (any SessionAnnouncer)?
+    @ObservationIgnored private var hasAnnouncedStart = false
 
     /// `speed` scales the time fed to the engine; the app passes 1 except for the DEBUG launch argument.
     init(
         exercise: Exercise, requested: Duration, screenAwake: any ScreenAwake, haptics: any HapticPlayer,
         sounds: any SoundPlayer, settings: AppSettingsStore, health: HealthRecording? = nil, speed: Double = 1,
         startedAt: ContinuousClock.Instant, onCompleted: (@MainActor (Duration) -> Void)? = nil,
-        activity: (any SessionActivity)? = nil, activityName: String = "", wallNow: @escaping () -> Date = { .now }
+        activity: (any SessionActivity)? = nil, activityName: String = "", wallNow: @escaping () -> Date = { .now },
+        announcer: (any SessionAnnouncer)? = nil
     ) {
+        self.announcer = announcer
         self.activity = activity
         self.activityName = activityName
         self.wallNow = wallNow
@@ -96,6 +101,7 @@ final class SessionViewModel {
     var isPaused: Bool { snapshot.state == .paused }
     var phaseKind: PhaseKind? { snapshot.phase?.kind }
     var timeLeft: Duration { snapshot.timeLeft }
+    var secondsLeftInPhase: Int { snapshot.secondsLeftInPhase }
     /// 0 (empty) to 1 (full) for the torus; 0 in the Lead-in and after the end.
     var breathLevel: Double { snapshot.breathLevel }
     var cycleCount: Int { snapshot.cycleCount }
@@ -119,6 +125,7 @@ final class SessionViewModel {
     /// Keeps the screen on from Start.
     func begin() {
         screenAwake.setAwake(true)
+        announceStart()
         startActivity()
         // The buttons of the Live Activity (ADR 0004).
         SessionRemote.handler = { [weak self] command in
@@ -155,6 +162,7 @@ final class SessionViewModel {
         interruptionTask = Task { [weak self, sounds] in
             for await _ in sounds.interruptions() {
                 guard let self, !Task.isCancelled else { return }
+                if !isPaused { announcer?.announce(.paused) }
                 pause(now: .now)
             }
         }
@@ -226,7 +234,9 @@ final class SessionViewModel {
         healthWrite = nil
         isClosingPhraseDue = false
         hasEnded = false
+        hasAnnouncedStart = false
         screenAwake.setAwake(true)
+        announceStart()
         if !isSceneActive, isAudioOn { sounds.startKeepAlive() }
         pushActivity()
         if let ticker { run(ticker: ticker) }
@@ -286,9 +296,10 @@ final class SessionViewModel {
         let isHapticsPlaying = isPlaying && isSceneActive && settings.settings.isHapticsOn
         var soundEvents: [SoundEvent] = []
         var voiceCue: VoiceCue?
+        var phaseKind: PhaseKind?
         if plays, transitions.contains(.completed) { isClosingPhraseDue = settings.settings.isVoiceOn }
         for transition in transitions {
-            guard case .phaseStarted = transition else { continue }
+            guard case let .phaseStarted(kind) = transition else { continue }
             let phaseIndex = phasesStarted % pattern.phases.count
             phasesStarted += 1
             guard isPlaying else { continue }
@@ -298,11 +309,32 @@ final class SessionViewModel {
             let events = pattern.soundEvents(for: transition, phaseIndex: phaseIndex)
             if !events.isEmpty { soundEvents = events.map { $0.sped(by: speed) } }
             voiceCue = VoiceCue(for: transition)
+            phaseKind = kind
         }
         if !soundEvents.isEmpty, settings.settings.isSoundOn {
             sounds.play(settings.settings.soundID, events: soundEvents)
         }
         if let voiceCue, settings.settings.isVoiceOn { sounds.speak(voiceCue) }
+        if plays, isSceneActive {
+            announce(phase: isPlaying ? phaseKind : nil, isCompleted: transitions.contains(.completed))
+        }
+    }
+
+    private func announceStart() {
+        guard !hasAnnouncedStart else { return }
+        hasAnnouncedStart = true
+        announcer?.announce(.starting)
+    }
+
+    /// With the Voice switch on the recording says the Phase and the closing phrase, so VoiceOver stays quiet for
+    /// them. A rest has no recording and is announced.
+    private func announce(phase: PhaseKind?, isCompleted: Bool) {
+        let isVoiceOn = settings.settings.isVoiceOn
+        if isCompleted {
+            if !isVoiceOn { announcer?.announce(.completed) }
+        } else if let phase, !isVoiceOn || VoiceCue(for: .phaseStarted(phase)) == nil {
+            announcer?.announce(.phase(phase))
+        }
     }
 
     /// Whether the Session makes a sound of any kind, which is what keeps the app running in the background.

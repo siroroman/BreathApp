@@ -1,4 +1,5 @@
 import BreathnestKit
+import SwiftUI
 import UIKit
 import UserNotifications
 
@@ -60,6 +61,20 @@ struct IdleTimerScreenAwake: ScreenAwake {
     }
 }
 
+/// Posts to VoiceOver, which drops it when it is not running. The start and the end are not cut off by the next
+/// announcement or by the focus that moves to Done.
+struct VoiceOverAnnouncer: SessionAnnouncer {
+    let exerciseName: String
+
+    func announce(_ announcement: SessionAnnouncement) {
+        var text = AttributedString(SessionText.announcement(announcement, name: exerciseName))
+        if announcement == .starting || announcement == .completed {
+            text.accessibilitySpeechAnnouncementPriority = .high
+        }
+        AccessibilityNotification.Announcement(text).post()
+    }
+}
+
 /// The real seams, built once by `BreathnestApp` and handed to the screens that create ViewModels (ADR 0002).
 struct AppDependencies {
     let ticker: any Ticker
@@ -117,7 +132,8 @@ struct AppDependencies {
     /// A new Session for `exercise`, with the seams of the app and the saved settings, which it reads live.
     @MainActor
     func makeSession(exercise: Exercise, requested: Duration) -> SessionViewModel {
-        SessionViewModel(
+        let name = ExerciseText.name(of: exercise, custom: customExercises.record(withID: exercise.id))
+        return SessionViewModel(
             exercise: exercise, requested: requested, screenAwake: screenAwake, haptics: haptics,
             sounds: sounds, settings: settings, health: HealthRecording(access: health, now: { .now }),
             speed: sessionSpeed, startedAt: .now,
@@ -127,7 +143,8 @@ struct AppDependencies {
                 )
             },
             activity: activity,
-            activityName: ExerciseText.name(of: exercise, custom: customExercises.record(withID: exercise.id))
+            activityName: name,
+            announcer: VoiceOverAnnouncer(exerciseName: name)
         )
     }
 
